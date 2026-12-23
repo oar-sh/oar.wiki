@@ -11,7 +11,7 @@ navigateur, en graphe ou en texte, et le relais l’exécute à la main, selon u
 planification, depuis un webhook ou sur un événement du relais, et garde
 chaque exécution, chaque étape et chaque tentative. Les agents lisent,
 modifient et lancent des pipelines avec
-[`relay_tool`](https://oar.sh/fr/docs/reference/agent-tools/remote-relay/#pipelines), avec
+[`relay_tool`](https://github.com/oar-sh/oar/wiki/relay_tool-%28FR%29#pipelines), avec
 votre accord.
 
 Cette page est le guide de l’utilisateur. La référence complète, avec chaque
@@ -432,7 +432,7 @@ ne crée pas de nouvelle révision.
 ## Étapes sur un relais associé
 
 Un exécuteur avec `relay:` fait tourner sa session sur un
-[relais associé](https://oar.sh/fr/docs/agents-together/remote-relays/), et un segment de
+[relais associé](https://github.com/oar-sh/oar/wiki/Relais-distants-et-association-%28FR%29), et un segment de
 script avec `relay:` y exécute son programme. Les deux demandent ici la
 permission *Full* de l’association. Un script là-bas demande *Full* dans les
 deux sens : la permission de ce relais pour celui-ci doit être *Full* elle
@@ -682,7 +682,7 @@ voir [Pour les agents](#agents).
 ## Refléter les exécutions dans un projet
 
 Un pipeline peut refléter ses exécutions dans un
-[projet](https://oar.sh/fr/docs/agents-together/projects/) de ce relais. Avec `project:` dans
+[projet](https://github.com/oar-sh/oar/wiki/Projets-%28FR%29) de ce relais. Avec `project:` dans
 son en-tête, chaque exécution reçoit un jalon et une tranche par segment,
 réservées et implémentées par les sessions des étapes, vérifiées par une
 vérification réussie ou par le propriétaire qui a répondu à un point de
@@ -737,7 +737,7 @@ racine du workspace.
 - Un changement s’applique aux étapes qui démarrent ensuite, sans
   redémarrage.
 - `COPILOT_PIPELINE_ROOT` dans l’environnement du relais l’emporte sur le
-  réglage (voir [Variables d’environnement](https://oar.sh/fr/docs/reference/environment-variables/#relay)),
+  réglage (voir [Variables d’environnement](https://github.com/oar-sh/oar/wiki/Variables-d%E2%80%99environnement-%28FR%29#relay)),
   et Settings l’affiche alors en lecture seule.
 - Vous seul le réglez. Les agents et les relais associés ne peuvent ni le
   lire ni le changer. Un script que ce relais exécute pour un relais associé
@@ -751,7 +751,7 @@ racine du workspace.
 
 Les agents travaillent avec les pipelines par `relay_tool`, sur ce relais ou
 sur un relais associé ; les détails sont sur
-[`relay_tool`](https://oar.sh/fr/docs/reference/agent-tools/remote-relay/#pipelines).
+[`relay_tool`](https://github.com/oar-sh/oar/wiki/relay_tool-%28FR%29#pipelines).
 
 - `list_pipelines` : les pipelines, chacun avec sa ligne `use`.
 - `read_pipeline` : le texte, les problèmes, les révisions et les

@@ -10,7 +10,7 @@ gibst frei, ein HTTP-Aufruf veröffentlicht. Du baust sie einmal im Browser,
 als Graph oder als Text, und das Relay führt sie von Hand, nach Zeitplan, über
 einen Webhook oder bei einem Relay-Ereignis aus und hebt jeden Lauf, jeden
 Schritt und jeden Versuch auf. Agents lesen, ändern und starten Pipelines mit
-[`relay_tool`](https://oar.sh/de/docs/reference/agent-tools/remote-relay/#pipelines), wenn du
+[`relay_tool`](https://github.com/oar-sh/oar/wiki/relay_tool-%28DE%29#pipelines), wenn du
 es erlaubst.
 
 Diese Seite ist die Anleitung für dich als Nutzer. Die vollständige Referenz,
@@ -425,7 +425,7 @@ Relay, nicht in der Datei, darum erzeugt das Umlegen keine neue Revision.
 ## Schritte auf einem gekoppelten Relay
 
 Ein Executor mit `relay:` lässt seine Session auf einem
-[gekoppelten Relay](https://oar.sh/de/docs/agents-together/remote-relays/) laufen, und ein
+[gekoppelten Relay](https://github.com/oar-sh/oar/wiki/Remote-Relays-und-Kopplung-%28DE%29) laufen, und ein
 Skript-Segment mit `relay:` führt sein Programm dort aus. Beides braucht hier
 die Berechtigung *Full* der Kopplung. Ein Skript dort braucht *Full* in beide
 Richtungen: Die Berechtigung jenes Relays für dieses muss ebenfalls *Full*
@@ -672,7 +672,7 @@ siehe [Für Agents](#agents).
 
 ## Läufe in ein Projekt spiegeln
 
-Eine Pipeline kann ihre Läufe in ein [Projekt](https://oar.sh/de/docs/agents-together/projects/)
+Eine Pipeline kann ihre Läufe in ein [Projekt](https://github.com/oar-sh/oar/wiki/Projekte-%28DE%29)
 dieses Relays spiegeln. Mit `project:` in ihrem Header bekommt jeder Lauf
 einen Meilenstein und je Segment eine Slice, beansprucht und umgesetzt von den
 Sessions der Schritte, geprüft durch einen bestandenen Check oder durch den
@@ -725,7 +725,7 @@ Workspace-Stammordner zurückzukehren.
   Workspace-Stammordner zurück.
 - Eine Änderung gilt für die Schritte, die danach starten, ohne Neustart.
 - `COPILOT_PIPELINE_ROOT` in der Umgebung des Relays hat Vorrang vor der
-  Einstellung (siehe [Umgebungsvariablen](https://oar.sh/de/docs/reference/environment-variables/#relay)),
+  Einstellung (siehe [Umgebungsvariablen](https://github.com/oar-sh/oar/wiki/Umgebungsvariablen-%28DE%29#relay)),
   und Settings zeigt ihn dann schreibgeschützt.
 - Nur du setzt ihn. Agents und gekoppelte Relays können ihn weder lesen noch
   ändern. Ein Skript, das dieses Relay für ein gekoppeltes Relay ausführt,
@@ -739,7 +739,7 @@ Workspace-Stammordner zurückzukehren.
 
 Agents arbeiten mit Pipelines über `relay_tool`, auf diesem Relay oder einem
 gekoppelten; die Einzelheiten stehen bei
-[`relay_tool`](https://oar.sh/de/docs/reference/agent-tools/remote-relay/#pipelines).
+[`relay_tool`](https://github.com/oar-sh/oar/wiki/relay_tool-%28DE%29#pipelines).
 
 - `list_pipelines`: die Pipelines, jede mit ihrer `use`-Zeile.
 - `read_pipeline`: Text, Probleme, Revisionen und Schalter einer Pipeline und

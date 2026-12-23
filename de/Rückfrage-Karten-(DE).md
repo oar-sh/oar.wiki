@@ -9,7 +9,7 @@ in der Konversation, statt zu raten. Du antwortest auf der Karte, von jedem
 Gerät aus, und der Agent macht mit deiner Antwort weiter. Die Karte ist bei
 jedem Provider dieselbe; diese Seite handelt davon, wie du sie beantwortest.
 Welches Tool ein Agent zum Fragen aufruft und welche Parameter es hat, steht
-auf der Seite [ask_user](https://oar.sh/de/docs/reference/agent-tools/ask-user/).
+auf der Seite [ask_user](https://github.com/oar-sh/oar/wiki/ask_user-%28DE%29).
 
 <a id="where"></a>
 
@@ -22,7 +22,7 @@ auf der Seite [ask_user](https://oar.sh/de/docs/reference/agent-tools/ask-user/)
   *Waiting for your answer* (Wartet auf deine Antwort) mit der Uhrzeit, zu der die Karte abläuft.
 - **In der Konversationsliste.** Die Zeile zeigt **N open** (N offen), und der
   Titel wird rot, solange die Session auf dich wartet. Siehe
-  [Konversationsliste](https://oar.sh/de/docs/sessions/conversation-list/#row).
+  [Konversationsliste](https://github.com/oar-sh/oar/wiki/Die-Konversationsliste-%28DE%29#row).
 - **Im Header.** Ein Button zeigt **❓ 1 open question** (1 offene Frage) (oder
   die Anzahl). Liegen die offenen Karten in einer anderen Konversation, fügt er
   *latest in* und den Titel dieser Konversation hinzu. Ein Klick darauf öffnet
@@ -35,7 +35,7 @@ auf der Seite [ask_user](https://oar.sh/de/docs/reference/agent-tools/ask-user/)
   hochkant gehaltenen Handy immer. <kbd>Neu in 0.9.22</kbd> Fragen, die ein Agent stellt,
   ohne zu warten, zählt er nicht mit: Sie liegen hinter
   [📓](#notebook).
-- **Als [Push-Benachrichtigung](https://oar.sh/de/docs/devices/notifications/#events)**, wenn du **Questions from the agent** (Rückfragen des Agents)
+- **Als [Push-Benachrichtigung](https://github.com/oar-sh/oar/wiki/Push-Benachrichtigungen-%28DE%29#events)**, wenn du **Questions from the agent** (Rückfragen des Agents)
   unter **Settings → Notifications** (Einstellungen → Benachrichtigungen)
   eingeschaltet hast. Benachrichtigungen gehen nur raus, solange kein Gerät OAR
   im Vordergrund hat. Eine Benachrichtigung kann bis zu drei der Auswahlen als
@@ -44,7 +44,7 @@ auf der Seite [ask_user](https://oar.sh/de/docs/reference/agent-tools/ask-user/)
   Button. Kommt die Antwort nicht an (die Karte wurde anderswo beantwortet,
   ist abgelaufen oder du bist offline), öffnet ein Tippen stattdessen die
   Konversation. Siehe
-  [Settings](https://oar.sh/de/docs/reference/settings/#notifications).
+  [Settings](https://github.com/oar-sh/oar/wiki/Settings-%28Einstellungen%29-%28DE%29#notifications).
 
 <a id="answering"></a>
 
@@ -146,10 +146,10 @@ beantworten.
 
 | Karte | Gefragt, wenn | Buttons |
 |---|---|---|
-| Sessions starten | Ein Agent will seine erste Session auf diesem Relay starten. Siehe [Agent-Sessions](https://oar.sh/de/docs/agents-together/agent-sessions/#approval). | **Allow** (Erlauben), **Deny** (Ablehnen) |
-| Sessions beobachten | Ein Agent will abonnieren, was in anderen Sessions passiert. Siehe [Sessions beobachten](https://oar.sh/de/docs/agents-together/watching-sessions/). | **Allow**, **Deny** |
+| Sessions starten | Ein Agent will seine erste Session auf diesem Relay starten. Siehe [Agent-Sessions](https://github.com/oar-sh/oar/wiki/Agent-Sessions-%28DE%29#approval). | **Allow** (Erlauben), **Deny** (Ablehnen) |
+| Sessions beobachten | Ein Agent will abonnieren, was in anderen Sessions passiert. Siehe [Sessions beobachten](https://github.com/oar-sh/oar/wiki/Sessions-beobachten-%28DE%29). | **Allow**, **Deny** |
 | Schreibende Aktion | Im Modus *ask* oder *plan* will ein Agent in einer anderen Session oder auf einem gekoppelten Relay senden, starten, antworten, stoppen oder archivieren. | **Allow**, **Deny** |
-| Schleifenschutz | Ein Agent hat 30 Prompts an andere Agents geschickt, ohne dass eine Nachricht von dir kam, oder <kbd>Neu in 0.9.28</kbd> die Zahl, die unter **Loop guard** (Schleifenschutz) eingestellt ist. Siehe [Der Schleifenschutz](https://oar.sh/de/docs/agents-together/agent-sessions/#loop-guard). | **Allow**, <kbd>Neu in 0.9.28</kbd> **Allow for this session** (Für diese Session erlauben), **Deny** |
+| Schleifenschutz | Ein Agent hat 30 Prompts an andere Agents geschickt, ohne dass eine Nachricht von dir kam, oder <kbd>Neu in 0.9.28</kbd> die Zahl, die unter **Loop guard** (Schleifenschutz) eingestellt ist. Siehe [Der Schleifenschutz](https://github.com/oar-sh/oar/wiki/Agent-Sessions-%28DE%29#loop-guard). | **Allow**, <kbd>Neu in 0.9.28</kbd> **Allow for this session** (Für diese Session erlauben), **Deny** |
 | Tool-Berechtigung bei Claude Cloud | Der Cloud-Agent bittet darum, ein Tool zu nutzen. | **Allow**, **Deny** |
 | Tool-Berechtigung bei Copilot im Modus *ask* | Copilot will ein Tool ausführen, das etwas ändert. Für Lesen wird nicht gefragt. Die Karte beschreibt die Aktion. | **Approve** (Genehmigen), **Deny** |
 | **Safety check** (Sicherheitsprüfung) <kbd>Neu in 0.9.22</kbd> | Claude Code markiert einen Tool-Aufruf einer Session mit Claude, Claude API oder DeepSeek als einen, den nur eine Person freigeben darf, oder <kbd>Neu in 0.9.27</kbd> eine Änderung an einer Datei, die er als sensibel markiert. Siehe [Safety check](#safety-check). | **Allow once** (Einmal erlauben), **Deny** |
@@ -169,22 +169,22 @@ dein Text geht als Grund an den Agent. Ein einfaches **Deny** sagt ihm nur,
 dass du abgelehnt hast.
 
 Wann jede der Relay-Karten erscheint und was **Allow** abdeckt, steht auf der
-Seite [relay_tool](https://oar.sh/de/docs/reference/agent-tools/remote-relay/#approvals). Ein
+Seite [relay_tool](https://github.com/oar-sh/oar/wiki/relay_tool-%28DE%29#approvals). Ein
 Plan, den der Agent dich prüfen lassen will, ist keine Rückfrage-Karte; siehe
-das [Plan-Board](https://oar.sh/de/docs/conversation/plan-board/).
+das [Plan-Board](https://github.com/oar-sh/oar/wiki/Das-Plan-Board-%28DE%29).
 
 <a id="safety-check"></a>
 
 ### Safety check (Sicherheitsprüfung) <kbd>Neu in 0.9.22</kbd>
 
-Sessions mit [Claude](https://oar.sh/de/docs/providers/claude/), [Claude API](https://oar.sh/de/docs/providers/claude-api/)
-und [DeepSeek](https://oar.sh/de/docs/providers/deepseek/) laufen auf Claude Code, und das Relay
+Sessions mit [Claude](https://github.com/oar-sh/oar/wiki/Claude-%28DE%29), [Claude API](https://github.com/oar-sh/oar/wiki/Claude-API-%28DE%29)
+und [DeepSeek](https://github.com/oar-sh/oar/wiki/DeepSeek-%28DE%29) laufen auf Claude Code, und das Relay
 erlaubt die Tool-Aufrufe, nach denen Claude Code fragt. Eine Art von Aufruf
 ist davon jetzt ausgenommen: ein Aufruf, den Claude Code als „nur durch eine Person“ markiert,
 den also keine Regel und keine automatische Freigabe erlauben darf. Ein `rm -rf`
 des Arbeitsordners oder eines Systemordners ist so einer. Ein solcher Aufruf
 wartet jetzt auf einer Karte **Safety check**, in seiner Session und in der
-[Inbox](https://oar.sh/de/docs/agents-together/questions/#inbox), bis du entscheidest.
+[Inbox](https://github.com/oar-sh/oar/wiki/Fragen%2C-die-nicht-blockieren%2C-und-die-Inbox-%28DE%29#inbox), bis du entscheidest.
 
 Die Karte zeigt, von oben:
 
@@ -221,7 +221,7 @@ Was er tut:
 - Nur du kannst ihn beantworten. Kein Agent, weder von diesem Relay noch von
   einem anderen, sieht ihn unter den Fragen einer Session, und
   `answer_question` wird für ihn abgelehnt. Ein Agent, der die Session
-  [beobachtet](https://oar.sh/de/docs/agents-together/watching-sessions/), bekommt trotzdem ein
+  [beobachtet](https://github.com/oar-sh/oar/wiki/Sessions-beobachten-%28DE%29), bekommt trotzdem ein
   Event `question_asked` dafür, markiert mit *(a Safety check: the user's to
   answer)* und ohne seine Fragen-ID. <kbd>Neu in 0.9.27</kbd> Das Event trägt nur die
   feste erste Zeile der Karte und bei einer sensiblen Datei die Zeile `File:`,
@@ -239,7 +239,7 @@ Was er nicht tut: <kbd>Neu in 0.9.27</kbd> Außer bei Änderungen an sensiblen D
 Sessions ist weiterhin erlaubt wie bisher. Claude Cloud hat eigene Karten für
 Tool-Berechtigungen und keinen Safety check. Eine Session läuft mit dem Safety
 check, sobald ihr Worker 0.9.22 ausführt; siehe die
-[Upgrade-Hinweise](https://oar.sh/de/docs/updates/#upgrade-0-9-22).
+[Upgrade-Hinweise](https://github.com/oar-sh/oar/wiki/OAR-aktualisieren-%28DE%29#upgrade-0-9-22).
 
 <a id="sensitive-files"></a>
 
@@ -321,9 +321,9 @@ Agents; sie ist keine Sandbox.
   question*. Die Nachricht wird zurückgehalten und geht in den Turn, sobald du
   geantwortet hast. Bei den anderen Providern zeigt der Button ohnehin
   **Queue**. Siehe
-  [Turns und die Queue](https://oar.sh/de/docs/sessions/turns-and-the-queue/).
+  [Turns und die Queue](https://github.com/oar-sh/oar/wiki/Turns-und-die-Queue-%28DE%29).
 - **Wie lange sie wartet.** 8 Stunden;
-  siehe [Wie lange eine Karte wartet](https://oar.sh/de/docs/reference/agent-tools/ask-user/#timeout).
+  siehe [Wie lange eine Karte wartet](https://github.com/oar-sh/oar/wiki/ask_user-%28DE%29#timeout).
   Die Karte zeigt, wann sie abläuft. Danach verschwindet sie, und der Agent
   bekommt gesagt:
 
@@ -332,7 +332,7 @@ Agents; sie ist keine Sandbox.
   ```
 
   Was er dann tut, hängt vom Agent und vom
-  [Relay-Modus](https://oar.sh/de/docs/sessions/relay-modes/#agent-tools) ab.
+  [Relay-Modus](https://github.com/oar-sh/oar/wiki/Relay-Modi-%28DE%29#agent-tools) ab.
 - **Stoppen.** Den Turn zu stoppen beendet das Warten des Agents. Die Karte
   verschwindet und lässt sich nicht mehr beantworten. Ein Turn, der
   abgebrochen wird oder fehlschlägt, schließt seine Karten genauso.
@@ -347,7 +347,7 @@ Agents; sie ist keine Sandbox.
 
 ## Von anderswo antworten
 
-<kbd>Neu in 0.9.16</kbd> Die [Inbox](https://oar.sh/de/docs/agents-together/questions/#inbox) in der Seitenleiste listet jede Karte auf, auf die eine Session wartet, auf
+<kbd>Neu in 0.9.16</kbd> Die [Inbox](https://github.com/oar-sh/oar/wiki/Fragen%2C-die-nicht-blockieren%2C-und-die-Inbox-%28DE%29#inbox) in der Seitenleiste listet jede Karte auf, auf die eine Session wartet, auf
 diesem Relay und auf gekoppelten Relays, zusammen mit den Fragen, die Agents
 gestellt haben, ohne zu warten. Eine Karte dieses Relays wird dort wie in ihrer
 Session beantwortet; die Karte eines gekoppelten Relays öffnet sich dort.
@@ -358,24 +358,24 @@ Session beantwortet; die Karte eines gekoppelten Relays öffnet sich dort.
 - **Offline.** Hat dein Gerät beim Antworten keine Verbindung, wird die Antwort
   eingereiht, mit dem Hinweis *You are offline. Answer queued — it will send when
   the connection returns.*
-- **claude.ai.** Eine Karte einer [Claude Cloud](https://oar.sh/de/docs/providers/claude-cloud/)-Konversation, eine Frage oder eine
+- **claude.ai.** Eine Karte einer [Claude Cloud](https://github.com/oar-sh/oar/wiki/Claude-Cloud-%28DE%29)-Konversation, eine Frage oder eine
   Tool-Berechtigung, lässt sich auch auf claude.ai beantworten. Die Karte
   verschwindet dann in OAR.
 - **Kein anderer Agent.** <kbd>Neu in 0.9.27</kbd> Kein Agent beantwortet oder verwirft
   eine Karte, weder seiner eigenen Session noch einer anderen, auf diesem Relay
   oder einem gekoppelten:
-  [`answer_question`](https://oar.sh/de/docs/reference/agent-tools/remote-relay/#answer-question)
+  [`answer_question`](https://github.com/oar-sh/oar/wiki/relay_tool-%28DE%29#answer-question)
   wird abgelehnt mit *Only the person can answer questions; ask them in the
   relay UI*. Vor 0.9.27 konnte ein Agent eine gewöhnliche Rückfrage-Karte
-  einer anderen Session beantworten. Siehe [Was Agents dürfen](https://oar.sh/de/docs/security/#agent-tokens).
+  einer anderen Session beantworten. Siehe [Was Agents dürfen](https://github.com/oar-sh/oar/wiki/Sicherheit-%28DE%29#agent-tokens).
 - **Die Karte eines gekoppelten Relays** wird auf jenem Relay beantwortet, dort
   angemeldet. Die Inbox hier zeigt sie mit **Open there** (Dort öffnen), und
   für ein Relay mit 0.9.27 mit Options-Buttons, die sie dort in einem kleinen
   Fenster öffnen; siehe
-  [In einem Popup antworten](https://oar.sh/de/docs/agents-together/questions/#popup).
+  [In einem Popup antworten](https://github.com/oar-sh/oar/wiki/Fragen%2C-die-nicht-blockieren%2C-und-die-Inbox-%28DE%29#popup).
   <kbd>Neu in 0.9.44</kbd> Lässt jenes Relay dieses sie beantworten, wird sie auch in
   der Inbox hier beantwortet; siehe
-  [Karten eines gekoppelten Relays](https://oar.sh/de/docs/agents-together/questions/#paired-answers).
+  [Karten eines gekoppelten Relays](https://github.com/oar-sh/oar/wiki/Fragen%2C-die-nicht-blockieren%2C-und-die-Inbox-%28DE%29#paired-answers).
 
 <a id="after"></a>
 
@@ -400,7 +400,7 @@ ihm; das ist eine gewöhnliche Nachricht in der Konversation.
 
 ## 📓 Fragen, die nicht blockieren <kbd>Neu in 0.9.22</kbd>
 
-Eine Frage, die ein Agent mit [`ask`](https://oar.sh/de/docs/agents-together/questions/) aus
+Eine Frage, die ein Agent mit [`ask`](https://github.com/oar-sh/oar/wiki/Fragen%2C-die-nicht-blockieren%2C-und-die-Inbox-%28DE%29) aus
 `relay_tool` stellt, hält seinen Turn nicht an, deshalb ist sie keine Karte am
 Ende der Konversation. Die Konversation hält sie hinter **📓** im Header bereit,
 und der Turn, der gefragt hat, zeigt eine Zeile dafür.
@@ -412,7 +412,7 @@ und der Turn, der gefragt hat, zeigt eine Zeile dafür.
 - **📓** erscheint, solange in der offenen Konversation eine Frage wartet, mit
   der Anzahl daneben. Es steht als erster der Icon-Buttons im Header. Hat der
   Header keinen Platz dafür, ist es **📓 Questions (2 open)** (Fragen, 2 offen)
-  im [`︙`-Menü](https://oar.sh/de/docs/conversation/menu/#icons). Sein Tooltip lautet etwa
+  im [`︙`-Menü](https://github.com/oar-sh/oar/wiki/Das-Konversationsmen%C3%BC-%28DE%29#icons). Sein Tooltip lautet etwa
   *Questions (2 open)*.
 - Solange eine dringende Frage wartet, also eine, die der Agent mit der
   Dringlichkeit `now` gestellt hat, ist die Anzahl die der dringenden, in Rot,
@@ -449,7 +449,7 @@ solange die Liste offen ist. **✕**, Esc, ein Klick außerhalb der Liste oder d
 <kbd>Neu in 0.9.32</kbd> Im Kopf der Liste stehen **Unanswered** (Unbeantwortet), das
 ausblendet, was am letzten Tag beantwortet wurde, und **➖** / **➕**, die jede
 Frage auf eine Zeile einklappen und wieder aufklappen. Beides teilt sie mit der
-[Inbox](https://oar.sh/de/docs/agents-together/questions/#filters): Eine hier eingeklappte Karte
+[Inbox](https://github.com/oar-sh/oar/wiki/Fragen%2C-die-nicht-blockieren%2C-und-die-Inbox-%28DE%29#filters): Eine hier eingeklappte Karte
 ist auch dort eingeklappt. Solange der Zeiger oder der Fokus in der Liste ist,
 verschiebt sie sich nicht mehr, wenn sich der Header darüber ändert; sie wird
 neu platziert, sobald du sie verlässt.
@@ -476,14 +476,14 @@ Frage. Vor 0.9.22 standen die ganzen Karten am Ende der Konversation.
 
 Eine wartende Frage, deren Turn nicht auf der Seite ist, steht stattdessen als
 eine Zeile am Ende der Konversation: eine, die für eine andere Session gestellt
-wurde, eine, die eine [Kompaktierung](https://oar.sh/de/docs/sessions/compacting/) übernommen
+wurde, eine, die eine [Kompaktierung](https://github.com/oar-sh/oar/wiki/Eine-Konversation-kompaktieren-%28DE%29) übernommen
 hat, und eine, die vor 0.9.22 gestellt wurde.
 
 <a id="notebook-inbox"></a>
 
 ### Aus der Inbox
 
-In der [Inbox](https://oar.sh/de/docs/agents-together/questions/#inbox) öffnet der Session-Link
+In der [Inbox](https://github.com/oar-sh/oar/wiki/Fragen%2C-die-nicht-blockieren%2C-und-die-Inbox-%28DE%29#inbox) öffnet der Session-Link
 einer Frage auf diesem Relay diese Session, mit 📓 bei der Frage aufgeschlagen.
 
 <a id="by-provider"></a>
@@ -499,7 +499,7 @@ einer Frage auf diesem Relay diese Session, mit 📓 bei der Frage aufgeschlagen
 | Grok | Keine Karten. Sein Agent-Protokoll bietet keinen Weg zu fragen, also fragt ein Grok-Agent im Antworttext und wartet auf deine nächste Nachricht. |
 
 Welches Tool jeder Provider zum Fragen nutzt und welche Parameter es hat, steht
-in der [Tabelle auf der Seite ask_user](https://oar.sh/de/docs/reference/agent-tools/ask-user/#by-provider).
+in der [Tabelle auf der Seite ask_user](https://github.com/oar-sh/oar/wiki/ask_user-%28DE%29#by-provider).
 
 ---
 

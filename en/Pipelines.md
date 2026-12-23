@@ -9,7 +9,7 @@ agent drafts, a script renders, a second agent checks, you approve, an HTTP
 call publishes. You build it once in the browser, as a graph or as text, and
 the relay runs it by hand, on a schedule, from a webhook or on a relay event,
 and keeps every run, step and attempt. Agents read, change and run pipelines
-with [`relay_tool`](https://oar.sh/docs/reference/agent-tools/remote-relay/#pipelines),
+with [`relay_tool`](https://github.com/oar-sh/oar/wiki/relay_tool#pipelines),
 on your Allow.
 
 This page is the user's guide. The full reference, with every segment type,
@@ -379,7 +379,7 @@ the file, so flipping one makes no new revision.
 
 ## Steps on a paired relay
 
-An executor with `relay:` runs its session on a [paired relay](https://oar.sh/docs/agents-together/remote-relays/),
+An executor with `relay:` runs its session on a [paired relay](https://github.com/oar-sh/oar/wiki/Remote-relays-and-pairing),
 and a script segment with `relay:` runs its program there. Both need the
 pairing's permission *Full* here. A script there needs *Full* both ways:
 that relay's permission for this one must be *Full* too, and its owner ticks
@@ -602,7 +602,7 @@ Agents read and write a pipeline's scripts through `relay_tool`; see
 
 ## Mirroring runs into a project
 
-A pipeline can mirror its runs into a [project](https://oar.sh/docs/agents-together/projects/)
+A pipeline can mirror its runs into a [project](https://github.com/oar-sh/oar/wiki/Projects)
 of this relay. With `project:` in its header, each run gets a milestone and a
 slice per segment, claimed and implemented by the steps' sessions, verified
 by a passing check or by the owner who answered a gate.
@@ -649,7 +649,7 @@ workspace root.
   relay never falls back to the workspace root.
 - A change applies to the steps that start after it, without a restart.
 - `COPILOT_PIPELINE_ROOT` in the relay's environment wins over the setting
-  (see [Environment variables](https://oar.sh/docs/reference/environment-variables/#relay)),
+  (see [Environment variables](https://github.com/oar-sh/oar/wiki/Environment-variables#relay)),
   and Settings then shows it read only.
 - Only you set it. Agents and paired relays can neither read nor change it.
   A script this relay runs for a paired relay uses this relay's folder.
@@ -661,7 +661,7 @@ workspace root.
 ## For agents
 
 Agents work with pipelines through `relay_tool`, on this relay or a paired
-one; the details are on [`relay_tool`](https://oar.sh/docs/reference/agent-tools/remote-relay/#pipelines).
+one; the details are on [`relay_tool`](https://github.com/oar-sh/oar/wiki/relay_tool#pipelines).
 
 - `list_pipelines`: the pipelines, each with its `use` line.
 - `read_pipeline`: one pipeline's text, problems, revisions, switches, and

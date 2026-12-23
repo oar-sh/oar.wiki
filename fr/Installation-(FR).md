@@ -19,8 +19,8 @@ soit déjà là, et vous pouvez toujours installer avec npm ou depuis un checkou
 | macOS, Linux, Windows ou WSL | l’hôte du relais | L’installateur macOS et Linux peut télécharger Node.js pour les processeurs x64 et arm64. WSL utilise l’installateur Linux. <kbd>Ajouté en 0.9.23</kbd> Sous Linux, glibc 2.34 ou plus récent, par exemple Debian 12, Ubuntu 22.04 ou RHEL 9 ; voir [Linux exige glibc 2.34](#glibc) |
 | Node.js 22.13 ou plus récent | toujours | L’installateur macOS et Linux télécharge sa propre copie quand la vôtre manque ou est trop ancienne. L’installateur Windows se contente de vérifier |
 | tmux (facultatif) | Linux et macOS | Les workers de session tournent dans des sessions tmux détachées. Sans tmux, ils tournent comme de simples processus en arrière-plan. Windows n’utilise jamais tmux |
-| `cloudflared` (facultatif) | le [tunnel Cloudflare](https://oar.sh/fr/docs/remote-access/cloudflare-tunnel/) intégré | OAR n’en fournit pas ; installez-le vous-même |
-| La CLI ou la clé d’un fournisseur (facultatif) | les chats avec ce fournisseur | Chaque fournisseur a sa propre connexion ; voir les [pages des fournisseurs](https://oar.sh/fr/docs/providers/) |
+| `cloudflared` (facultatif) | le [tunnel Cloudflare](https://github.com/oar-sh/oar/wiki/Joindre-le-relais-par-un-Cloudflare-Tunnel-%28FR%29) intégré | OAR n’en fournit pas ; installez-le vous-même |
+| La CLI ou la clé d’un fournisseur (facultatif) | les chats avec ce fournisseur | Chaque fournisseur a sa propre connexion ; voir les [pages des fournisseurs](https://github.com/oar-sh/oar/wiki/Fournisseurs-%28FR%29) |
 | Le registre npm, une fois par version de SDK d’agent | les chats Claude, Claude API, DeepSeek et Cursor | <kbd>Ajouté en 0.9.24</kbd> Le relais télécharge le SDK d’agent dont un tel chat a besoin quand vous configurez le fournisseur ou à sa première utilisation : environ 360–370 Mo pour Claude, 40–50 Mo pour Cursor. Voir [SDK d’agent](#agent-sdks) |
 | Python 3, make et un compilateur C++ | uniquement sous Android avec Termux, ARM 32 bits et FreeBSD | <kbd>Ajouté en 0.9.23</kbd> [`oar build-native`](#build-native) s’en sert là pour compiler le binding SQLite. Sous Termux : `pkg install python clang make` |
 
@@ -67,7 +67,7 @@ binding. Une version fixée antérieure à 0.9.23 n’a pas cette commande, et
 l’installateur saute l’étape.
 
 Sous Linux avec une session utilisateur systemd, le relais est démarré comme
-[service utilisateur systemd](https://oar.sh/fr/docs/getting-started/autostart/#linux), il revient donc après un redémarrage. Ailleurs (macOS, conteneurs, WSL
+[service utilisateur systemd](https://github.com/oar-sh/oar/wiki/D%C3%A9marrer-le-relais-automatiquement-%28FR%29#linux), il revient donc après un redémarrage. Ailleurs (macOS, conteneurs, WSL
 sans systemd), il est démarré en arrière-plan, et `oar start` le relance après
 un redémarrage de la machine.
 
@@ -179,9 +179,9 @@ ceci :
 
 Lancez ensuite `oar start` pour démarrer le relais ; le démarrage automatique
 choisi le démarre à la prochaine ouverture de session ou au prochain démarrage.
-[`oar autostart`](https://oar.sh/fr/docs/getting-started/autostart/#windows) change le mode plus
+[`oar autostart`](https://github.com/oar-sh/oar/wiki/D%C3%A9marrer-le-relais-automatiquement-%28FR%29#windows) change le mode plus
 tard. La suite se trouve dans
-[Premier lancement](https://oar.sh/fr/docs/getting-started/first-run/).
+[Premier lancement](https://github.com/oar-sh/oar/wiki/Premier-lancement-%28FR%29).
 
 | Option | Effet |
 |---|---|
@@ -235,7 +235,7 @@ Une version plus ancienne a besoin que npm 12 autorise ses scripts
 d’installation. 0.9.23 a besoin de `--allow-scripts=koffi`, et 0.9.22 ou
 antérieure de la liste plus longue
 `--allow-scripts=@oar-sh/oar,better-sqlite3,koffi` ; voir
-[Revenir à 0.9.23](https://oar.sh/fr/docs/updates/#downgrade-0-9-23). npm 10 et 11 acceptent le
+[Revenir à 0.9.23](https://github.com/oar-sh/oar/wiki/Mettre-%C3%A0-jour-OAR-%28FR%29#downgrade-0-9-23). npm 10 et 11 acceptent le
 flag et n’en ont pas besoin.
 
 > [!WARNING]
@@ -264,7 +264,7 @@ oar setup
 La compilation prend quelques minutes. Un relais démarré sans le binding indique
 la commande à lancer et s’arrête. Les mises à jour suivantes, avec le bouton
 **Update** (Mettre à jour) ou `oar update`, compilent le binding d’elles-mêmes avant que le
-relais ne redémarre ; voir [Mettre à jour depuis l’interface web](https://oar.sh/fr/docs/updates/#web).
+relais ne redémarre ; voir [Mettre à jour depuis l’interface web](https://github.com/oar-sh/oar/wiki/Mettre-%C3%A0-jour-OAR-%28FR%29#web).
 <kbd>Ajouté en 0.9.33</kbd> `oar build-native` utilise le node-gyp fourni avec npm, ou un
 node-gyp installé avec `npm install -g --ignore-scripts node-gyp` ; il n’en
 télécharge aucun lui-même. Une mise à jour vérifie la présence de ces outils
@@ -294,7 +294,7 @@ relais sauf si vous passez `--start`. Utilisez ensuite `oar start`. Le dossier
 global de npm doit être accessible en écriture et son dossier `bin` doit être
 dans votre `PATH` ; `npm prefix -g` indique où il se trouve. S’il exige root,
 n’utilisez pas `sudo` : lancez plutôt l’installateur sous macOS ou Linux. Pour
-mettre à jour plus tard, lancez [`oar update`](https://oar.sh/fr/docs/updates/#cli).
+mettre à jour plus tard, lancez [`oar update`](https://github.com/oar-sh/oar/wiki/Mettre-%C3%A0-jour-OAR-%28FR%29#cli).
 
 <a id="checkout"></a>
 
@@ -312,9 +312,9 @@ Un checkout diffère d’une installation globale sur ces points :
 
 - **L’état vit dans le dépôt :** `server/config.json`, `server/data/`,
   `server/uploads/`, `server/logs/` et <kbd>Ajouté en 0.9.20</kbd> `server/backups/`. Une installation globale garde son état
-  dans `~/.oar` (voir [Où OAR garde ses fichiers](#files) et [Fichiers et dossiers](https://oar.sh/fr/docs/reference/files-and-folders/#state-folder)).
+  dans `~/.oar` (voir [Où OAR garde ses fichiers](#files) et [Fichiers et dossiers](https://github.com/oar-sh/oar/wiki/Fichiers-et-dossiers-%28FR%29#state-folder)).
 - **Il ne se met jamais à jour tout seul.** Mettez à jour avec `git pull`,
-  `npm install`, puis redémarrez le relais avec [**🌄 Restart web relay**](https://oar.sh/fr/docs/conversation/menu/#restart) (Redémarrer le relais web) dans le menu `︙` d’une conversation.
+  `npm install`, puis redémarrez le relais avec [**🌄 Restart web relay**](https://github.com/oar-sh/oar/wiki/Le-menu-de-la-conversation-%28FR%29#restart) (Redémarrer le relais web) dans le menu `︙` d’une conversation.
   `oar update` est destiné aux installations globales.
 - **`oar start`, `oar stop` et `oar restart` sont réservés aux installations globales.**
   Dans un checkout, `npm start` fait tourner le relais au premier plan. <kbd>Ajouté en 0.9.23</kbd>
@@ -323,7 +323,7 @@ Un checkout diffère d’une installation globale sur ces points :
   Sous Linux, `node bin/oar.js service install` fait plutôt tourner le checkout
   comme service utilisateur systemd, et `node bin/oar.js start`, `stop`,
   `restart` et `status` passent alors par lui. Voir [Dans un checkout
-  git](https://oar.sh/fr/docs/getting-started/autostart/#linux-checkout).
+  git](https://github.com/oar-sh/oar/wiki/D%C3%A9marrer-le-relais-automatiquement-%28FR%29#linux-checkout).
 - <kbd>Ajouté en 0.9.42</kbd> **Il télécharge les SDK d’agent comme une installation
   globale**, dans le même dossier : `npm install` ne les installe pas. Voir
   [Dans un checkout git](#agent-sdks-checkout).
@@ -355,7 +355,7 @@ Toujours en arrière-plan :
 
 - quand vous configurez son fournisseur : une connexion Claude, ou Claude,
   Claude API, DeepSeek ou Cursor activé ou doté d’une clé dans
-  [**Settings → Providers**](https://oar.sh/fr/docs/reference/settings/#providers) (Réglages → Fournisseurs) ;
+  [**Settings → Providers**](https://github.com/oar-sh/oar/wiki/Settings-%28R%C3%A9glages%29-%28FR%29#providers) (Réglages → Fournisseurs) ;
 - au premier chat d’un fournisseur dont le SDK manque. Le chat s’ouvre tout de
   suite et affiche l’avis ci-dessous ; votre message attend dans la queue et
   est remis à la fin de l’installation ;
@@ -372,7 +372,7 @@ Toujours en arrière-plan :
 Si l’installation échoue, le chat en affiche la cause, et le message reste dans
 la queue jusqu’à ce que le SDK soit installé, par un **Retry** (Réessayer) dans
 les réglages ou par la nouvelle tentative automatique. Voir
-[Dépannage](https://oar.sh/fr/docs/troubleshooting/#agent-sdks).
+[Dépannage](https://github.com/oar-sh/oar/wiki/D%C3%A9pannage-%28FR%29#agent-sdks).
 
 <a id="agent-sdks-row"></a>
 
@@ -383,7 +383,7 @@ Les onglets **Claude**, **Claude API**, **DeepSeek** et **Cursor** de
 ou **Cursor SDK** : son état, la version fixée et la version installée, un
 **Install log** (Journal d’installation), et **Install** (Installer), **Cancel**
 (Annuler), **Retry** ou **Reinstall** (Réinstaller), selon ce que l’état
-demande. La [référence des réglages](https://oar.sh/fr/docs/reference/settings/#agent-sdk-rows)
+demande. La [référence des réglages](https://github.com/oar-sh/oar/wiki/Settings-%28R%C3%A9glages%29-%28FR%29#agent-sdk-rows)
 liste les états.
 
 La progression d’une installation, la sortie de npm et les octets qu’il
@@ -394,7 +394,7 @@ qui suffit pour le SDK Claude sur une liaison descendant jusqu’à environ
 est retenté après 1, 5 et 15 minutes. Tout autre échec attend **Retry** ou le
 prochain démarrage du relais.
 
-Sur un hôte sans interface, [`oar sdk`](https://oar.sh/fr/docs/reference/oar-command/#sdk) et
+Sur un hôte sans interface, [`oar sdk`](https://github.com/oar-sh/oar/wiki/La-commande-oar-%28FR%29#sdk) et
 `oar doctor` affichent le dossier des SDK et, pour chaque SDK, la version
 fixée, la version installée et l’état, et `oar sdk install claude` en installe
 un sans le relais.
@@ -431,7 +431,7 @@ démarrage ou à la prochaine installation. Après une mise à jour, un SDK peut
 donc occuper deux fois sa taille pendant un temps. `oar uninstall --purge`
 supprime le dossier avec le dossier d’état, mais un dossier que `OAR_SDK_DIR`
 place ailleurs reste. L’organisation figure dans
-[Fichiers et dossiers](https://oar.sh/fr/docs/reference/files-and-folders/#sdks).
+[Fichiers et dossiers](https://github.com/oar-sh/oar/wiki/Fichiers-et-dossiers-%28FR%29#sdks).
 
 Chaque SDK est installé avec `npm ci` à partir d’un lockfile fourni avec OAR, à
 des versions exactes et avec les scripts de npm désactivés, dans un nouveau
@@ -456,7 +456,7 @@ ordinateur → Utilitaire Windows, koffi). Son binaire natif est fourni précomp
 `@koromix/koffi-win32-x64` ou `@koromix/koffi-win32-arm64`, il n’a donc besoin
 d’aucun script d’installation. Tant que koffi n’est pas là, la vérification
 utilise un test plus simple ; voir
-[Un relais par dossier de données](https://oar.sh/fr/docs/reference/files-and-folders/#lock).
+[Un relais par dossier de données](https://github.com/oar-sh/oar/wiki/Fichiers-et-dossiers-%28FR%29#lock).
 
 <a id="agent-sdks-platforms"></a>
 
@@ -551,7 +551,7 @@ Copilot CLI qu’avait écrit `oar copilot` d’une version antérieure, puis fa
 terminée. Les entrées que vous avez créées ou modifiées à la main restent et
 sont nommées. Votre config, votre base de données, vos fichiers envoyés et vos
 journaux restent dans le dossier d’état, et la commande indique où ; une
-installation ultérieure les reprend. [`oar uninstall`](https://oar.sh/fr/docs/reference/oar-command/#uninstall)
+installation ultérieure les reprend. [`oar uninstall`](https://github.com/oar-sh/oar/wiki/La-commande-oar-%28FR%29#uninstall)
 donne les détails et chaque message.
 
 Pour supprimer aussi les données :
@@ -580,7 +580,7 @@ du paquet :
   dossier d’état, il reste donc sans `--purge`.
 
 Avant 0.9.15, ou quand `oar` ne se lance plus, retirez les éléments à la main :
-arrêtez le relais avec `oar stop` et lancez [`oar service remove`](https://oar.sh/fr/docs/getting-started/autostart/#commands)
+arrêtez le relais avec `oar stop` et lancez [`oar service remove`](https://github.com/oar-sh/oar/wiki/D%C3%A9marrer-le-relais-automatiquement-%28FR%29#commands)
 là où un service ou un démarrage automatique Windows est en place ; supprimez le
 paquet avec `npm uninstall -g @oar-sh/oar`, ou, après les deux autres cas de
 l’installateur, supprimez `~/.oar/npm` ; puis les éléments ci-dessus, et
@@ -598,7 +598,7 @@ Windows ; `OAR_STATE_ROOT` le déplace) :
   base de données est `oar.db`, ou `copilot.db` sur une installation antérieure
   à 0.9.20
 - <kbd>Ajouté en 0.9.20</kbd> `backups/`, avec les [sauvegardes de la base de
-  données](https://oar.sh/fr/docs/reference/files-and-folders/#backup) que le relais fait avant
+  données](https://github.com/oar-sh/oar/wiki/Fichiers-et-dossiers-%28FR%29#backup) que le relais fait avant
   les migrations d’une nouvelle version, et celles de `oar backup`
 - `logs/`, avec `server.log` et `server-err.log` quand `oar` a démarré le relais,
   et un `worker-<session>.log` pour chaque worker de session Node
@@ -615,9 +615,9 @@ utilisés.
 
 ## Ce que vous avez ensuite
 
-- La commande `oar`. Dans un terminal, [`oar` seul ouvre un menu](https://oar.sh/fr/docs/reference/oar-command/#menu) avec l’état du
-  relais et les autres commandes. [`oar setup`](https://oar.sh/fr/docs/reference/oar-command/#setup) modifie les réglages (accès pour
-  d’autres appareils, port, token), et [`oar url`](https://oar.sh/fr/docs/reference/oar-command/#url) réaffiche l’URL du relais.
+- La commande `oar`. Dans un terminal, [`oar` seul ouvre un menu](https://github.com/oar-sh/oar/wiki/La-commande-oar-%28FR%29#menu) avec l’état du
+  relais et les autres commandes. [`oar setup`](https://github.com/oar-sh/oar/wiki/La-commande-oar-%28FR%29#setup) modifie les réglages (accès pour
+  d’autres appareils, port, token), et [`oar url`](https://github.com/oar-sh/oar/wiki/La-commande-oar-%28FR%29#url) réaffiche l’URL du relais.
 - Une config, et un token du relais affiché une seule fois. Avec l’accès par défaut, le relais
   n’est joignable que depuis cette machine, à `http://localhost:3333/` ou au
   port libre suivant.
@@ -631,7 +631,7 @@ oar --version
 oar doctor
 ```
 
-[`oar doctor`](https://oar.sh/fr/docs/reference/oar-command/#doctor) affiche la version, Node.js, le mode d’installation, le dossier d’état, le
+[`oar doctor`](https://github.com/oar-sh/oar/wiki/La-commande-oar-%28FR%29#doctor) affiche la version, Node.js, le mode d’installation, le dossier d’état, le
 chemin de la config, le port, si un token du relais est défini (<kbd>Ajouté en 0.9.27</kbd> `set (hashed)`), le chemin et la taille de
 la base de données, <kbd>Ajouté en 0.9.20</kbd> le dossier de sauvegarde et ses
 sauvegardes, quelles CLI de fournisseur répondent et, <kbd>Ajouté en 0.9.24</kbd> le
@@ -641,7 +641,7 @@ dossier des SDK d’agent avec l’état de chaque SDK. Il ne change rien.
 
 ## Dépannage
 
-Pour les problèmes après l’installation, voir [Dépannage](https://oar.sh/fr/docs/troubleshooting/#starting).
+Pour les problèmes après l’installation, voir [Dépannage](https://github.com/oar-sh/oar/wiki/D%C3%A9pannage-%28FR%29#starting).
 
 | Symptôme | Que faire |
 |---|---|
@@ -654,7 +654,7 @@ Pour les problèmes après l’installation, voir [Dépannage](https://oar.sh/fr
 | Le relais s’arrête au démarrage avec `better-sqlite3 has no prebuilt SQLite binding for …` | <kbd>Ajouté en 0.9.23</kbd> Termux, ARM 32 bits ou FreeBSD : lancez `oar build-native`, puis redémarrez le relais. Voir [Termux, ARM 32 bits, FreeBSD](#build-native) |
 | Le relais s’arrête au démarrage avec `The SQLite binding that better-sqlite3 ships for … does not load on this system` | <kbd>Ajouté en 0.9.23</kbd> La glibc du système est antérieure à 2.34. Mettez à jour le système d’exploitation, ou restez sur 0.9.22. Voir [Linux exige glibc 2.34](#glibc) |
 | Une erreur `koffi` après l’installation de 0.9.23 avec npm 12 | Seulement 0.9.23 : npm 12 a sauté le script d’installation de koffi. Réinstallez-la avec `npm install -g @oar-sh/oar@0.9.23 --allow-scripts=koffi`, ou installez la version actuelle, qui n’a besoin d’aucun flag |
-| Un chat Claude, Claude API, DeepSeek ou Cursor attend avec `Installing the … SDK`, ou la ligne de son SDK indique *Install failed* (Échec de l’installation) | <kbd>Ajouté en 0.9.24</kbd> Le relais télécharge le SDK d’agent une fois par version. Voir [SDK d’agent](https://oar.sh/fr/docs/troubleshooting/#agent-sdks) dans Dépannage |
+| Un chat Claude, Claude API, DeepSeek ou Cursor attend avec `Installing the … SDK`, ou la ligne de son SDK indique *Install failed* (Échec de l’installation) | <kbd>Ajouté en 0.9.24</kbd> Le relais télécharge le SDK d’agent une fois par version. Voir [SDK d’agent](https://github.com/oar-sh/oar/wiki/D%C3%A9pannage-%28FR%29#agent-sdks) dans Dépannage |
 | L’installateur dit `no terminal to ask on` | Ajoutez `--yes` : `curl -fsSL oar.sh/install \| sh -s -- --yes` |
 | L’installateur dit `refusing to run as root` | Relancez-le sous votre propre utilisateur, sans `sudo` |
 | Pas de téléchargement Node.js pour votre système (musl, autre processeur) | Installez vous-même Node.js 22.13 ou plus récent, puis relancez l’installateur |

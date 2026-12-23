@@ -9,7 +9,7 @@ pregunta en la conversación en lugar de adivinar. Respondes en la tarjeta, desd
 cualquier dispositivo, y el agente sigue con tu respuesta. La tarjeta es igual
 en todos los proveedores; esta página trata de cómo responderla. Qué herramienta
 llama un agente para preguntar, y sus parámetros, están en la página
-[ask_user](https://oar.sh/es/docs/reference/agent-tools/ask-user/).
+[ask_user](https://github.com/oar-sh/oar/wiki/ask_user-%28ES%29).
 
 <a id="where"></a>
 
@@ -23,7 +23,7 @@ llama un agente para preguntar, y sus parámetros, están en la página
   la hora a la que caduca la tarjeta.
 - **En la lista de conversaciones.** La fila muestra **N open** (N abiertas), y
   el título se pone en rojo mientras la sesión te espera. Consulta
-  [La lista de conversaciones](https://oar.sh/es/docs/sessions/conversation-list/#row).
+  [La lista de conversaciones](https://github.com/oar-sh/oar/wiki/La-lista-de-conversaciones-%28ES%29#row).
 - **En la cabecera.** Un botón dice **❓ 1 open question** (1 pregunta abierta)
   (o el número que sea). Cuando las tarjetas abiertas están en otra conversación,
   añade *latest in* (la más reciente en) y el título de esa conversación. Hacer
@@ -36,7 +36,7 @@ llama un agente para preguntar, y sus parámetros, están en la página
   un teléfono en vertical siempre lo hace. <kbd>Nuevo en 0.9.22</kbd> Las preguntas que un
   agente hace sin esperar no se cuentan ahí: están detrás de
   [📓](#notebook).
-- **Como [notificación push](https://oar.sh/es/docs/devices/notifications/#events)**, si activaste **Questions from the agent** (Preguntas del agente)
+- **Como [notificación push](https://github.com/oar-sh/oar/wiki/Notificaciones-push-%28ES%29#events)**, si activaste **Questions from the agent** (Preguntas del agente)
   en **Settings → Notifications** (Ajustes → Notificaciones). Las notificaciones
   solo se envían mientras ningún dispositivo tiene OAR en primer plano. Una
   notificación puede llevar hasta tres de las opciones como botones, tantas como
@@ -44,7 +44,7 @@ llama un agente para preguntar, y sus parámetros, están en la página
   más de 120 caracteres no recibe botón. Si la respuesta no llega (la tarjeta se
   respondió en otro sitio, ha caducado o estás sin conexión), tocar abre la
   conversación en su lugar. Consulta
-  [Ajustes](https://oar.sh/es/docs/reference/settings/#notifications).
+  [Ajustes](https://github.com/oar-sh/oar/wiki/Settings-%28Ajustes%29-%28ES%29#notifications).
 
 <a id="answering"></a>
 
@@ -146,10 +146,10 @@ otro agente, en este relay o en otro, no puede responderlas.
 
 | Tarjeta | Se pide cuando | Botones |
 |---|---|---|
-| Iniciar sesiones | Un agente quiere iniciar su primera sesión en este relay. Consulta [Sesiones de agente](https://oar.sh/es/docs/agents-together/agent-sessions/#approval). | **Allow** (Permitir), **Deny** (Denegar) |
-| Vigilar sesiones | Un agente quiere suscribirse a lo que pasa en otras sesiones. Consulta [Sesiones vigiladas](https://oar.sh/es/docs/agents-together/watching-sessions/). | **Allow**, **Deny** |
+| Iniciar sesiones | Un agente quiere iniciar su primera sesión en este relay. Consulta [Sesiones de agente](https://github.com/oar-sh/oar/wiki/Sesiones-de-agente-%28ES%29#approval). | **Allow** (Permitir), **Deny** (Denegar) |
+| Vigilar sesiones | Un agente quiere suscribirse a lo que pasa en otras sesiones. Consulta [Sesiones vigiladas](https://github.com/oar-sh/oar/wiki/Sesiones-vigiladas-%28ES%29). | **Allow**, **Deny** |
 | Acción de escritura | En modo *ask* o *plan*, un agente quiere enviar, iniciar, responder, detener o archivar en otra sesión o en un relay emparejado. | **Allow**, **Deny** |
-| Protección contra bucles | Un agente ha enviado 30 prompts a otros agentes sin un mensaje tuyo, o <kbd>Nuevo en 0.9.28</kbd> el número fijado en **Loop guard** (Protección contra bucles). Consulta [La protección contra bucles](https://oar.sh/es/docs/agents-together/agent-sessions/#loop-guard). | **Allow**, <kbd>Nuevo en 0.9.28</kbd> **Allow for this session** (Permitir en esta sesión), **Deny** |
+| Protección contra bucles | Un agente ha enviado 30 prompts a otros agentes sin un mensaje tuyo, o <kbd>Nuevo en 0.9.28</kbd> el número fijado en **Loop guard** (Protección contra bucles). Consulta [La protección contra bucles](https://github.com/oar-sh/oar/wiki/Sesiones-de-agente-%28ES%29#loop-guard). | **Allow**, <kbd>Nuevo en 0.9.28</kbd> **Allow for this session** (Permitir en esta sesión), **Deny** |
 | Permiso de herramienta en Claude Cloud | El agente en la nube pide usar una herramienta. | **Allow**, **Deny** |
 | Permiso de herramienta en Copilot en modo *ask* | Copilot quiere ejecutar una herramienta que cambia algo. La lectura no se pregunta. La tarjeta describe la acción. | **Approve** (Aprobar), **Deny** |
 | **Safety check** (Comprobación de seguridad) <kbd>Nuevo en 0.9.22</kbd> | Claude Code marca una llamada a herramienta de una sesión de Claude, Claude API o DeepSeek como reservada a una persona, o <kbd>Nuevo en 0.9.27</kbd> una edición de un archivo que marca como sensible. Consulta [Safety check](#safety-check). | **Allow once** (Permitir una vez), **Deny** |
@@ -169,22 +169,22 @@ acción, y tu texto llega al agente como motivo. Un simple **Deny** solo le dice
 que lo has rechazado.
 
 Cuándo aparece cada una de las tarjetas del relay, y qué cubre **Allow**, está
-en la página [relay_tool](https://oar.sh/es/docs/reference/agent-tools/remote-relay/#approvals). Un
+en la página [relay_tool](https://github.com/oar-sh/oar/wiki/relay_tool-%28ES%29#approvals). Un
 plan que el agente quiere que revises no es una tarjeta de pregunta; consulta el
-[tablero del plan](https://oar.sh/es/docs/conversation/plan-board/).
+[tablero del plan](https://github.com/oar-sh/oar/wiki/El-tablero-del-plan-%28ES%29).
 
 <a id="safety-check"></a>
 
 ### Safety check (Comprobación de seguridad) <kbd>Nuevo en 0.9.22</kbd>
 
-Las sesiones de [Claude](https://oar.sh/es/docs/providers/claude/), [Claude API](https://oar.sh/es/docs/providers/claude-api/)
-y [DeepSeek](https://oar.sh/es/docs/providers/deepseek/) se ejecutan sobre Claude Code, y el
+Las sesiones de [Claude](https://github.com/oar-sh/oar/wiki/Claude-%28ES%29), [Claude API](https://github.com/oar-sh/oar/wiki/Claude-API-%28ES%29)
+y [DeepSeek](https://github.com/oar-sh/oar/wiki/DeepSeek-%28ES%29) se ejecutan sobre Claude Code, y el
 relay permite las llamadas a herramientas por las que pregunta Claude Code. Hay
 un tipo que ya no permite: una llamada que Claude Code marca como reservada a
 una persona, que ninguna regla ni aprobación automática puede permitir. Un
 `rm -rf` de la carpeta de trabajo o de una carpeta del sistema es una de ellas.
 Una llamada así espera ahora en una tarjeta **Safety check**, en su sesión y en
-la [Inbox](https://oar.sh/es/docs/agents-together/questions/#inbox), hasta que decidas.
+la [Inbox](https://github.com/oar-sh/oar/wiki/Preguntas-que-no-bloquean%2C-y-la-Inbox-%28ES%29#inbox), hasta que decidas.
 
 La tarjeta muestra, de arriba abajo:
 
@@ -222,7 +222,7 @@ Lo que hace:
   respuesta, y una respuesta escrita se rechaza.
 - Solo tú puedes responderla. Ningún agente, de este relay ni de otro, la ve
   entre las preguntas de una sesión, y `answer_question` se rechaza para ella.
-  Un agente que [vigila](https://oar.sh/es/docs/agents-together/watching-sessions/) la sesión
+  Un agente que [vigila](https://github.com/oar-sh/oar/wiki/Sesiones-vigiladas-%28ES%29) la sesión
   recibe aun así un evento `question_asked` por ella, marcado *(a Safety check:
   the user's to answer)* y sin su id de pregunta. <kbd>Nuevo en 0.9.27</kbd> El evento solo
   lleva la primera línea fija de la tarjeta y, para un archivo sensible, la
@@ -240,7 +240,7 @@ Lo que no hace: <kbd>Nuevo en 0.9.27</kbd> aparte de las ediciones de archivos s
 herramientas de estas sesiones se siguen permitiendo como antes. Claude Cloud
 tiene sus propias tarjetas de permiso de herramienta y no tiene Safety check.
 Una sesión funciona con el Safety check en cuanto su worker ejecuta 0.9.22;
-consulta las [notas de actualización](https://oar.sh/es/docs/updates/#upgrade-0-9-22).
+consulta las [notas de actualización](https://github.com/oar-sh/oar/wiki/Actualizar-OAR-%28ES%29#upgrade-0-9-22).
 
 <a id="sensitive-files"></a>
 
@@ -320,9 +320,9 @@ sandbox.
   (Corregirá el rumbo cuando respondas la pregunta). El mensaje se retiene y
   entra en el turn en cuanto has respondido. En los demás proveedores, el botón
   dice **Queue** de todos modos. Consulta
-  [Los turns y la queue](https://oar.sh/es/docs/sessions/turns-and-the-queue/).
+  [Los turns y la queue](https://github.com/oar-sh/oar/wiki/Los-turns-y-la-queue-%28ES%29).
 - **Cuánto espera.** 8 horas;
-  consulta [Cuánto espera una tarjeta](https://oar.sh/es/docs/reference/agent-tools/ask-user/#timeout).
+  consulta [Cuánto espera una tarjeta](https://github.com/oar-sh/oar/wiki/ask_user-%28ES%29#timeout).
   La tarjeta muestra cuándo caduca. Después desaparece, y al agente se le dice:
 
   ```text
@@ -330,7 +330,7 @@ sandbox.
   ```
 
   Lo que hace entonces depende del agente y del
-  [modo del relay](https://oar.sh/es/docs/sessions/relay-modes/#agent-tools).
+  [modo del relay](https://github.com/oar-sh/oar/wiki/Modos-del-relay-%28ES%29#agent-tools).
 - **Detener.** Detener el turn termina la espera del agente. La tarjeta
   desaparece y ya no se puede responder. Un turn que se cancela o falla cierra
   sus tarjetas de la misma forma. <kbd>Nuevo en 0.9.29</kbd> Lo mismo ocurre al cancelar
@@ -344,7 +344,7 @@ sandbox.
 
 ## Responder desde otro sitio
 
-<kbd>Nuevo en 0.9.16</kbd> La [Inbox](https://oar.sh/es/docs/agents-together/questions/#inbox) de la barra lateral lista todas las tarjetas que espera una sesión, en
+<kbd>Nuevo en 0.9.16</kbd> La [Inbox](https://github.com/oar-sh/oar/wiki/Preguntas-que-no-bloquean%2C-y-la-Inbox-%28ES%29#inbox) de la barra lateral lista todas las tarjetas que espera una sesión, en
 este relay y en los relays emparejados, junto con las preguntas que los agentes
 hicieron sin esperar. Una tarjeta de este relay se responde ahí como en su
 sesión; la tarjeta de un relay emparejado se abre allí.
@@ -356,23 +356,23 @@ sesión; la tarjeta de un relay emparejado se abre allí.
   respuesta se pone en cola con el aviso *You are offline. Answer queued — it
   will send when the connection returns.* (Estás sin conexión. Respuesta en cola:
   se enviará cuando vuelva la conexión.)
-- **claude.ai.** Una tarjeta de una conversación de [Claude Cloud](https://oar.sh/es/docs/providers/claude-cloud/), sea una pregunta o un
+- **claude.ai.** Una tarjeta de una conversación de [Claude Cloud](https://github.com/oar-sh/oar/wiki/Claude-Cloud-%28ES%29), sea una pregunta o un
   permiso de herramienta, también se puede responder en claude.ai. La tarjeta
   desaparece en OAR.
 - **Ningún otro agente.** <kbd>Nuevo en 0.9.27</kbd> Ningún agente responde ni descarta
   una tarjeta, de su propia sesión o de otra, en este relay o en uno
-  emparejado: [`answer_question`](https://oar.sh/es/docs/reference/agent-tools/remote-relay/#answer-question)
+  emparejado: [`answer_question`](https://github.com/oar-sh/oar/wiki/relay_tool-%28ES%29#answer-question)
   se rechaza con *Only the person can answer questions; ask them in the relay
   UI*. Antes de 0.9.27, un agente podía responder una tarjeta de pregunta
-  normal de otra sesión. Consulta [Lo que pueden hacer los agentes](https://oar.sh/es/docs/security/#agent-tokens).
+  normal de otra sesión. Consulta [Lo que pueden hacer los agentes](https://github.com/oar-sh/oar/wiki/Seguridad-%28ES%29#agent-tokens).
 - **La tarjeta de un relay emparejado** se responde en ese relay, con la sesión
   iniciada allí. La Inbox de aquí la muestra con **Open there** (Abrir allí),
   y, para un relay con 0.9.27, con botones de opción que la abren allí en una
   ventana pequeña; consulta
-  [Responder en una ventana emergente](https://oar.sh/es/docs/agents-together/questions/#popup).
+  [Responder en una ventana emergente](https://github.com/oar-sh/oar/wiki/Preguntas-que-no-bloquean%2C-y-la-Inbox-%28ES%29#popup).
   <kbd>Nuevo en 0.9.44</kbd> Cuando ese relay deja que este la responda, también se
   responde en la Inbox de aquí; consulta
-  [Tarjetas de un relay emparejado](https://oar.sh/es/docs/agents-together/questions/#paired-answers).
+  [Tarjetas de un relay emparejado](https://github.com/oar-sh/oar/wiki/Preguntas-que-no-bloquean%2C-y-la-Inbox-%28ES%29#paired-answers).
 
 <a id="after"></a>
 
@@ -398,7 +398,7 @@ conversación.
 
 ## 📓 Preguntas que no bloquean <kbd>Nuevo en 0.9.22</kbd>
 
-Una pregunta que un agente hace con [`ask`](https://oar.sh/es/docs/agents-together/questions/)
+Una pregunta que un agente hace con [`ask`](https://github.com/oar-sh/oar/wiki/Preguntas-que-no-bloquean%2C-y-la-Inbox-%28ES%29)
 de `relay_tool` no detiene su turn, así que no es una tarjeta al final de la
 conversación. La conversación la guarda detrás de **📓** en la cabecera, y el
 turn que preguntó muestra una línea para ella.
@@ -410,7 +410,7 @@ turn que preguntó muestra una línea para ella.
 - **📓** aparece mientras la conversación abierta tiene una pregunta en espera,
   con el número al lado. Es el primero de los botones de iconos de la cabecera.
   Cuando la cabecera no tiene sitio para él, es **📓 Questions (2 open)**
-  (Preguntas, 2 abiertas) en el [menú `︙`](https://oar.sh/es/docs/conversation/menu/#icons). Su
+  (Preguntas, 2 abiertas) en el [menú `︙`](https://github.com/oar-sh/oar/wiki/El-men%C3%BA-de-la-conversaci%C3%B3n-%28ES%29#icons). Su
   información emergente dice algo como *Questions (2 open)*.
 - Mientras espera una pregunta urgente, una que el agente hizo con la urgencia
   `now`, el número es el de las urgentes, en rojo, y la información emergente
@@ -447,7 +447,7 @@ cierran.
 <kbd>Nuevo en 0.9.32</kbd> La parte superior de la lista tiene **Unanswered** (Sin
 responder), que oculta lo respondido en el último día, y **➖** / **➕**, que
 pliegan cada pregunta a una sola línea y las vuelven a abrir. Ambos se
-comparten con la [Inbox](https://oar.sh/es/docs/agents-together/questions/#filters): una
+comparten con la [Inbox](https://github.com/oar-sh/oar/wiki/Preguntas-que-no-bloquean%2C-y-la-Inbox-%28ES%29#filters): una
 tarjeta plegada aquí también queda plegada allí. Mientras el puntero o el foco
 están en la lista, esta ya no se mueve cuando cambia la cabecera de arriba; se
 vuelve a colocar en cuanto sales de ella.
@@ -473,14 +473,14 @@ texto que estás leyendo ya no se mueve.
 
 Una pregunta en espera cuyo turn no está en la página aparece en su lugar como
 una línea al final de la conversación: una hecha para otra sesión, una que se
-conservó tras una [compactación](https://oar.sh/es/docs/sessions/compacting/) y una hecha antes
+conservó tras una [compactación](https://github.com/oar-sh/oar/wiki/Compactar-una-conversaci%C3%B3n-%28ES%29) y una hecha antes
 de 0.9.22.
 
 <a id="notebook-inbox"></a>
 
 ### Desde la Inbox
 
-En la [Inbox](https://oar.sh/es/docs/agents-together/questions/#inbox), el enlace a la sesión de
+En la [Inbox](https://github.com/oar-sh/oar/wiki/Preguntas-que-no-bloquean%2C-y-la-Inbox-%28ES%29#inbox), el enlace a la sesión de
 una pregunta de este relay abre esa sesión con 📓 abierto en la pregunta.
 
 <a id="by-provider"></a>
@@ -496,7 +496,7 @@ una pregunta de este relay abre esa sesión con 📓 abierto en la pregunta.
 | Grok | Sin tarjetas. Su protocolo de agente no tiene forma de preguntar, así que un agente de Grok pregunta en el texto de su respuesta y espera tu siguiente mensaje. |
 
 Qué herramienta usa cada proveedor para preguntar, y sus parámetros, están en la
-[tabla de la página ask_user](https://oar.sh/es/docs/reference/agent-tools/ask-user/#by-provider).
+[tabla de la página ask_user](https://github.com/oar-sh/oar/wiki/ask_user-%28ES%29#by-provider).
 
 ---
 

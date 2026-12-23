@@ -10,7 +10,7 @@ una llamada HTTP publica. La construyes una vez en el navegador, como grafo o
 como texto, y el relay la ejecuta a mano, según una programación, desde un
 webhook o ante un evento del relay, y guarda cada ejecución, cada paso y cada
 intento. Los agentes leen, cambian y ejecutan pipelines con
-[`relay_tool`](https://oar.sh/es/docs/reference/agent-tools/remote-relay/#pipelines), con tu
+[`relay_tool`](https://github.com/oar-sh/oar/wiki/relay_tool-%28ES%29#pipelines), con tu
 permiso.
 
 Esta página es la guía para ti como usuario. La referencia completa, con cada
@@ -420,7 +420,7 @@ nueva.
 ## Pasos en un relay emparejado
 
 Un ejecutor con `relay:` ejecuta su sesión en un
-[relay emparejado](https://oar.sh/es/docs/agents-together/remote-relays/), y un segmento de
+[relay emparejado](https://github.com/oar-sh/oar/wiki/Relays-remotos-y-emparejamiento-%28ES%29), y un segmento de
 script con `relay:` ejecuta allí su programa. Ambos necesitan aquí el permiso
 *Full* del emparejamiento. Un script allí necesita *Full* en ambos sentidos:
 el permiso de ese relay para este también debe ser *Full*, y su propietario
@@ -667,7 +667,7 @@ Los agentes leen y escriben los scripts de una pipeline mediante
 ## Reflejar las ejecuciones en un proyecto
 
 Una pipeline puede reflejar sus ejecuciones en un
-[proyecto](https://oar.sh/es/docs/agents-together/projects/) de este relay. Con `project:` en
+[proyecto](https://github.com/oar-sh/oar/wiki/Proyectos-%28ES%29) de este relay. Con `project:` en
 su cabecera, cada ejecución recibe un hito y un tramo por segmento, que las
 sesiones de los pasos reservan e implementan, y que se verifican con una
 revisión superada o por el propietario que respondió a una puerta de
@@ -719,7 +719,7 @@ del workspace.
   vuelve a la raíz del workspace.
 - Un cambio se aplica a los pasos que empiezan después, sin reinicio.
 - `COPILOT_PIPELINE_ROOT` en el entorno del relay gana sobre el ajuste (ver
-  [Variables de entorno](https://oar.sh/es/docs/reference/environment-variables/#relay)), y
+  [Variables de entorno](https://github.com/oar-sh/oar/wiki/Variables-de-entorno-%28ES%29#relay)), y
   Settings la muestra entonces como solo lectura.
 - Solo tú la fijas. Los agentes y los relays emparejados no pueden ni leerla
   ni cambiarla. Un script que este relay ejecuta para un relay emparejado usa
@@ -733,7 +733,7 @@ del workspace.
 
 Los agentes trabajan con pipelines mediante `relay_tool`, en este relay o en
 uno emparejado; los detalles están en
-[`relay_tool`](https://oar.sh/es/docs/reference/agent-tools/remote-relay/#pipelines).
+[`relay_tool`](https://github.com/oar-sh/oar/wiki/relay_tool-%28ES%29#pipelines).
 
 - `list_pipelines`: las pipelines, cada una con su línea `use`.
 - `read_pipeline`: el texto, los problemas, las revisiones y los

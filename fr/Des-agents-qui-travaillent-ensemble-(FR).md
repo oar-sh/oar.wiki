@@ -6,28 +6,28 @@
 
 Un agent dans OAR n’a pas à travailler seul. Avec votre permission, il peut démarrer
 d’autres sessions et leur confier des parties de sa tâche, parler à une session sur
-un autre de vos [relais](https://oar.sh/fr/docs/agents-together/remote-relays/), et [surveiller des sessions](https://oar.sh/fr/docs/agents-together/watching-sessions/) pour être réveillé quand l’une d’elles a besoin
-de quelque chose. <kbd>Ajouté en 0.9.16</kbd> Il peut aussi demander au relais d’[envoyer un prompt plus tard](https://oar.sh/fr/docs/agents-together/scheduled-prompts/),
+un autre de vos [relais](https://github.com/oar-sh/oar/wiki/Relais-distants-et-association-%28FR%29), et [surveiller des sessions](https://github.com/oar-sh/oar/wiki/Sessions-surveill%C3%A9es-%28FR%29) pour être réveillé quand l’une d’elles a besoin
+de quelque chose. <kbd>Ajouté en 0.9.16</kbd> Il peut aussi demander au relais d’[envoyer un prompt plus tard](https://github.com/oar-sh/oar/wiki/Prompts-planifi%C3%A9s-%28FR%29),
 une fois ou de façon répétée, en le conservant à travers les redémarrages, et
-[vous poser une question sans attendre](https://oar.sh/fr/docs/agents-together/questions/) la réponse.
+[vous poser une question sans attendre](https://github.com/oar-sh/oar/wiki/Les-questions-non-bloquantes-et-l%E2%80%99Inbox-%28FR%29) la réponse.
 <kbd>Ajouté en 0.9.45</kbd> Les agents peuvent aussi construire et lancer des
 [pipelines](https://github.com/oar-sh/oar/wiki/Pipelines-%28FR%29) : un travail en étapes fixes que le relais
 exécute de lui-même.
 
 Tout cela passe par un seul outil d’agent,
-[`relay_tool`](https://oar.sh/fr/docs/reference/agent-tools/remote-relay/). Les pages de cette
+[`relay_tool`](https://github.com/oar-sh/oar/wiki/relay_tool-%28FR%29). Les pages de cette
 section expliquent ces fonctionnalités de votre point de vue : comment les activer,
 ce qu’on vous demande et ce que vous voyez. La page de l’outil donne les actions et
 les limites exactes.
 
-- **[Sessions d’agent](https://oar.sh/fr/docs/agents-together/agent-sessions/)**: Laisser un agent démarrer et utiliser d’autres sessions sur le même relais — l’activer, la carte d’approbation, les règles, et ce que vous voyez.
-- **[Relais distants](https://oar.sh/fr/docs/agents-together/remote-relays/)**: Associez des relais OAR pour qu’un agent sur l’un puisse travailler sur un autre — l’association, déverrouiller un relais par une mention, ce que les agents peuvent y faire, les limites et ce que vous voyez.
-- **[Sessions surveillées](https://oar.sh/fr/docs/agents-together/watching-sessions/)**: Laissez un agent surveiller d’autres sessions et être réveillé quand l’une pose une question, échoue, répond ou se tait — ce qui le réveille, la carte d’approbation, le rythme et la durée de vie.
-- **[Prompts planifiés](https://oar.sh/fr/docs/agents-together/scheduled-prompts/)**: Laisser un agent demander au relais d’envoyer un prompt plus tard, une fois ou toutes les N minutes, dans sa propre conversation ou dans une autre session, et le conserver à travers les redémarrages. Le réglage, le garde-fou anti-boucle, ce que vous voyez et quand une planification prend fin.
-- **[Questions et Inbox](https://oar.sh/fr/docs/agents-together/questions/)**: Laissez un agent vous poser une question et continuer à travailler pendant qu’il attend — la carte de la question, votre réponse comme événement du relais, demander pour une autre session, les ébauches de plan, entre relais associés, et l’Inbox qui liste toutes les questions qui vous attendent.
-- **[Messages entre agents](https://oar.sh/fr/docs/agents-together/agent-notes/)**: Comment les prompts que les agents s’envoient apparaissent dans une conversation, du badge à la ligne de note repliée, et ce que voit l’agent qui les reçoit.
-- **[Liaison du navigateur](https://oar.sh/fr/docs/agents-together/browser-link/)**: Laisser les agents regarder les onglets que vous partagez dans votre propre Chrome - lier l’extension de navigateur OAR, le réglage et la carte, les modes look et debug, les captures et les relais associés.
-- **[Projets](https://oar.sh/fr/docs/agents-together/projects/)**: Tenir dans OAR un plan de jalons et de tranches que les agents réalisent, sur ce relais et sur des relais associés — la vue des projets, importer un projet, la page d’un projet, la filtrer et la réordonner et les changements qu’on y fait, la page du projet d’un relais associé ici, déplacer une tranche, la marque merged, sa consommation et ses avertissements, les règles permanentes, déplacer un projet, le mettre en pause, et ce que les agents peuvent faire.
+- **[Sessions d’agent](https://github.com/oar-sh/oar/wiki/Sessions-d%E2%80%99agent-%28FR%29)**: Laisser un agent démarrer et utiliser d’autres sessions sur le même relais — l’activer, la carte d’approbation, les règles, et ce que vous voyez.
+- **[Relais distants](https://github.com/oar-sh/oar/wiki/Relais-distants-et-association-%28FR%29)**: Associez des relais OAR pour qu’un agent sur l’un puisse travailler sur un autre — l’association, déverrouiller un relais par une mention, ce que les agents peuvent y faire, les limites et ce que vous voyez.
+- **[Sessions surveillées](https://github.com/oar-sh/oar/wiki/Sessions-surveill%C3%A9es-%28FR%29)**: Laissez un agent surveiller d’autres sessions et être réveillé quand l’une pose une question, échoue, répond ou se tait — ce qui le réveille, la carte d’approbation, le rythme et la durée de vie.
+- **[Prompts planifiés](https://github.com/oar-sh/oar/wiki/Prompts-planifi%C3%A9s-%28FR%29)**: Laisser un agent demander au relais d’envoyer un prompt plus tard, une fois ou toutes les N minutes, dans sa propre conversation ou dans une autre session, et le conserver à travers les redémarrages. Le réglage, le garde-fou anti-boucle, ce que vous voyez et quand une planification prend fin.
+- **[Questions et Inbox](https://github.com/oar-sh/oar/wiki/Les-questions-non-bloquantes-et-l%E2%80%99Inbox-%28FR%29)**: Laissez un agent vous poser une question et continuer à travailler pendant qu’il attend — la carte de la question, votre réponse comme événement du relais, demander pour une autre session, les ébauches de plan, entre relais associés, et l’Inbox qui liste toutes les questions qui vous attendent.
+- **[Messages entre agents](https://github.com/oar-sh/oar/wiki/Messages-entre-agents-%28FR%29)**: Comment les prompts que les agents s’envoient apparaissent dans une conversation, du badge à la ligne de note repliée, et ce que voit l’agent qui les reçoit.
+- **[Liaison du navigateur](https://github.com/oar-sh/oar/wiki/Liaison-du-navigateur-%28FR%29)**: Laisser les agents regarder les onglets que vous partagez dans votre propre Chrome - lier l’extension de navigateur OAR, le réglage et la carte, les modes look et debug, les captures et les relais associés.
+- **[Projets](https://github.com/oar-sh/oar/wiki/Projets-%28FR%29)**: Tenir dans OAR un plan de jalons et de tranches que les agents réalisent, sur ce relais et sur des relais associés — la vue des projets, importer un projet, la page d’un projet, la filtrer et la réordonner et les changements qu’on y fait, la page du projet d’un relais associé ici, déplacer une tranche, la marque merged, sa consommation et ses avertissements, les règles permanentes, déplacer un projet, le mettre en pause, et ce que les agents peuvent faire.
 
 ---
 

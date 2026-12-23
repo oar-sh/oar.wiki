@@ -21,26 +21,26 @@ relay's machine, in a headless worker per conversation on the SDK that comes
 with the Copilot CLI, and uses the CLI's login there. <kbd>Added in 0.9.28</kbd> The
 **Copilot** sub-tab can install and update the CLI. Before 0.9.28 Copilot could
 also run on an Extension engine, chosen on that sub-tab; it was removed. See
-[GitHub Copilot](https://oar.sh/docs/providers/github-copilot/).
+[GitHub Copilot](https://github.com/oar-sh/oar/wiki/GitHub-Copilot).
 
 **OpenAI (BYOK).** The Copilot agent pointed at an OpenAI-compatible endpoint
 with your own API key. It needs the key, and takes an optional
 base URL, all on the **OpenAI** sub-tab. It runs on the Copilot worker, so the
 Copilot CLI must be installed on the relay's machine and run once. See
-[OpenAI](https://oar.sh/docs/providers/openai/).
+[OpenAI](https://github.com/oar-sh/oar/wiki/OpenAI-and-OpenAI-Image).
 
 **OpenAI Image (BYOK).** A chat whose replies are images. No agent runs: the
 relay calls the OpenAI Images API itself, with the same key. Its worker is the
 Copilot one too, so it needs the Copilot CLI installed as well. Under a
-generated image, [**Edit this image**](https://oar.sh/docs/providers/openai/#image-edit)
+generated image, [**Edit this image**](https://github.com/oar-sh/oar/wiki/OpenAI-and-OpenAI-Image#image-edit)
 iterates on it.
 
 **Claude.** The Claude Agent SDK, in a worker per conversation on the relay's
 machine. It uses the Claude login there, which you can switch on the **Claude**
 sub-tab, so there is no key to enter. Switch it on with **Enable Claude for New
-Chat model selection**. See [Claude](https://oar.sh/docs/providers/claude/).
+Chat model selection**. See [Claude](https://github.com/oar-sh/oar/wiki/Claude).
 
-**[Claude API](https://oar.sh/docs/providers/claude-api/)** <kbd>Added in 0.9.18</kbd>**.** The same
+**[Claude API](https://github.com/oar-sh/oar/wiki/Claude-API)** <kbd>Added in 0.9.18</kbd>**.** The same
 Claude agent, billed to a Claude Console API key instead of your subscription.
 Paste the key into the **Claude API** sub-tab. A Claude chat can move between
 the subscription and the key between turns, and an optional monthly cap stops
@@ -51,18 +51,18 @@ runs in a sandbox at Anthropic, on its own clone of a GitHub repository, and
 results come back as branches. Nothing on your machine is visible to it. It
 needs the relay machine's Claude login (a claude.ai account) with GitHub
 connected, and it is billed to that account. Switch it on with **Enable Claude
-Cloud for New Chat**. See [Claude Cloud](https://oar.sh/docs/providers/claude-cloud/).
+Cloud for New Chat**. See [Claude Cloud](https://github.com/oar-sh/oar/wiki/Claude-Cloud).
 
-**[Cursor](https://oar.sh/docs/providers/cursor/).** The Cursor Agent SDK, in a worker per conversation on the relay's
+**[Cursor](https://github.com/oar-sh/oar/wiki/Cursor).** The Cursor Agent SDK, in a worker per conversation on the relay's
 machine. It needs your Cursor API key, pasted into the **Cursor** sub-tab, and
 **Enable Cursor for New Chat model selection**.
 
-**[Grok](https://oar.sh/docs/providers/grok/).** The Grok CLI, driven on the relay's machine with the account the CLI
+**[Grok](https://github.com/oar-sh/oar/wiki/Grok).** The Grok CLI, driven on the relay's machine with the account the CLI
 is signed in to. You can sign in and out from the **Grok** sub-tab, or <kbd>Added in 0.9.41</kbd> save an xAI API
 key there. Switch it on
 with **Enable Grok for New Chat model selection**.
 
-**[DeepSeek](https://oar.sh/docs/providers/deepseek/)** <kbd>Added in 0.9.17</kbd>**.** Claude Code on the
+**[DeepSeek](https://github.com/oar-sh/oar/wiki/DeepSeek)** <kbd>Added in 0.9.17</kbd>**.** Claude Code on the
 relay's machine, pointed at DeepSeek's Anthropic-compatible API with your
 DeepSeek API key, so it has the Claude features below. It needs no Claude login
 and no CLI of its own: paste the key into the **DeepSeek** sub-tab. Turns are
@@ -73,7 +73,7 @@ billed to the DeepSeek account.
 ## What the agent SDKs contact
 
 OAR itself sends nothing anywhere but the update check, which is off until you
-switch it on; see [What leaves your machine](https://oar.sh/docs/remote-access/security/#leaves).
+switch it on; see [What leaves your machine](https://github.com/oar-sh/oar/wiki/What-OAR-exposes%2C-and-what-it-does-not#leaves).
 The three agent SDKs OAR runs, and the CLIs that come with them, talk to
 their own services from the relay's machine whenever a chat of theirs runs:
 
@@ -86,7 +86,7 @@ their own services from the relay's machine whenever a chat of theirs runs:
   Claude API key; DeepSeek chats on DeepSeek's endpoint instead. In Claude and
   Claude API chats, Claude Code also makes its own calls to Anthropic, for
   update checks, telemetry and error reports, as it does anywhere. A DeepSeek
-  chat switches those off; see [DeepSeek](https://oar.sh/docs/providers/deepseek/).
+  chat switches those off; see [DeepSeek](https://github.com/oar-sh/oar/wiki/DeepSeek).
 - **Cursor** (`@cursor/sdk`): Cursor's backend, `api2.cursor.sh`, on your
   Cursor API key. The agent runs there, and its tools run on the relay's
   machine through the SDK. The SDK carries Statsig's JavaScript client, a
@@ -105,7 +105,7 @@ for a provider you set up or use; see
 
 ## Switching providers on
 
-Open [**Settings → Providers**](https://oar.sh/docs/reference/settings/#providers). The tab has one sub-tab per provider, in this
+Open [**Settings → Providers**](https://github.com/oar-sh/oar/wiki/Settings#providers). The tab has one sub-tab per provider, in this
 order: **Copilot**, **OpenAI**, **Claude**, **Claude API**, **Claude Cloud**,
 **Grok**, **Cursor**, **DeepSeek**. Each holds that provider's settings, login and the switch that
 offers it in **New Chat**. OpenAI and OpenAI Image share the **OpenAI** sub-tab.
@@ -116,14 +116,14 @@ label shows **🔒**, its settings say which provider it is and offer only that
 provider's models. To use another
 provider, start another conversation. <kbd>Added in 0.9.18</kbd> The one exception: a
 Claude chat can [switch between the subscription and the Claude API
-key](https://oar.sh/docs/providers/claude-api/#switch-billing) and keep its session. See
-[Starting a conversation](https://oar.sh/docs/sessions/starting-a-conversation/#provider).
+key](https://github.com/oar-sh/oar/wiki/Claude-API#switch-billing) and keep its session. See
+[Starting a conversation](https://github.com/oar-sh/oar/wiki/Starting-a-conversation#provider).
 
 <kbd>Added in 0.9.30</kbd> Switching a provider off, or removing its key, moves no
 conversation to another provider. Switching a provider off takes it out of
 **New Chat**; removing a key does that too. A conversation that has not sent a message yet keeps its provider, and its
 first message then goes as in a started chat of that provider. See
-[A provider that is switched off](https://oar.sh/docs/sessions/starting-a-conversation/#switched-off).
+[A provider that is switched off](https://github.com/oar-sh/oar/wiki/Starting-a-conversation#switched-off).
 Before 0.9.30 such conversations moved to Copilot.
 
 <a id="matrix"></a>
@@ -160,21 +160,21 @@ Notes on the table:
 - **Steering.** On the *Yes* providers, a message sent during a turn goes into
   that turn and the send button reads **Steer**. On the others the message
   waits behind the turn and the button reads **Queue**. See
-  [Turns and the queue](https://oar.sh/docs/sessions/turns-and-the-queue/) and
-  [While a turn runs](https://oar.sh/docs/conversation/while-a-turn-runs/#sending).
+  [Turns and the queue](https://github.com/oar-sh/oar/wiki/Turns-and-the-queue) and
+  [While a turn runs](https://github.com/oar-sh/oar/wiki/While-a-turn-runs#sending).
 - **Plan board.** The **Plan ready for review** board appears when an agent
   finishes a plan in *plan* mode. On Copilot it also appears in
   *ask* when nothing was approved in the turn. Of its buttons, **Implement in
   autopilot** switches the conversation to *autopilot*, **Stop here and prompt
   myself** to *agent*, and **Stop here** leaves the mode unchanged. A Claude
   Cloud chat has no relay modes, so it has no plan board. See
-  [The plan board](https://oar.sh/docs/conversation/plan-board/).
-- **Background tasks panel.** The composer's [task panel](https://oar.sh/docs/conversation/background-tasks/#panel) lists work that outlives
+  [The plan board](https://github.com/oar-sh/oar/wiki/The-plan-board).
+- **Background tasks panel.** The composer's [task panel](https://github.com/oar-sh/oar/wiki/Background-tasks#panel) lists work that outlives
   the reply that started it. A Claude Cloud agent can have background work, and
   its results arrive as continuation replies, but there is no panel.
-  <kbd>Added in 0.9.12</kbd> A shell command's row opens its [console](https://oar.sh/docs/conversation/background-tasks/#console). Grok's panel lists
+  <kbd>Added in 0.9.12</kbd> A shell command's row opens its [console](https://github.com/oar-sh/oar/wiki/Background-tasks#console). Grok's panel lists
   its terminals that run longer than two seconds.
-- **Sub-agent viewer.** It [opens a sub-agent's](https://oar.sh/docs/conversation/sub-agents/#viewer) thoughts, tool calls and reply.
+- **Sub-agent viewer.** It [opens a sub-agent's](https://github.com/oar-sh/oar/wiki/Sub-agents#viewer) thoughts, tool calls and reply.
   Claude and DeepSeek record everything. On the other providers it shows what
   the provider reports, so the record can have gaps. A Claude Cloud sub-agent's
   own reply text is not published. Stopping a single sub-agent works for
@@ -185,7 +185,7 @@ Notes on the table:
   instruction and nothing enforces it. *Yes* on Claude, DeepSeek and Cursor
   means *plan* is the SDK's own plan mode; the other modes are instructions. How each
   provider carries a mode out is on
-  [Relay modes](https://oar.sh/docs/sessions/relay-modes/#by-provider).
+  [Relay modes](https://github.com/oar-sh/oar/wiki/Relay-modes#by-provider).
 - **Attachments.** Claude Cloud takes only images (JPEG, PNG, GIF or WebP, up
   to 5 MB each) and refuses a turn with any other attachment. On Grok, files
   reach the agent as paths in the message text, not as content. On Copilot,
@@ -194,22 +194,22 @@ Notes on the table:
   the same on DeepSeek Flash; DeepSeek V4 Pro takes no images and gets them as
   paths.
 - **Told to embed media in replies.** Agents are told they can [show a picture,
-  video or audio file inline](https://oar.sh/docs/conversation/media/#media-in-replies) by writing its absolute path as a Markdown image.
+  video or audio file inline](https://github.com/oar-sh/oar/wiki/Images%2C-media-and-formulas#media-in-replies) by writing its absolute path as a Markdown image.
   Claude Cloud gets no such instruction.
-- **Context window display.** The [**🧠** button](https://oar.sh/docs/usage/context-window/#dialog) shows how much of the window is
+- **Context window display.** The [**🧠** button](https://github.com/oar-sh/oar/wiki/The-context-window#dialog) shows how much of the window is
   used. Claude and DeepSeek show exact categories. Copilot shows a coarser
   split. A Claude
   Cloud chat reports one figure after each turn, without categories.
-- **Card in Check Usage.** [**📊 Check Usage**](https://oar.sh/docs/usage/check-usage/) has one tab per provider that
+- **Card in Check Usage.** [**📊 Check Usage**](https://github.com/oar-sh/oar/wiki/Check-Usage) has one tab per provider that
   reports usage. OpenAI (BYOK) has no tab of its own: from an OpenAI chat the
   dialog opens on the first tab. Cursor's figures are estimates against
   allowances you enter. Grok shows the live plan usage when the account
   reports it, plus an estimate if you enter a monthly budget. Claude Cloud
   shows the account's cloud credit. DeepSeek shows the account's balance and
   an estimate of this relay's DeepSeek spend, see
-  [DeepSeek's usage card](https://oar.sh/docs/providers/deepseek/#usage-card). Claude API
+  [DeepSeek's usage card](https://github.com/oar-sh/oar/wiki/DeepSeek#usage-card). Claude API
   shows an estimate of this relay's spend on the key, see [Claude API's usage
-  card](https://oar.sh/docs/providers/claude-api/#usage-card). Per-reply
+  card](https://github.com/oar-sh/oar/wiki/Claude-API#usage-card). Per-reply
   usage lines exist only for Copilot.
 - **Automatic compaction.** *Yes* on Claude and DeepSeek means an auto-compact
   window you can set; DeepSeek compacts at 400K unless you set one. On
@@ -217,18 +217,18 @@ Notes on the table:
   only* means Claude Cloud shows a line when the session reports one. *Not
   shown* means OAR neither triggers nor marks a compaction. `/compact` works
   the same on every provider. See
-  [Compacting a conversation](https://oar.sh/docs/sessions/compacting/#by-provider).
+  [Compacting a conversation](https://github.com/oar-sh/oar/wiki/Compacting-a-conversation#by-provider).
 - **`relay_tool` and `preview`.** These are OAR's own
-  [agent tools](https://oar.sh/docs/reference/agent-tools/). On Copilot the
+  [agent tools](https://github.com/oar-sh/oar/wiki/Agent-tools). On Copilot the
   agent has no `preview` tool and is told how to call the relay's preview API
   instead. See
-  [Agent tools → By provider](https://oar.sh/docs/reference/agent-tools/#by-provider).
-  Typing [`/preview`](https://oar.sh/docs/files/previews/#command) in the composer works with every provider.
+  [Agent tools → By provider](https://github.com/oar-sh/oar/wiki/Agent-tools#by-provider).
+  Typing [`/preview`](https://github.com/oar-sh/oar/wiki/Previews#command) in the composer works with every provider.
 - **Working folder and file browser.** A Claude Cloud agent works on a clone
   in a sandbox, so there is no working directory to change and no session
-  folder to [browse](https://oar.sh/docs/files/file-browser/). Its **Repository** and **Branch** take the folder's place.
+  folder to [browse](https://github.com/oar-sh/oar/wiki/The-file-browser). Its **Repository** and **Branch** take the folder's place.
 - **Resuming after a restart.** What each provider resumes is on
-  [Restarts and resuming](https://oar.sh/docs/sessions/restarts-and-resume/#by-provider).
+  [Restarts and resuming](https://github.com/oar-sh/oar/wiki/Restarts-and-resuming#by-provider).
 
 <a id="openai-image"></a>
 
@@ -256,7 +256,7 @@ CLI** row installed.
 |---|---|
 | **Grok CLI** | **Install** when it is missing, **Update** when it is there |
 | **Claude Code CLI** | **Install**, **Update**, and **Switch to native installer** |
-| **GitHub Copilot CLI** | <kbd>Added in 0.9.28</kbd> **Install** when it is missing, **Update** when it is there. Before 0.9.28 the row had no buttons. See [GitHub Copilot](https://oar.sh/docs/providers/github-copilot/#install) |
+| **GitHub Copilot CLI** | <kbd>Added in 0.9.28</kbd> **Install** when it is missing, **Update** when it is there. Before 0.9.28 the row had no buttons. See [GitHub Copilot](https://github.com/oar-sh/oar/wiki/GitHub-Copilot#install) |
 
 What the buttons do:
 
@@ -296,11 +296,11 @@ buttons that go straight to the fix:
 | DeepSeek refused the turn for the balance (`relay.deepseek-balance`) | **Top up DeepSeek**, **DeepSeek settings** |
 | DeepSeek did not accept the API key (`relay.deepseek-api-key`) | **DeepSeek settings** |
 | <kbd>Added in 0.9.18</kbd> A Claude API turn did not run: no key, Claude API off, or the monthly cap reached (`relay.claude-api-not-configured`, `relay.claude-api-cap-reached`) | **Claude API settings**, **Switch to subscription** |
-| <kbd>Added in 0.9.18</kbd> Anthropic refused a Claude API turn: the key, the credit, billing, a spend or rate limit | **Claude API settings**, **Add funds**, **Console billing** or **Console limits**, as fits; see [Claude API's error codes](https://oar.sh/docs/providers/claude-api/#errors) |
+| <kbd>Added in 0.9.18</kbd> Anthropic refused a Claude API turn: the key, the credit, billing, a spend or rate limit | **Claude API settings**, **Add funds**, **Console billing** or **Console limits**, as fits; see [Claude API's error codes](https://github.com/oar-sh/oar/wiki/Claude-API#errors) |
 
 **Grok settings**, **Claude settings** and **DeepSeek settings** open the
 matching sub-tab under **Settings → Providers**. **Top up DeepSeek** opens
-DeepSeek's top-up page; see [DeepSeek's error codes](https://oar.sh/docs/providers/deepseek/#errors). For Claude, that is where [**Relogin**](https://oar.sh/docs/providers/claude/#relogin) and the account
+DeepSeek's top-up page; see [DeepSeek's error codes](https://github.com/oar-sh/oar/wiki/DeepSeek#errors). For Claude, that is where [**Relogin**](https://github.com/oar-sh/oar/wiki/Claude#relogin) and the account
 shown there are. Other failures have no button.
 
 <a id="choosing"></a>
