@@ -99,7 +99,7 @@ The folder is the checkout itself, not its `server/` folder. What happens:
   `.migrated` in the state folder.
 
 > [!NOTE]
-> **After the installer {since 0.9.14}**
+> **After the installer <kbd>Added in 0.9.14</kbd>**
 >
 > The marker is written only after a real copy, and a folder you name with
 > `--migrate-from` is always migrated, with a line saying what was copied or why

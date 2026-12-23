@@ -113,7 +113,7 @@ cierran.
 
 La cabecera nombra la tarea, su tipo (**Shell** o **Monitor**), el tiempo que
 lleva corriendo y si está `running`, `completed`, `stopped` o `failed, exit
-code 1`, o {since 0.9.13} `waiting for its worker after the relay restart`
+code 1`, o <kbd>Nuevo en 0.9.13</kbd> `waiting for its worker after the relay restart`
 (consulta [Tras un reinicio del relay](#restart)). También lleva la [indicación de silencio](#quiet) y el [chip de tests](#test-runs),
 y su propio **Stop** mientras la tarea corre.
 

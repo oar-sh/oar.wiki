@@ -111,7 +111,7 @@ ein Klick außerhalb oder der Zurück-Button schließen sie.
 
 Der Header nennt den Task, seine Art (**Shell** oder **Monitor**), wie lange er
 schon läuft und ob er `running`, `completed`, `stopped` oder `failed, exit
-code 1` ist, oder {since 0.9.13} `waiting for its worker after the relay restart`
+code 1` ist, oder <kbd>Neu in 0.9.13</kbd> `waiting for its worker after the relay restart`
 (siehe [Nach einem Relay-Neustart](#restart)). Er trägt auch den [Hinweis auf Stille](#quiet) und den [Testlauf-Chip](#test-runs)
 und, solange der Task läuft, ein eigenes **Stop**.
 

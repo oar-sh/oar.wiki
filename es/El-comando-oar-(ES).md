@@ -683,7 +683,7 @@ Termina con `[oar] <SDK> <version> is ready in <folder>.` y el código 0. Una
 instalación fallida imprime el SDK y el error y termina con 1, por ejemplo
 `[oar] Windows helper (koffi) is not available on this platform (linux-x64).`
 Sin el SDK imprime `[oar] oar sdk install needs the SDK: claude,
-cursor or koffi.` y termina con 2. {since 0.9.27} Un `--reinstall` que falla
+cursor or koffi.` y termina con 2. <kbd>Nuevo en 0.9.27</kbd> Un `--reinstall` que falla
 lo dice y nombra la carpeta que sigue en uso, `[oar] <SDK>: the reinstall
 failed: <reason>. The installed folder <folder> stays in use.`, y termina con
 1; antes decía que el SDK estaba listo.

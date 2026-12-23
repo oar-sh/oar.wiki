@@ -117,7 +117,7 @@ l’extérieur ou le bouton retour la ferment.
 
 L’en-tête indique le nom de la tâche, son type (**Shell** ou **Monitor**), sa
 durée d’exécution et si elle est `running`, `completed`, `stopped` ou `failed, exit
-code 1`, ou {since 0.9.13} `waiting for its worker after the relay restart`
+code 1`, ou <kbd>Ajouté en 0.9.13</kbd> `waiting for its worker after the relay restart`
 (voir [Après un redémarrage du relais](#restart)). Il porte aussi
 l’[indication de silence](#quiet) et la [puce de tests](#test-runs), ainsi que
 son propre bouton **Stop** tant que la tâche tourne.

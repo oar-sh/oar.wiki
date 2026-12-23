@@ -652,7 +652,7 @@ It ends with `[oar] <SDK> <version> is ready in <folder>.` and exit 0. A
 failed install prints the SDK and the error and exits 1, for example
 `[oar] Windows helper (koffi) is not available on this platform (linux-x64).`
 Without the SDK it prints `[oar] oar sdk install needs the SDK: claude,
-cursor or koffi.` and exits 2. {since 0.9.27} A `--reinstall` that fails says
+cursor or koffi.` and exits 2. <kbd>Added in 0.9.27</kbd> A `--reinstall` that fails says
 so and names the folder that stays in use, `[oar] <SDK>: the reinstall
 failed: <reason>. The installed folder <folder> stays in use.`, and exits 1;
 before, it said the SDK was ready.

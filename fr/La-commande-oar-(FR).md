@@ -678,7 +678,7 @@ de sortie 0. Une installation qui échoue affiche le SDK et l’erreur et sort
 avec 1, par exemple
 `[oar] Windows helper (koffi) is not available on this platform (linux-x64).`
 Sans le SDK, elle affiche `[oar] oar sdk install needs the SDK: claude,
-cursor or koffi.` et sort avec 2. {since 0.9.27} Un `--reinstall` qui échoue
+cursor or koffi.` et sort avec 2. <kbd>Ajouté en 0.9.27</kbd> Un `--reinstall` qui échoue
 le dit et nomme le dossier qui reste utilisé, `[oar] <SDK>: the reinstall
 failed: <reason>. The installed folder <folder> stays in use.`, et sort avec 1 ;
 avant, elle disait que le SDK était prêt.

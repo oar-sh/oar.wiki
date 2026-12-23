@@ -370,7 +370,7 @@ oar sdk install koffi [--reinstall]
 | `--reinstall` | 无 | 关闭 | 再次安装固定版本，即使它已经安装 |
 
 它以 `[oar] <SDK> <version> is ready in <folder>.` 结束，并以 0 退出。安装失败时，它打印 SDK 和错误并以 1 退出，例如 `[oar] Windows helper (koffi) is not available on this platform (linux-x64).` 没有指定 SDK 时，它打印 `[oar] oar sdk install needs the SDK: claude,
-cursor or koffi.` 并以 2 退出。{since 0.9.27} `--reinstall` 失败时会如实说明，并写出仍在使用的文件夹：`[oar] <SDK>: the reinstall failed: <reason>. The installed folder <folder> stays in use.`，并以 1 退出；在此之前，它会说该 SDK 已就绪。
+cursor or koffi.` 并以 2 退出。<kbd>0.9.27 新增</kbd> `--reinstall` 失败时会如实说明，并写出仍在使用的文件夹：`[oar] <SDK>: the reinstall failed: <reason>. The installed folder <folder> stays in use.`，并以 1 退出；在此之前，它会说该 SDK 已就绪。
 
 <a id="service"></a>
 

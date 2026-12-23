@@ -106,7 +106,7 @@ Der Ordner ist der Checkout selbst, nicht sein Ordner `server/`. Was passiert:
   `.migrated` in den Zustandsordner.
 
 > [!NOTE]
-> **Nach dem Installer {since 0.9.14}**
+> **Nach dem Installer <kbd>Neu in 0.9.14</kbd>**
 >
 > Der Marker wird nur nach einer echten Kopie geschrieben, und ein Ordner, den
 > du mit `--migrate-from` nennst, wird immer migriert, mit einer Zeile, die

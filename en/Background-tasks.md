@@ -103,7 +103,7 @@ it. Escape, **×**, a click outside it or the back button close it.
 
 The header names the task, its kind (**Shell** or **Monitor**), the time it
 has run and whether it is `running`, `completed`, `stopped` or `failed, exit
-code 1`, or {since 0.9.13} `waiting for its worker after the relay restart`
+code 1`, or <kbd>Added in 0.9.13</kbd> `waiting for its worker after the relay restart`
 (see [After a relay restart](#restart)). It carries the [quiet hint](#quiet) and the [test-run chip](#test-runs)
 too, and its own **Stop** while the task runs.
 

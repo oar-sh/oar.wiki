@@ -109,7 +109,7 @@ Le dossier est le checkout lui-même, pas son dossier `server/`. Ce qui se passe
   `.migrated` dans le dossier d’état.
 
 > [!NOTE]
-> **Après l’installateur {since 0.9.14}**
+> **Après l’installateur <kbd>Ajouté en 0.9.14</kbd>**
 >
 > Le marqueur n’est écrit qu’après une vraie copie, et un dossier que vous
 > indiquez avec `--migrate-from` est toujours migré, avec une ligne qui dit ce

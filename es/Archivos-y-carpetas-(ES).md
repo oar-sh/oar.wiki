@@ -106,7 +106,7 @@ La carpeta es el propio checkout, no su carpeta `server/`. Qué ocurre:
   `.migrated` en la carpeta de estado.
 
 > [!NOTE]
-> **Después del instalador {since 0.9.14}**
+> **Después del instalador <kbd>Nuevo en 0.9.14</kbd>**
 >
 > El marcador solo se escribe tras una copia real, y una carpeta que indiques
 > con `--migrate-from` siempre se migra, con una línea que dice qué se copió o
