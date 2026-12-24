@@ -59,7 +59,9 @@ polling** startet es wieder.
 ## Was der Bot schickt
 
 - **Eine mit dem Bot verknüpfte Session** schickt ihre letzte Antwort jeder
-  Runde, ihre Ask-Karten und ihre Fehler in den Chat des Bots.
+  Runde, ihre Ask-Karten und ihre Fehler in den Chat des Bots. Eine
+  Verknüpfung auf **Agent decides** (Agent entscheidet) <kbd>Neu in 0.9.47</kbd>
+  schickt weniger; siehe [Link-Modus](#link-mode).
 - **Andere Sessions** schicken nach den Schaltern des Bots unter **Send to
   Telegram** (An Telegram senden):
 
@@ -80,7 +82,62 @@ So sieht eine Karte in Telegram aus:
   Karte** kommen ohne Buttons und ohne ihren Text, nur mit einem Hinweis,
   OAR zu öffnen, um sie zu beantworten.
 
-Nachrichten sind reiner Text, geteilt bei Telegrams 4096 Zeichen.
+Nachrichten werden bei Telegrams 4096 Zeichen geteilt. <kbd>Neu in 0.9.47</kbd> Letzte
+Antworten, Fehler und `notify`-Texte behalten ihr Markdown als
+Telegram-Formatierung: fett, kursiv, durchgestrichen, Code, Codeblöcke, Links
+und Zitate. Eine Überschrift wird zu einer fetten Zeile, eine Tabelle zu einer
+reinen Textzeile pro Reihe. Ein Stück, das Telegram ablehnt, wird erneut als
+reiner Text geschickt, ein Link als *Beschriftung (URL)*. Kartentexte und
+Buttons bleiben, wie sie sind.
+
+<kbd>Neu in 0.9.47</kbd> **Eine in OAR geschlossene Karte** aktualisiert ihre
+Telegram-Nachricht einmal: Wenn du sie in OAR beantwortest oder verwirfst
+oder ihr Agent sie zurückzieht, kommt die Zeile *Answered in OAR: …*,
+*Dismissed in OAR* oder *Withdrawn by the agent* hinzu, und die Buttons
+verschwinden. Nur Nachrichten im verknüpften Chat des Bots werden bearbeitet.
+
+<a id="link-mode"></a>
+
+### Link-Modus <kbd>Neu in 0.9.47</kbd>
+
+Jede Verknüpfung einer Session mit einem Bot hat einen Modus. **Every reply**
+(Jede Antwort), der Modus, mit dem jede Verknüpfung beginnt, schickt wie
+oben. **Agent decides** (Agent entscheidet) schickt:
+
+- die letzte Antwort und den Fehler einer Runde, die du aus Telegram
+  gestartet hast oder in die eine Telegram-Nachricht gelenkt wurde;
+- dringende Karten immer, auch wenn **Forward urgent cards** aus ist;
+- andere Ask-Karten und Fehler nach den Schaltern des Bots unter **Send to
+  Telegram**;
+- was der Agent selbst mit [`notify`](#notify) schickt.
+
+Umschalten kannst du ihn unter **Linked sessions** (Verknüpfte Sessions) auf
+der Karte des Bots in Settings → **Bots** oder im Zeilenmenü der Session:
+**Let the agent decide for bot** (Den Agent für den Bot entscheiden lassen)
+und **Send every reply to bot** (Jede Antwort an den Bot schicken). Nur du
+kannst ihn ändern, kein Agent.
+
+<a id="notify"></a>
+
+### Agents schreiben an Telegram <kbd>Neu in 0.9.47</kbd>
+
+Auf einem Relay mit einem Bot, der mit einem Chat verknüpft ist, haben Agents
+`relay_tool` `notify`, in beiden Link-Modi:
+
+- `{text}` schickt eine Nachricht über die Bots, die mit der eigenen Session
+  des Agents verknüpft sind, mit dem Titel der Session als Kopf und mit
+  *Urgent ·* davor bei `urgency: "now"`. Eine Antwort darauf in Telegram
+  kommt als Prompt an diese Session zurück.
+- `{forward_reply: true}` schickt die letzte Antwort der laufenden Runde,
+  wenn die Runde endet, einmal.
+
+Höchstens 10 Texte pro Session in einer Stunde; ein gescheitertes Senden zählt
+nicht. Ablehnungen: `NO_BOT_LINKED`, `SESSION_ARCHIVED`, `NO_RUNNING_TURN`,
+`NOTIFY_RATE_LIMITED`, `BOT_SEND_FAILED`. Ohne einen Bot, der mit einem Chat
+verknüpft ist, bekommen Agents `notify` nicht gezeigt. Eine Session, deren
+Worker startete, bevor ein Bot verknüpft wurde, sieht es ab ihrem nächsten
+Start. Wann es zu nutzen ist, sagst du deinen Agents selbst, etwa in deinen
+eigenen Anweisungen.
 
 <a id="sessions"></a>
 
@@ -122,6 +179,10 @@ Relay einen Bot hat.
   Antwort auf die Karte.
 - Ein Prompt geht so ein wie das Senden eines Agents und lenkt eine laufende
   Runde. Ein Fehler wird im Chat gemeldet.
+- <kbd>Neu in 0.9.47</kbd> Ging eine einfache Nachricht an die Standard-Session,
+  während zuletzt eine andere verknüpfte Session geschrieben hat, antwortet
+  der Bot mit einer Zeile, die die Standard-Session nennt und wie du die
+  andere Session erreichst: Antworte auf ihre Nachricht, oder `/use`.
 - **Ein Druck auf einen Button** beantwortet eine `relay_tool`-Ask-Karte,
   solange sie offen ist. Jede andere Karte bleibt offen, und der Druck sagt,
   dass sie in OAR zu beantworten ist.
@@ -188,6 +249,7 @@ Die Rückkehr zu 0.9.41 kann die Tokens der Bots verlieren; siehe
 | `POST /api/bots/:id/mode` | Schaltet einen Bot zwischen Polling und Webhook um. |
 | `POST` und `DELETE /api/bots/:id/sessions/:conversationId` | Verknüpft eine Session mit einem Bot oder trennt sie. |
 | `POST /api/bots/:id/sessions/:conversationId/default` | Macht eine Session zur Standard-Session des Bots. |
+| `POST /api/bots/:id/sessions/:conversationId/mode` | <kbd>Neu in 0.9.47</kbd> Setzt den Modus einer Verknüpfung, `all` oder `agent`. |
 | `POST /api/telegram/:botId/webhook` | Die Updates von Telegram im Webhook-Modus. Die einzige, die kein Token braucht. |
 
 Alle außer der letzten sind Owner-Routen.

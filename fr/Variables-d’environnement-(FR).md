@@ -57,8 +57,8 @@ ligne de commande qui l’exécute, et non par le relais. Voir
 Le relais définit `OAR_AGENT_TOKEN` dans l’environnement de chaque session, sur toutes les
 plateformes : c’est le [token d’agent](https://github.com/oar-sh/oar/wiki/S%C3%A9curit%C3%A9-%28FR%29#agent-tokens) de la session. Les scripts
 qu’un agent exécute sur l’hôte du relais appellent l’API du relais avec `Authorization:
-Bearer $OAR_AGENT_TOKEN`. Il ouvre les routes que les agents peuvent utiliser, comme faire entrer une
-session dans un groupe existant ou mettre un redémarrage en file, et aucune des vôtres.
+Bearer $OAR_AGENT_TOKEN`. Il ouvre les routes que les agents peuvent utiliser, comme
+`relay_tool` ou mettre un redémarrage en file, et aucune des vôtres.
 Hors d’une session, [`oar agent-token`](https://github.com/oar-sh/oar/wiki/La-commande-oar-%28FR%29#agent-token)
 en affiche un. Le relais ne lit pas cette variable dans son propre environnement, et quand elle est
 définie, `oar url --sign-in` refuse de s’exécuter.

@@ -53,8 +53,8 @@ that runs it, and not by the relay. See [Install OAR](https://github.com/oar-sh/
 The relay sets `OAR_AGENT_TOKEN` in every session's environment, on every
 platform: the session's [agent token](https://github.com/oar-sh/oar/wiki/Security#agent-tokens). Scripts
 an agent runs on the relay host call the relay's API with `Authorization:
-Bearer $OAR_AGENT_TOKEN`. It opens the routes agents may use, such as moving a
-session into an existing group or queuing a restart, and none of yours.
+Bearer $OAR_AGENT_TOKEN`. It opens the routes agents may use, such as
+`relay_tool` or queuing a restart, and none of yours.
 Outside a session, [`oar agent-token`](https://github.com/oar-sh/oar/wiki/The-oar-command#agent-token)
 prints one. The relay does not read it from its own environment, and with it
 set `oar url --sign-in` refuses to run.

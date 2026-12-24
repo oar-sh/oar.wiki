@@ -508,9 +508,13 @@ oar agent-token
 
 Gibt ein Agent-Token (`oara1_…`) für Skripte auf dem Relay-Host aus. Schick es
 als `Authorization: Bearer <token>`: Es öffnet die Routen, die Agents nutzen
-dürfen, etwa eine Session in eine bestehende Gruppe verschieben oder einen
-Neustart einreihen, nie deine (siehe
-[Was Agents dürfen](https://github.com/oar-sh/oar/wiki/Sicherheit-%28DE%29#agent-tokens)). Es ist nicht das
+dürfen, etwa `relay_tool` oder einen Neustart einreihen, nie deine (siehe
+[Was Agents dürfen](https://github.com/oar-sh/oar/wiki/Sicherheit-%28DE%29#agent-tokens)). <kbd>Neu in 0.9.47</kbd> Eine
+Session promptet es über `relay_tool` `send`; ein direktes
+`POST /api/message` nur, solange **Settings → Security → Direct prompts from
+host scripts** (Einstellungen → Sicherheit → Direkte Prompts aus
+Host-Skripten) an ist (siehe
+[Prompts von Agents und Skripten](https://github.com/oar-sh/oar/wiki/Sicherheit-%28DE%29#prompts)). Es ist nicht das
 Relay-Token, das keine Datei enthält. In einer Session ist `OAR_AGENT_TOKEN`
 schon gesetzt. Vor dem ersten Start des Relays sagt es `No agent token yet: the relay
 makes its agent key at its first start (oar start).` und endet mit 1.

@@ -281,7 +281,7 @@ oar url [--sign-in]
 oar agent-token
 ```
 
-為中繼主機上的腳本印出一個 agent token（`oara1_…`）。請以 `Authorization: Bearer <token>` 送出它：它能開啟 agent 可以使用的路由，例如把 session 移入既有的群組，或將重新啟動排入佇列，但絕不包含屬於你的路由（見 [agent 可以做什麼](https://github.com/oar-sh/oar/wiki/%E5%AE%89%E5%85%A8%E6%80%A7-%28%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87%29#agent-tokens)）。它不是中繼 token，中繼 token 不存在任何檔案中。在 session 中，`OAR_AGENT_TOKEN` 已經設定好了。中繼第一次啟動之前，它會顯示 `No agent token yet: the relay makes its agent key at its first start (oar start).` 並以 1 結束。
+為中繼主機上的腳本印出一個 agent token（`oara1_…`）。請以 `Authorization: Bearer <token>` 送出它：它能開啟 agent 可以使用的路由，例如 `relay_tool`，或將重新啟動排入佇列，但絕不包含屬於你的路由（見 [agent 可以做什麼](https://github.com/oar-sh/oar/wiki/%E5%AE%89%E5%85%A8%E6%80%A7-%28%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87%29#agent-tokens)）。<kbd>0.9.47 新增</kbd> 它透過 `relay_tool` `send` 對 session 下提示詞；直接的 `POST /api/message` 只在 **Settings → Security → Direct prompts from host scripts**（設定 → 安全性 → 來自主機腳本的直接提示）開啟時才可以（見[來自 agent 和腳本的提示](https://github.com/oar-sh/oar/wiki/%E5%AE%89%E5%85%A8%E6%80%A7-%28%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87%29#prompts)）。它不是中繼 token，中繼 token 不存在任何檔案中。在 session 中，`OAR_AGENT_TOKEN` 已經設定好了。中繼第一次啟動之前，它會顯示 `No agent token yet: the relay makes its agent key at its first start (oar start).` 並以 1 結束。
 
 <a id="update"></a>
 

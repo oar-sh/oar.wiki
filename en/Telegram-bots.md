@@ -54,7 +54,8 @@ bot, or Telegram refuses its token. **Restart polling** starts it again.
 ## What the bot sends
 
 - **A session linked to the bot** sends its final reply of each turn, its ask
-  cards and its errors to the bot's chat.
+  cards and its errors to the bot's chat. A link set to **Agent decides**
+  <kbd>Added in 0.9.47</kbd> sends less; see [Link mode](#link-mode).
 - **Other sessions** send by the bot's flags under **Send to Telegram**:
 
 | Switch | Default | What it sends |
@@ -74,7 +75,55 @@ What a card looks like in Telegram:
   with no buttons and none of their text, only a note to open OAR to answer
   them.
 
-Messages are plain text, split at Telegram's 4096 characters.
+Messages are split at Telegram's 4096 characters. <kbd>Added in 0.9.47</kbd> Final
+replies, errors and `notify` texts keep their Markdown as Telegram formatting:
+bold, italic, strikethrough, code, code blocks, links and quotes. A heading
+becomes a bold line, a table one plain line per row. A piece Telegram refuses
+is sent again as plain text, with a link as *label (url)*. Card texts and
+buttons stay as they are.
+
+<kbd>Added in 0.9.47</kbd> **A card closed in OAR** updates its Telegram message once:
+when you answer or dismiss it in OAR, or its agent withdraws it, the line
+*Answered in OAR: …*, *Dismissed in OAR* or *Withdrawn by the agent* is added
+and the buttons go. Only messages in the bot's linked chat are edited.
+
+<a id="link-mode"></a>
+
+### Link mode <kbd>Added in 0.9.47</kbd>
+
+Each link of a session to a bot has a mode. **Every reply**, the mode every
+link starts with, sends as above. **Agent decides** sends:
+
+- the final reply and the error of a turn you started from Telegram, or that
+  a Telegram message was steered into;
+- urgent cards always, even with **Forward urgent cards** off;
+- other ask cards and errors by the bot's **Send to Telegram** switches;
+- what the agent sends itself with [`notify`](#notify).
+
+Switch it under **Linked sessions** on the bot's card in Settings → **Bots**,
+or in the session's row menu: **Let the agent decide for bot** and **Send
+every reply to bot**. Only you can change it; an agent cannot.
+
+<a id="notify"></a>
+
+### Agents writing to Telegram <kbd>Added in 0.9.47</kbd>
+
+On a relay with a bot linked to a chat, agents have `relay_tool` `notify`, in
+either link mode:
+
+- `{text}` sends one message through the bots linked to the agent's own
+  session, headed with the session's title, with *Urgent ·* before it for
+  `urgency: "now"`. A reply to it in Telegram comes back to that session as a
+  prompt.
+- `{forward_reply: true}` sends the running turn's final reply when the turn
+  ends, once.
+
+At most 10 texts per session in an hour; a send that failed counts none.
+Refusals: `NO_BOT_LINKED`, `SESSION_ARCHIVED`, `NO_RUNNING_TURN`,
+`NOTIFY_RATE_LIMITED`, `BOT_SEND_FAILED`. Without a bot linked to a chat,
+agents are not shown `notify`. A session whose worker started before a bot
+was linked sees it from its next start. When to use it is yours to tell your
+agents, for example in your own instructions.
 
 <a id="sessions"></a>
 
@@ -109,6 +158,10 @@ has **Telegram bots…** too, for the open session, while the relay has a bot.
   session; on an ask card's message, it is a typed answer to the card.
 - A prompt goes in as an agent's send does and steers a running turn. A
   failure is told in the chat.
+- <kbd>Added in 0.9.47</kbd> When a plain message went to the default session while
+  another linked session wrote last, the bot answers with one line naming the
+  default and how to reach the other session: reply to its message, or
+  `/use`.
 - **A button press** answers a `relay_tool` ask card while it is still open.
   Every other card is left open, and the press says to answer it in OAR.
 - Only text messages are taken.
@@ -168,6 +221,7 @@ Going back to 0.9.41 can drop the bots' tokens; see
 | `POST /api/bots/:id/mode` | Switches a bot between polling and webhook. |
 | `POST` and `DELETE /api/bots/:id/sessions/:conversationId` | Links a session to a bot, or unlinks it. |
 | `POST /api/bots/:id/sessions/:conversationId/default` | Makes a session the bot's default. |
+| `POST /api/bots/:id/sessions/:conversationId/mode` | <kbd>Added in 0.9.47</kbd> Sets a link's mode, `all` or `agent`. |
 | `POST /api/telegram/:botId/webhook` | Telegram's updates in webhook mode. The only one that needs no token. |
 
 All but the last are owner routes.

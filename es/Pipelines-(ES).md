@@ -15,7 +15,7 @@ permiso.
 
 Esta página es la guía para ti como usuario. La referencia completa, con cada
 tipo de segmento, cada propiedad, cada límite y dos ejemplos desarrollados, es
-la [guía de pipelines del repositorio](https://github.com/oar-sh/oar/blob/v0.9.46/docs/pipelines.md).
+la [guía de pipelines del repositorio](https://github.com/oar-sh/oar/blob/v0.9.47/docs/pipelines.md).
 
 <a id="concepts"></a>
 
@@ -98,6 +98,16 @@ Una pipeline abierta tiene seis pestañas:
   secretos, y los disparadores que se ignoraron.
 - **Runs** (Ejecuciones): las ejecuciones de la pipeline; ver
   [Seguir las ejecuciones](#runs).
+
+<kbd>Nuevo en 0.9.47</kbd> Las líneas del lienzo esquivan las tarjetas: una curva suave
+donde cabe y, si no, en ángulo recto alrededor de ellas, y en línea recta
+hasta la tarjeta en el último tramo. **Arrange** (Ordenar), junto a los
+botones de zoom, vuelve a colocar todos los segmentos en columnas, desde las
+entradas a la izquierda; **Save** lo conserva. Una pipeline sin posiciones,
+nueva o importada como texto, se ordena al abrirse; las posiciones que
+colocaste se quedan hasta que pulses **Arrange**. En disposiciones muy
+grandes o muy llenas, algunas líneas todavía pueden cruzar una tarjeta;
+**Arrange** lo arregla.
 
 El recuadro **Executor** (Ejecutor) del panel de propiedades fija quién hace
 los pasos de agente y de revisión, para toda la pipeline o para un segmento:
@@ -194,6 +204,8 @@ Send the nightly report?
   segmento http; los secretos se fijan en **⚙️ Settings → Security →
   Secrets** (Ajustes → Seguridad → Secretos), y el valor de un secreto se
   sustituye por `[secret NAME]` dondequiera que fuera a aparecer.
+  <kbd>Nuevo en 0.9.47</kbd> Cada secreto puede llevar allí una descripción tuya, como
+  para qué bot o plataforma es; no forma parte del valor.
 - Un paso de agente o de revisión informa de su resultado con `relay_tool`
   `step_result`; el relay lo comprueba contra los puertos de salida. Un turn
   que termina sin resultado deja el paso en marcha, así que da a los segmentos
@@ -201,6 +213,15 @@ Send the nightly report?
 - Una revisión responde `{ "ok": true or false, "findings": [...] }`. Un no
   ok hace fallar el intento, y `failure: { then: draft }` devuelve el trabajo
   a `draft` con los hallazgos como comentarios.
+- <kbd>Nuevo en 0.9.47</kbd> `failure: { skip: true }` deja que una ejecución siga más
+  allá de un paso que falló: una vez agotados sus reintentos, el paso termina
+  como *skipped after failure* en lugar de retener la ejecución. Conserva su
+  error, y sus salidas se omiten, así que los pasos que las necesitan también
+  se omiten, y una entrada marcada `required: false` se ejecuta sin el valor.
+  No se puede combinar con `then`. Algunos fallos siguen reteniendo la
+  ejecución, como una cancelación, un hijo detenido, una pérdida por reinicio
+  o un límite. La cabecera de la ejecución, `read_run` y `run_pipeline` con
+  `wait_seconds` cuentan esos pasos (`skippedAfterFailure`).
 - Una puerta de aprobación pone una tarjeta en tu bandeja de entrada; la
   opción que eliges decide por dónde sigue la ejecución. En el ejemplo,
   **Drop** no tiene ruta, así que `post` se omite y la ejecución termina sin
@@ -293,7 +314,7 @@ ejecuciones sin tarjeta y sin permiso: todos los agentes de este relay, y los
 de los relays emparejados cuyo emparejamiento tiene el permiso *prompt* o
 *full*.
 
-<a href="https://oar.sh/assets/shots/pipeline-agents-may-run.light.png?v=0.9.46"><picture><source media="(prefers-color-scheme: dark)" srcset="https://oar.sh/assets/shots/pipeline-agents-may-run.png?v=0.9.46"><img src="https://oar.sh/assets/shots/pipeline-agents-may-run.light.png?v=0.9.46" alt="Una pipeline activa, Benchmark report, abierta en el editor de pipelines de OAR: bajo su título el interruptor Agents may run and control está activado, con la línea que explica qué hace y la nota It has script segments (collect, render): agents run its commands as they are; debajo, el lienzo con sus tres segmentos, collect, render y review, y el cuadro Pipeline inputs"></picture></a>
+<a href="https://oar.sh/assets/shots/pipeline-agents-may-run.light.png?v=0.9.47"><picture><source media="(prefers-color-scheme: dark)" srcset="https://oar.sh/assets/shots/pipeline-agents-may-run.png?v=0.9.47"><img src="https://oar.sh/assets/shots/pipeline-agents-may-run.light.png?v=0.9.47" alt="Una pipeline activa, Benchmark report, abierta en el editor de pipelines de OAR: bajo su título el interruptor Agents may run and control está activado, con la línea que explica qué hace y la nota It has script segments (collect, render): agents run its commands as they are; debajo, el lienzo con sus tres segmentos, collect, render y review, y el cuadro Pipeline inputs"></picture></a>
 
 - Cambiar, eliminar y revertir siguen necesitando un permiso de edición;
   leer sigue siendo libre.
@@ -605,7 +626,8 @@ render:
   propio Node.js del relay, `.ps1` PowerShell, `.cmd` y `.bat` cmd),
   `python`, `bash`, `node`, `powershell`, `cmd` (solo en Windows), o una lista
   para tu propia línea de comandos, como `[/home/dev/venv/bin/python, -u]`.
-  En Windows, `auto` nunca elige Bash: elígelo tú. En otros sistemas, un
+  <kbd>Nuevo en 0.9.47</kbd> En Windows también se encuentra un Python instalado desde la
+  Microsoft Store. En Windows, `auto` nunca elige Bash: elígelo tú. En otros sistemas, un
   script cuya terminación `auto` no conoce pero cuyo código empieza con una
   línea `#!` se ejecuta como su propio programa. Un programa que no está
   hace fallar el paso con `script_program`; lo que no puede ejecutarse en

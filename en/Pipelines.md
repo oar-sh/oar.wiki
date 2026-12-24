@@ -14,7 +14,7 @@ on your Allow.
 
 This page is the user's guide. The full reference, with every segment type,
 property, limit and two worked examples, is the
-[pipelines guide in the repository](https://github.com/oar-sh/oar/blob/v0.9.46/docs/pipelines.md).
+[pipelines guide in the repository](https://github.com/oar-sh/oar/blob/v0.9.47/docs/pipelines.md).
 
 <a id="concepts"></a>
 
@@ -92,6 +92,14 @@ An open pipeline has six tabs:
 - **Triggers**: the schedules, the webhooks with their secrets, and the
   triggers that were ignored.
 - **Runs**: the pipeline's runs; see [Watching runs](#runs).
+
+<kbd>Added in 0.9.47</kbd> Lines on the canvas keep clear of the cards: a soft curve
+where that fits, else at right angles around them, and straight into the card
+for the last stretch. **Arrange**, beside the zoom buttons, lays all segments
+out anew in columns, from the inputs on the left; **Save** keeps it. A
+pipeline without positions, new or imported as text, is arranged when it
+opens; positions you placed stay until you press **Arrange**. In very large
+or crowded layouts some lines may still cross a card; **Arrange** fixes it.
 
 The **Executor** box in the properties panel sets who does the agent and
 check steps, for the whole pipeline or one segment: its kind (*temporary*,
@@ -183,7 +191,9 @@ Send the nightly report?
   `{{ run.marker }}` (such as `nightly-report#12`) are filled in when a step
   starts. `{{ secret.NAME }}` works only in an http segment's `url`, `headers`
   and `body`; you set secrets in **⚙️ Settings → Security → Secrets**, and a
-  secret's value is replaced by `[secret NAME]` wherever it would show.
+  secret's value is replaced by `[secret NAME]` wherever it would show. <kbd>Added in 0.9.47</kbd> Each
+  secret can carry a description of your own there, such as which bot or
+  platform it is for; it is not part of the value.
 - An agent or check step reports its result with `relay_tool` `step_result`;
   the relay checks it against the output ports. A turn that ends without a
   result leaves the step running, so give agent and check segments a
@@ -191,6 +201,15 @@ Send the nightly report?
 - A check answers `{ "ok": true or false, "findings": [...] }`. Not ok fails
   the attempt, and `failure: { then: draft }` sends the work back to `draft`
   with the findings as feedback.
+- <kbd>Added in 0.9.47</kbd> `failure: { skip: true }` lets a run go on past a step that
+  failed: once its retries are spent, the step ends as *skipped after
+  failure* instead of holding the run. It keeps its error, and its outputs
+  are left out, so steps that need them are skipped too, and an input marked
+  `required: false` runs without the value. It cannot be combined with
+  `then`. Some failures still hold the run, such as a cancel, a stopped
+  child, a restart loss or a limit. The run's head, `read_run` and
+  `run_pipeline` with `wait_seconds` count such steps
+  (`skippedAfterFailure`).
 - A gate puts a card in your Inbox; the option you pick decides where the run
   goes. In the example, **Drop** has no route, so `post` is left out and the
   run ends with nothing sent.
@@ -266,7 +285,7 @@ title, off by default. With it on, agents run the pipeline and control its
 runs without a card and without a grant: every agent on this relay, and the
 agents of paired relays whose pairing has *prompt* or *full* permission.
 
-<a href="https://oar.sh/assets/shots/pipeline-agents-may-run.light.png?v=0.9.46"><picture><source media="(prefers-color-scheme: dark)" srcset="https://oar.sh/assets/shots/pipeline-agents-may-run.png?v=0.9.46"><img src="https://oar.sh/assets/shots/pipeline-agents-may-run.light.png?v=0.9.46" alt="An active pipeline, Benchmark report, open in OAR's pipeline editor: under its title the switch Agents may run and control is on, with the line on what it does and the note It has script segments (collect, render): agents run its commands as they are; below, the canvas with its three segments, collect, render and review, and the Pipeline inputs box"></picture></a>
+<a href="https://oar.sh/assets/shots/pipeline-agents-may-run.light.png?v=0.9.47"><picture><source media="(prefers-color-scheme: dark)" srcset="https://oar.sh/assets/shots/pipeline-agents-may-run.png?v=0.9.47"><img src="https://oar.sh/assets/shots/pipeline-agents-may-run.light.png?v=0.9.47" alt="An active pipeline, Benchmark report, open in OAR's pipeline editor: under its title the switch Agents may run and control is on, with the line on what it does and the note It has script segments (collect, render): agents run its commands as they are; below, the canvas with its three segments, collect, render and review, and the Pipeline inputs box"></picture></a>
 
 - Changing, deleting and reverting still need an edit grant; reading stays
   free.
@@ -547,7 +566,8 @@ render:
   and `.cjs` the relay's own Node.js, `.ps1` PowerShell, `.cmd` and `.bat`
   cmd), `python`, `bash`, `node`, `powershell`, `cmd` (Windows only), or a
   list for your own command line, such as `[/home/dev/venv/bin/python, -u]`.
-  On Windows `auto` never picks Bash: choose it. Elsewhere, a script whose
+  <kbd>Added in 0.9.47</kbd> On Windows a Python installed from the Microsoft Store is
+  found too. On Windows `auto` never picks Bash: choose it. Elsewhere, a script whose
   ending `auto` does not know but whose code starts with a `#!` line runs
   as its own program. A program that is not there
   fails the step with `script_program`; what cannot run on the relay at all

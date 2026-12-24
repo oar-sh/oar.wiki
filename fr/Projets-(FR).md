@@ -161,6 +161,10 @@ puis là d’où vous avez ouvert Projects. La page a cinq parties :
   pas. Les lignes d’un relais associé qui ne sont pas à jour sont estompées,
   une session qui travaillait affiche *was working*, et un relais dont la
   dernière réponse est trop ancienne n’affiche que *not reachable since …*.
+  <kbd>Ajouté en 0.9.47</kbd> Une session qui attend une tâche d’arrière-plan en cours
+  après son turn compte comme active et affiche *working: waiting on* avec la
+  description de la tâche (seulement son type quand la description est sa
+  ligne de commande).
 - **Usage** (Consommation) <kbd>Ajouté en 0.9.36</kbd> : les tokens et le coût des turns
   qu’ont exécutés les sessions du projet. Voir [Consommation](#usage).
 - **Changes** (Modifications) : qui a changé quoi, le plus récent en premier,
@@ -766,9 +770,11 @@ walnut », et dont le premier message est le prompt d’import.
   du dossier, et de l’historique que ce qu’ils nomment, et ne publie pas de
   carte de plan. La facturation d’un import Claude ne peut pas passer à la clé
   d’API tant que son brouillon n’est pas confirmé ou abandonné.
-- **Il a besoin de `relay_tool`.** Sans relais associé, activez d’abord
-  **⚙️ Settings → Relays → Agent sessions** (Réglages → Relais → Sessions
-  d’agents).
+- **Il a besoin de `relay_tool`** pour la session de l’import, que les
+  sessions d’agents soient activées ou non. <kbd>Ajouté en 0.9.47</kbd> Quand
+  **⚙️ Settings → Tools** (Réglages → Outils) le désactive pour le
+  fournisseur (les sessions OpenAI suivent la colonne Global), l’import est
+  refusé, et le refus nomme la colonne à changer.
 
 **La carte de l’import.** L’Inbox montre une carte par import avec les
 comptes du brouillon, comme « Import of walnut: 2 milestones, 5 slices (1

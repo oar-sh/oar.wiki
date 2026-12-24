@@ -371,9 +371,10 @@ agent 指定的位置（`after`）始終優先；移到另一個里程碑的切�
 | **Sign out this browser**（登出此瀏覽器） | 按鈕 | | | 確認後，結束這個瀏覽器的 session 並顯示登入框。 |
 | **Make a sign-in link**（產生登入連結） | 按鈕 | | | 產生一個讓多一個瀏覽器登入的連結，只能使用一次、10 分鐘內有效，附有 **Copy**（複製）和 **Show QR code**（顯示 QR 碼）。新的連結會讓前一個失效。見[登入另一台裝置](https://github.com/oar-sh/oar/wiki/%E5%AE%89%E5%85%A8%E6%80%A7-%28%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87%29#another-device)。 |
 | **Generate new relay token**（產生新的中繼 token） | 按鈕 | | | 先詢問，然後顯示新的中繼 token 一次，附有 **Show**（顯示）、**Save in password manager**（儲存到密碼管理器）、**Copy** 和 **Copy pairing link**（複製配對連結），以及仍需要它的配對中繼。舊 token 會立即失效。建議換新 token 期間，旁邊會有 *Recommended* 標籤。見[產生新的中繼 token](https://github.com/oar-sh/oar/wiki/%E5%AE%89%E5%85%A8%E6%80%A7-%28%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87%29#rotate)。 |
-| **Secrets**（機密） | 清單和表單 | 空 | **Name**（名稱）：一個大寫字母，後接最多 63 個大寫字母、數字或 `_`；**Value**（值）：最多 8192 個字元；最多 200 個機密 | <kbd>0.9.45 新增</kbd> 管線的 http 步驟以 `{{ secret.NAME }}` 使用的值。**Save**（儲存）會儲存名稱和值；儲存已有的名稱會替換其值。清單只顯示名稱，以及各自設定、變更和最後使用的時間；值不會再顯示。請參閱[管線](https://github.com/oar-sh/oar/wiki/%E7%AE%A1%E7%B7%9A-%28%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87%29#file)。 |
+| **Secrets**（機密） | 清單和表單 | 空 | **Name**（名稱）：一個大寫字母，後接最多 63 個大寫字母、數字或 `_`；**Value**（值）：最多 8192 個字元；最多 200 個機密 | <kbd>0.9.45 新增</kbd> 管線的 http 步驟以 `{{ secret.NAME }}` 使用的值。**Save**（儲存）會儲存名稱和值；儲存已有的名稱會替換其值。清單只顯示名稱，以及各自設定、變更和最後使用的時間；值不會再顯示。<kbd>0.9.47 新增</kbd> 每個名稱下方是你自己的描述（哪個機器人、哪個平台），最多 200 個字元的純文字：點一下即可編輯；按 Enter 或離開欄位即儲存，按 Escape 保留原本的內容，清空則刪除描述。請參閱[管線](https://github.com/oar-sh/oar/wiki/%E7%AE%A1%E7%B7%9A-%28%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87%29#file)。 |
 | **Safe folders**（安全資料夾） <kbd>0.9.46 新增</kbd> | 清單和表單，欄位為 **Folder**（資料夾）、**Label**（標籤）和 **Add**（新增） | 空 | 完整路徑（在 Windows 上附磁碟機代號）；不接受網路路徑或裝置路徑、含 `.git` 段的路徑、根目錄、你的主資料夾或包含它的資料夾，也不接受中繼的資料或設定資料夾 | 這些資料夾中的刪除操作（Claude Code 會請你批准的 `rm`、`rmdir`、`Remove-Item`）在它命名的每條路徑都是嚴格位於其中之一之下的完整路徑時，執行時不會顯示 Safety check 卡片。其他所有 Safety check 都保留它的卡片。僅限 Claude、Claude API 和 DeepSeek session。參見[安全資料夾](https://github.com/oar-sh/oar/wiki/%E5%AE%89%E5%85%A8%E6%80%A7-%28%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87%29#safe-folders)。 |
 | **Pipeline folder**（管線資料夾） | 文字 | 空：workspace 根目錄 | 一個現有資料夾的絕對路徑；在 Windows 上需有磁碟機代號或網路共用 | <kbd>0.9.45 新增</kbd> 把管線的工作限制在其中的資料夾：script 步驟、含預留位置的執行者工作資料夾和鏡像檔案必須位於其中，而不是 workspace 根目錄中。**Save** 之後會套用到之後開始的步驟；清空即回到 workspace 根目錄。由 `COPILOT_PIPELINE_ROOT` 設定時為唯讀。儲存在 `config.json` 中，名稱為 `pipelineRoot`。請參閱[管線資料夾](https://github.com/oar-sh/oar/wiki/%E7%AE%A1%E7%B7%9A-%28%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87%29#folder)。 |
+| **Direct prompts from host scripts**（來自主機腳本的直接提示） <kbd>0.9.47 新增</kbd> | 開關 | 關 | | 讓這台機器上使用 CLI token（`oar agent-token`）的腳本以 `POST /api/message` 對 session 下提示詞，不經 `relay_tool`。這類提示詞會略過迴圈保護、跳數和速率限制、ask 模式卡片以及模型檢查，並依 session 目前的狀態排入佇列。session 自己的 agent token 仍會被拒絕。在這台機器上有 shell 的 agent 也能印出 CLI token。見[來自 agent 和腳本的提示](https://github.com/oar-sh/oar/wiki/%E5%AE%89%E5%85%A8%E6%80%A7-%28%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87%29#prompts)。 |
 
 <a id="browser-link"></a>
 
@@ -452,6 +453,7 @@ agent 指定的位置（`after`）始終優先；移到另一個里程碑的切�
 | **Forward all ask cards**（轉發所有提問卡片） | 開關 | 關 | | agent 向你提出的每個提問。 |
 | **Forward errors**（轉發錯誤） | 開關 | 關 | | 失敗的回合和已停止的 worker。 |
 | **Skip while the app is open**（App 開啟時略過） | 開關 | 關 | | OAR 在瀏覽器中開啟時不傳送任何內容。 |
+| **Linked sessions**（已連結的 session） <kbd>0.9.47 新增</kbd> | 選項清單 | **Every reply**（每則回覆） | **Every reply**、**Agent decides**（由 agent 決定） | 每個連結到機器人的 session 一列：該 session 傳送什麼。見[連結模式](https://github.com/oar-sh/oar/wiki/Telegram-%E6%A9%9F%E5%99%A8%E4%BA%BA-%28%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87%29#link-mode)。 |
 | **Switch to webhook**（切換到 webhook）、**Switch to polling**（切換到輪詢） | 按鈕 | 輪詢 | | 見 [webhook 模式](https://github.com/oar-sh/oar/wiki/Telegram-%E6%A9%9F%E5%99%A8%E4%BA%BA-%28%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87%29#webhook)。 |
 | **Replace token**（替換權杖） | 按鈕 | | | 在 BotFather 撤銷後機器人的新權杖；聊天維持連結。 |
 | **Remove bot**（移除機器人） | 按鈕 | | | 確認後刪除機器人、它的權杖和它的連結。 |

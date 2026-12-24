@@ -36,7 +36,7 @@
 
 ## 机器人发送什么
 
-- **关联到机器人的会话**会把每一轮的最终回复、它的提问卡片和它的错误发送到机器人的聊天中。
+- **关联到机器人的会话**会把每一轮的最终回复、它的提问卡片和它的错误发送到机器人的聊天中。设为 **Agent decides**（由智能体决定）的关联 <kbd>0.9.47 新增</kbd> 发送得更少；参见[关联模式](#link-mode)。
 - **其他会话**按照机器人在 **Send to Telegram**（发送到 Telegram）下的开关发送：
 
 | 开关 | 默认 | 发送什么 |
@@ -52,7 +52,33 @@
 - **智能体自己的问题**带有它的文本，以及请在 OAR 中回答的提示。
 - **审批、安全检查、工具权限以及其他所有卡片**不带按钮，也不带它们的文本，只有一条提示，请你打开 OAR 来回答。
 
-消息是纯文本，按 Telegram 的 4096 个字符拆分。
+消息按 Telegram 的 4096 个字符拆分。<kbd>0.9.47 新增</kbd> 最终回复、错误和 `notify` 文本会把它们的 Markdown 保留为 Telegram 格式：粗体、斜体、删除线、代码、代码块、链接和引用。标题变成一行粗体，表格每行变成一行纯文本。Telegram 拒绝的部分会以纯文本重新发送，链接写成 *标签 (url)*。卡片文本和按钮保持原样。
+
+<kbd>0.9.47 新增</kbd> **在 OAR 中关闭的卡片**会更新它的 Telegram 消息一次：当你在 OAR 中回答或忽略它，或者它的智能体撤回它时，会加上一行 *Answered in OAR: …*、*Dismissed in OAR* 或 *Withdrawn by the agent*，按钮也会消失。只有机器人已关联聊天中的消息会被编辑。
+
+<a id="link-mode"></a>
+
+### 关联模式 <kbd>0.9.47 新增</kbd>
+
+会话与机器人的每个关联都有一个模式。**Every reply**（每条回复）是每个关联一开始的模式，按上面所述发送。**Agent decides**（由智能体决定）发送：
+
+- 你从 Telegram 发起的一轮、或有 Telegram 消息引导进去的一轮的最终回复和错误；
+- 紧急卡片总会发送，即使 **Forward urgent cards** 已关闭；
+- 其他提问卡片和错误按机器人的 **Send to Telegram** 开关发送；
+- 智能体自己用 [`notify`](#notify) 发送的内容。
+
+在 Settings → **Bots** 中机器人卡片的 **Linked sessions**（已关联的会话）下切换它，或者在会话的行菜单中切换：**Let the agent decide for bot**（让智能体为机器人决定）和 **Send every reply to bot**（把每条回复发送到机器人）。只有你可以更改它；智能体不能。
+
+<a id="notify"></a>
+
+### 智能体写到 Telegram <kbd>0.9.47 新增</kbd>
+
+在有机器人关联到聊天的中继上，智能体拥有 `relay_tool` `notify`，在两种关联模式下都有：
+
+- `{text}` 通过关联到智能体自己会话的机器人发送一条消息，以会话标题开头，`urgency: "now"` 时前面加上 *Urgent ·*。在 Telegram 中对它的回复会作为提示词回到那个会话。
+- `{forward_reply: true}` 在正在运行的一轮结束时发送它的最终回复，只发一次。
+
+每个会话每小时最多 10 条文本；发送失败的不计数。拒绝：`NO_BOT_LINKED`、`SESSION_ARCHIVED`、`NO_RUNNING_TURN`、`NOTIFY_RATE_LIMITED`、`BOT_SEND_FAILED`。没有机器人关联到聊天时，智能体看不到 `notify`。worker 在机器人关联之前启动的会话，从它下一次启动起才能看到它。何时使用它，由你告诉你的智能体，例如写在你自己的指令中。
 
 <a id="sessions"></a>
 
@@ -71,6 +97,7 @@
 - 已关联聊天中的**一条消息**是发给机器人默认会话的提示词。
 - **对机器人某条消息的回复**是发给那条消息所属会话的提示词；回复提问卡片的消息时，它是对该卡片的文字回答。
 - 提示词的进入方式与智能体发送的一样，并会引导正在运行的一轮。失败会在聊天中告知。
+- <kbd>0.9.47 新增</kbd> 当一条普通消息发给了默认会话、而最后写消息的是另一个已关联的会话时，机器人会回复一行，指明默认会话以及如何到达另一个会话：回复它的消息，或使用 `/use`。
 - **按下按钮**会回答仍处于打开状态的 `relay_tool` 提问卡片。其他所有卡片保持打开，按下按钮会提示你在 OAR 中回答。
 - 只接受文本消息。
 
@@ -115,6 +142,7 @@
 | `POST /api/bots/:id/mode` | 在轮询和 webhook 之间切换机器人。 |
 | `POST` 和 `DELETE /api/bots/:id/sessions/:conversationId` | 把会话关联到机器人，或解除关联。 |
 | `POST /api/bots/:id/sessions/:conversationId/default` | 把会话设为机器人的默认会话。 |
+| `POST /api/bots/:id/sessions/:conversationId/mode` | <kbd>0.9.47 新增</kbd> 设置关联的模式，`all` 或 `agent`。 |
 | `POST /api/telegram/:botId/webhook` | webhook 模式下 Telegram 的更新。唯一不需要令牌的路由。 |
 
 除最后一个外，其余都是所有者路由。

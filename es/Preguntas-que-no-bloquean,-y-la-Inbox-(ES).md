@@ -214,7 +214,8 @@ segundos, por ejemplo uno sin conexión, se guarda aquí:
   camino dice **Sending to <relay> now**;
 - una respuesta retenida que ese relay rechaza después, por ejemplo porque se
   respondió allí entretanto, queda **Lost**: su tarjeta dice por qué durante un
-  día, y la Inbox te avisa una vez en cada navegador;
+  día, y la Inbox te avisa una vez <kbd>Nuevo en 0.9.47</kbd> en el primer navegador que
+  la ve;
 - una respuesta cuya tarjeta no aparece en la lista, porque su relay está sin
   conexión, se muestra bajo el encabezado de ese relay.
 

@@ -161,7 +161,10 @@ fünf Teile:
   Gruppe als kleine Beschriftung; archivierte Sessions fehlen. Zeilen eines
   gekoppelten Relays, die nicht aktuell sind, sind ausgegraut, eine
   arbeitende zeigt *was working*, und ein Relay, dessen letzte Antwort zu alt
-  ist, zeigt nur *not reachable since …*.
+  ist, zeigt nur *not reachable since …*. <kbd>Neu in 0.9.47</kbd> Eine Session, die
+  nach ihrem Turn auf eine laufende Hintergrundaufgabe wartet, zählt als
+  arbeitend und zeigt *working: waiting on* mit der Beschreibung der Aufgabe
+  (nur ihrer Art, wenn die Beschreibung ihre Befehlszeile ist).
 - **Usage** (Verbrauch) <kbd>Neu in 0.9.36</kbd>: die Tokens und Kosten der Turns, die
   die Sessions des Projekts liefen. Siehe [Verbrauch](#usage).
 - **Changes** (Änderungen): wer was geändert hat, das Neueste zuerst, und wie
@@ -776,9 +779,11 @@ walnut“, und deren erste Nachricht der Import-Prompt ist.
   des Ordners und von der Historie nur, was diese nennen, und sie legt keine
   Plankarte an. Die Abrechnung eines Claude-Imports lässt sich nicht auf den
   API-Key umstellen, bis sein Entwurf bestätigt oder verworfen ist.
-- **Er braucht `relay_tool`.** Ohne gekoppeltes Relay schalte zuerst
-  **⚙️ Settings → Relays → Agent sessions** (Einstellungen → Relays →
-  Agent-Sessions) ein.
+- **Er braucht `relay_tool`** für die Session des Imports, ob Agent-Sessions
+  an sind oder nicht. <kbd>Neu in 0.9.47</kbd> Schaltet **⚙️ Settings → Tools**
+  (Einstellungen → Tools) es für den Provider aus (OpenAI-Sessions folgen der
+  Spalte Global), wird der Import abgelehnt, und die Ablehnung nennt die
+  Spalte, die du ändern musst.
 
 **Die Karte des Imports.** Die Inbox zeigt je Import eine Karte mit den Zahlen
 des Entwurfs, etwa „Import of walnut: 2 milestones, 5 slices (1 verified, 4

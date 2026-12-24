@@ -281,7 +281,7 @@ oar url [--sign-in]
 oar agent-token
 ```
 
-为中继主机上的脚本打印一个智能体令牌（`oara1_…`）。以 `Authorization: Bearer <token>` 发送它：它能打开智能体可以使用的路由，例如把会话移入已有的分组或排队一次重启，但从不打开属于你的路由（参见[智能体可以做什么](https://github.com/oar-sh/oar/wiki/%E5%AE%89%E5%85%A8-%28%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%29#agent-tokens)）。它不是中继令牌，中继令牌不保存在任何文件中。在会话内部，`OAR_AGENT_TOKEN` 已经设置好了。在中继第一次启动之前，它会显示 `No agent token yet: the relay makes its agent key at its first start (oar start).` 并以 1 退出。
+为中继主机上的脚本打印一个智能体令牌（`oara1_…`）。以 `Authorization: Bearer <token>` 发送它：它能打开智能体可以使用的路由，例如 `relay_tool` 或排队一次重启，但从不打开属于你的路由（参见[智能体可以做什么](https://github.com/oar-sh/oar/wiki/%E5%AE%89%E5%85%A8-%28%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%29#agent-tokens)）。<kbd>0.9.47 新增</kbd> 它通过 `relay_tool` `send` 向会话发送提示；直接的 `POST /api/message` 只在 **Settings → Security → Direct prompts from host scripts**（设置 → 安全 → 来自主机脚本的直接提示）打开时才可用（参见[来自智能体和脚本的提示](https://github.com/oar-sh/oar/wiki/%E5%AE%89%E5%85%A8-%28%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%29#prompts)）。它不是中继令牌，中继令牌不保存在任何文件中。在会话内部，`OAR_AGENT_TOKEN` 已经设置好了。在中继第一次启动之前，它会显示 `No agent token yet: the relay makes its agent key at its first start (oar start).` 并以 1 退出。
 
 <a id="update"></a>
 

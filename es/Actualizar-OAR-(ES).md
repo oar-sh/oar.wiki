@@ -254,6 +254,39 @@ installed again, whole. The relay keeps running it.`, salida 1. Solo si eso
 también falla, muestra `The relay keeps running the version it has loaded. Run
 oar build-native, then restart it.`
 
+<a id="downgrade-0-9-46"></a>
+
+### Volver a 0.9.46 <kbd>Nuevo en 0.9.47</kbd>
+
+Volver es posible: `oar update --to 0.9.46` o `npm install -g
+@oar-sh/oar@0.9.46`. En un checkout de git: `git checkout v0.9.46`, `npm ci` y
+luego un reinicio del relay. 0.9.46 lee la versión de esquema: sobre una base
+de datos en la que se ha ejecutado 0.9.47 (esquema 78) no arranca, se detiene
+con el código de salida 78 y `DB_SCHEMA_NEWER`, y no cambia nada. Así que
+primero [restaura la copia de seguridad](https://github.com/oar-sh/oar/wiki/Soluci%C3%B3n-de-problemas-%28ES%29#restore-backup)
+que el relay escribió antes de que 0.9.47 se ejecutara por primera vez,
+`oar-0.9.46-<date and time>-pre-update.db` (desde un checkout de git el nombre
+termina en `-pre-update-<7 hex>.db`), y luego arranca 0.9.46. Lo que ocurrió
+desde esa copia no está en ella: sesiones y mensajes nuevos, secretos fijados
+o descritos, enlaces de bots y sus modos, cambios en proyectos y pipelines. Lo
+que cambia además:
+
+- **Los tokens de agente vuelven a enviar prompts a las sesiones
+  directamente** con `POST /api/message`, y a cambiar el título, el grupo, la
+  carpeta y lo demás de otras sesiones como en 0.9.46. El interruptor
+  **Direct prompts from host scripts** no se lee; su valor se queda.
+- **0.9.46 no conoce `failure: { skip: true }`,** y lo cuenta como una
+  propiedad desconocida, un problema: una pipeline así no se puede usar allí
+  hasta que quites la clave.
+- **Running now** vuelve a mostrar como inactiva una sesión que espera a una
+  tarea en segundo plano.
+- **Los bots de Telegram vuelven a enviarlo todo** desde cada sesión
+  vinculada, sin formato, y dejan el mensaje de una tarjeta como estaba
+  cuando se cierra en OAR. Los agentes no tienen `notify`.
+- **Los secretos no tienen descripciones.**
+- **Al volver a 0.9.45 o anterior,** también se aplican las
+  [notas de 0.9.46](#downgrade-0-9-45).
+
 <a id="downgrade-0-9-45"></a>
 
 ### Volver a 0.9.45 <kbd>Nuevo en 0.9.46</kbd>
@@ -1049,6 +1082,33 @@ como hace una versión nueva en una instalación global. Consulta [Instalación]
 
 Los pasos que una actualización necesita de ti, empezando por la versión más reciente. Las versiones que no aparecen
 no necesitan ninguno.
+
+<a id="upgrade-0-9-47"></a>
+
+### 0.9.47 <kbd>Nuevo en 0.9.47</kbd>
+
+0.9.47 no necesita nada de ti en una instalación global, salvo que scripts o
+agentes tuyos envíen prompts a sesiones con un token de agente. Lo que cambia:
+
+- **Dos migraciones de la base de datos, 0077 y 0078;** la versión de esquema
+  es 78. Añaden columnas y no cambian ningún dato: una descripción por
+  secreto, el modo de un enlace de bot (*all* para cada enlace existente) y el
+  canal por el que llegó un mensaje. Con las copias de seguridad activadas, el
+  relay escribe primero una copia de la base de datos con el nombre de 0.9.46
+  (`oar-0.9.46-<date and time>-pre-update.db`); es la que usa
+  [volver a 0.9.46](#downgrade-0-9-46). Con las copias de seguridad
+  desactivadas, ejecuta antes [`oar backup`](https://github.com/oar-sh/oar/wiki/El-comando-oar-%28ES%29#backup).
+- **Un prompt directo con un token de agente se rechaza** con 403
+  `AUTH_RELAY_TOOL_REQUIRED`. Usa `relay_tool` `send` o, para tus propios
+  scripts con `oar agent-token`, activa **Direct prompts from host
+  scripts**. Consulta [Prompts de agentes y scripts](https://github.com/oar-sh/oar/wiki/Seguridad-%28ES%29#prompts).
+- **`notify` aparece en una sesión solo después de que su worker se reinicie
+  una vez vinculado un bot.** Una sesión cuyo worker arrancó antes de que se
+  vinculara un bot a un chat no lo ofrece hasta su siguiente arranque.
+- **Ningún valor predeterminado cambia para lo que tienes:** **Direct prompts
+  from host scripts** empieza desactivado, cada enlace de bot sigue enviando
+  cada respuesta, y ninguna pipeline se salta un paso fallido salvo que diga
+  `failure: { skip: true }`.
 
 <a id="upgrade-0-9-46"></a>
 

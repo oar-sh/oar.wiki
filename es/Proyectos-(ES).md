@@ -157,6 +157,10 @@ lista y después a donde abriste Projects. La página tiene cinco partes:
   aparecen. Las filas de un relay emparejado que no están al día se ven
   atenuadas, una que trabajaba dice *was working*, y un relay cuya última
   respuesta es demasiado antigua solo muestra *not reachable since …*.
+  <kbd>Nuevo en 0.9.47</kbd> Una sesión que espera a una tarea en segundo plano en curso
+  después de su turn cuenta como en marcha y dice *working: waiting on* con la
+  descripción de la tarea (solo su tipo cuando la descripción es su línea de
+  comandos).
 - **Usage** (Consumo) <kbd>Nuevo en 0.9.36</kbd>: los tokens y el coste de los turns que
   ejecutaron las sesiones del proyecto. Consulta [Consumo](#usage).
 - **Changes** (Cambios): quién cambió qué, lo más reciente primero, y cuántos
@@ -745,9 +749,11 @@ crea el proyecto como borrador y una sesión con la clave en el título, como
   carpeta, y del historial solo lo que ellos nombran, y no publica tarjeta de
   plan. La facturación de una importación de Claude no se puede pasar a la
   clave de API hasta que su borrador se confirme o se descarte.
-- **Necesita `relay_tool`.** Sin relay emparejado, activa antes
-  **⚙️ Settings → Relays → Agent sessions** (Ajustes → Relays → Sesiones de
-  agentes).
+- **Necesita `relay_tool`** para la sesión de la importación, estén o no
+  activadas las sesiones de agentes. <kbd>Nuevo en 0.9.47</kbd> Cuando **⚙️ Settings →
+  Tools** (Ajustes → Herramientas) lo desactiva para el proveedor (las sesiones
+  de OpenAI siguen la columna Global), la importación se rechaza, y el rechazo
+  nombra la columna que hay que cambiar.
 
 **La tarjeta de la importación.** La Inbox muestra una tarjeta por
 importación con los recuentos del borrador, como «Import of walnut: 2

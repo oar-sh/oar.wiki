@@ -16,7 +16,7 @@ es erlaubst.
 Diese Seite ist die Anleitung für dich als Nutzer. Die vollständige Referenz,
 mit jedem Segmenttyp, jeder Eigenschaft, jeder Grenze und zwei ausgearbeiteten
 Beispielen, ist die
-[Pipelines-Anleitung im Repository](https://github.com/oar-sh/oar/blob/v0.9.46/docs/pipelines.md).
+[Pipelines-Anleitung im Repository](https://github.com/oar-sh/oar/blob/v0.9.47/docs/pipelines.md).
 
 <a id="concepts"></a>
 
@@ -98,6 +98,15 @@ Eine geöffnete Pipeline hat sechs Tabs:
 - **Triggers** (Auslöser): die Zeitpläne, die Webhooks mit ihren Secrets und
   die Auslöser, die ignoriert wurden.
 - **Runs** (Läufe): die Läufe der Pipeline; siehe [Läufe verfolgen](#runs).
+
+<kbd>Neu in 0.9.47</kbd> Linien auf der Zeichenfläche halten Abstand zu den Karten: ein
+sanfter Bogen, wo das passt, sonst rechtwinklig um sie herum, und auf dem
+letzten Stück gerade in die Karte. **Arrange** (Anordnen) neben den
+Zoom-Knöpfen legt alle Segmente neu in Spalten aus, von den Eingaben links an;
+**Save** behält das. Eine Pipeline ohne Positionen, neu oder als Text
+importiert, wird beim Öffnen angeordnet; Positionen, die du gesetzt hast,
+bleiben, bis du **Arrange** drückst. In sehr großen oder vollen Layouts kann
+noch eine Linie eine Karte kreuzen; **Arrange** behebt das.
 
 Der Kasten **Executor** im Eigenschaftenbereich legt fest, wer die Agent- und
 Check-Schritte erledigt, für die ganze Pipeline oder ein Segment: seine Art
@@ -197,7 +206,9 @@ Send the nightly report?
   und `body` eines http-Segments; Secrets legst du unter **⚙️ Settings →
   Security → Secrets** (Einstellungen → Sicherheit → Secrets) an, und der Wert
   eines Secrets wird überall, wo er erscheinen würde, durch `[secret NAME]`
-  ersetzt.
+  ersetzt. <kbd>Neu in 0.9.47</kbd> Jedes Secret kann dort eine eigene Beschreibung
+  tragen, etwa für welchen Bot oder welche Plattform es ist; sie gehört nicht
+  zum Wert.
 - Ein Agent- oder Check-Schritt meldet sein Ergebnis mit `relay_tool`
   `step_result`; das Relay prüft es gegen die Ausgangs-Ports. Ein Turn, der
   ohne Ergebnis endet, lässt den Schritt weiterlaufen, also gib Agent- und
@@ -205,6 +216,16 @@ Send the nightly report?
 - Ein Check antwortet `{ "ok": true or false, "findings": [...] }`. Nicht ok
   lässt den Versuch scheitern, und `failure: { then: draft }` schickt die
   Arbeit mit den Befunden als Feedback zurück an `draft`.
+- <kbd>Neu in 0.9.47</kbd> `failure: { skip: true }` lässt einen Lauf über einen
+  gescheiterten Schritt hinweg weitergehen: Sind seine Wiederholungen
+  aufgebraucht, endet der Schritt als *skipped after failure*, statt den Lauf
+  anzuhalten. Er behält seinen Fehler, und seine Ausgänge fehlen, also werden
+  Schritte, die sie brauchen, ebenfalls übersprungen, und ein Eingang mit
+  `required: false` läuft ohne den Wert. Es lässt sich nicht mit `then`
+  kombinieren. Manche Fehlschläge halten den Lauf weiterhin an, etwa ein
+  Abbruch, ein gestoppter Kind-Lauf, ein Verlust durch Neustart oder ein
+  Limit. Der Kopf des Laufs, `read_run` und `run_pipeline` mit
+  `wait_seconds` zählen solche Schritte (`skippedAfterFailure`).
 - Ein Gate legt eine Karte in deinen Posteingang; die Option, die du wählst,
   entscheidet, wie der Lauf weitergeht. Im Beispiel hat **Drop** keine Route,
   also wird `post` ausgelassen und der Lauf endet, ohne dass etwas gesendet
@@ -296,7 +317,7 @@ Ist er an, führen Agents die Pipeline aus und steuern ihre Läufe ohne Karte
 und ohne Freigabe: jeder Agent auf diesem Relay und die Agents gekoppelter
 Relays, deren Kopplung die Berechtigung *prompt* oder *full* hat.
 
-<a href="https://oar.sh/assets/shots/pipeline-agents-may-run.light.png?v=0.9.46"><picture><source media="(prefers-color-scheme: dark)" srcset="https://oar.sh/assets/shots/pipeline-agents-may-run.png?v=0.9.46"><img src="https://oar.sh/assets/shots/pipeline-agents-may-run.light.png?v=0.9.46" alt="Eine aktive Pipeline, Benchmark report, offen in OARs Pipeline-Editor: unter ihrem Titel ist der Schalter Agents may run and control an, mit der Zeile, die erklärt, was er bewirkt, und dem Hinweis It has script segments (collect, render): agents run its commands as they are; darunter die Arbeitsfläche mit ihren drei Segmenten collect, render und review und dem Kasten Pipeline inputs"></picture></a>
+<a href="https://oar.sh/assets/shots/pipeline-agents-may-run.light.png?v=0.9.47"><picture><source media="(prefers-color-scheme: dark)" srcset="https://oar.sh/assets/shots/pipeline-agents-may-run.png?v=0.9.47"><img src="https://oar.sh/assets/shots/pipeline-agents-may-run.light.png?v=0.9.47" alt="Eine aktive Pipeline, Benchmark report, offen in OARs Pipeline-Editor: unter ihrem Titel ist der Schalter Agents may run and control an, mit der Zeile, die erklärt, was er bewirkt, und dem Hinweis It has script segments (collect, render): agents run its commands as they are; darunter die Arbeitsfläche mit ihren drei Segmenten collect, render und review und dem Kasten Pipeline inputs"></picture></a>
 
 - Ändern, Löschen und Zurücksetzen brauchen weiterhin eine
   Bearbeitungsfreigabe; Lesen bleibt frei.
@@ -609,7 +630,8 @@ render:
   `.cjs` das eigene Node.js des Relays, `.ps1` PowerShell, `.cmd` und `.bat`
   cmd), `python`, `bash`, `node`, `powershell`, `cmd` (nur Windows) oder eine
   Liste für deine eigene Befehlszeile, etwa `[/home/dev/venv/bin/python, -u]`.
-  Unter Windows wählt `auto` nie Bash: Wähl es selbst. Anderswo läuft ein
+  <kbd>Neu in 0.9.47</kbd> Unter Windows wird auch ein Python aus dem Microsoft Store
+  gefunden. Unter Windows wählt `auto` nie Bash: Wähl es selbst. Anderswo läuft ein
   Skript, dessen Endung `auto` nicht kennt, dessen Code aber mit einer
   `#!`-Zeile beginnt, als sein eigenes Programm. Ein Programm, das nicht da
   ist, lässt den Schritt mit `script_program` scheitern; was auf dem Relay gar

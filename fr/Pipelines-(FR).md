@@ -16,7 +16,7 @@ votre accord.
 
 Cette page est le guide de l’utilisateur. La référence complète, avec chaque
 type de segment, chaque propriété, chaque limite et deux exemples détaillés,
-est le [guide des pipelines dans le dépôt](https://github.com/oar-sh/oar/blob/v0.9.46/docs/pipelines.md).
+est le [guide des pipelines dans le dépôt](https://github.com/oar-sh/oar/blob/v0.9.47/docs/pipelines.md).
 
 <a id="concepts"></a>
 
@@ -100,6 +100,16 @@ Un pipeline ouvert a six onglets :
   secrets, et les déclencheurs ignorés.
 - **Runs** (Exécutions) : les exécutions du pipeline ; voir
   [Suivre les exécutions](#runs).
+
+<kbd>Ajouté en 0.9.47</kbd> Les liaisons sur le canevas évitent les cartes : une courbe
+douce là où elle tient, sinon à angle droit autour d’elles, et tout droit dans
+la carte pour le dernier tronçon. **Arrange** (Disposer), à côté des boutons
+de zoom, dispose de nouveau tous les segments en colonnes, à partir des
+entrées à gauche ; **Save** garde cette disposition. Un pipeline sans positions, nouveau ou
+importé en texte, est disposé à son ouverture ; les positions que vous avez
+placées restent jusqu’à ce que vous appuyiez sur **Arrange**. Dans des
+dispositions très grandes ou très chargées, quelques liaisons peuvent encore
+croiser une carte ; **Arrange** y remédie.
 
 Le cadre **Executor** (Exécuteur) du panneau des propriétés fixe qui fait les
 étapes d’agent et de vérification, pour tout le pipeline ou pour un segment :
@@ -198,6 +208,9 @@ Send the nightly report?
   `body` d’un segment http ; vous définissez les secrets dans **⚙️ Settings →
   Security → Secrets** (Réglages → Sécurité → Secrets), et la valeur d’un
   secret est remplacée par `[secret NAME]` partout où elle apparaîtrait.
+  <kbd>Ajouté en 0.9.47</kbd> Chaque secret peut y porter une description de votre choix,
+  par exemple le bot ou la plateforme auquel il sert ; elle ne fait pas
+  partie de la valeur.
 - Une étape d’agent ou de vérification rend son résultat avec `relay_tool`
   `step_result` ; le relais le vérifie par rapport aux ports de sortie. Un
   turn qui se termine sans résultat laisse l’étape en cours, donnez donc aux
@@ -205,6 +218,16 @@ Send the nightly report?
 - Une vérification répond `{ "ok": true or false, "findings": [...] }`. Un
   résultat non ok fait échouer la tentative, et `failure: { then: draft }`
   renvoie le travail à `draft` avec les constats comme retour.
+- <kbd>Ajouté en 0.9.47</kbd> `failure: { skip: true }` permet à une exécution de
+  continuer après une étape qui a échoué : une fois ses nouvelles tentatives
+  épuisées, l’étape se termine comme *skipped after failure* au lieu de
+  retenir l’exécution. Elle garde son erreur, et ses sorties sont omises,
+  donc les étapes qui en ont besoin sont aussi ignorées, et une entrée
+  marquée `required: false` s’exécute sans la valeur. Il ne peut pas être
+  combiné avec `then`. Certains échecs retiennent encore l’exécution, comme
+  une annulation, un enfant arrêté, une perte au redémarrage ou une limite.
+  L’en-tête de l’exécution, `read_run` et `run_pipeline` avec `wait_seconds`
+  comptent ces étapes (`skippedAfterFailure`).
 - Un point de validation met une carte dans votre boîte de réception ;
   l’option que vous choisissez décide où va l’exécution. Dans l’exemple,
   **Drop** n’a pas de route, donc `post` est omis et l’exécution se termine
@@ -299,7 +322,7 @@ exécutions sans carte et sans autorisation : chaque agent de ce relais, et
 les agents des relais associés dont l’association a la permission *prompt*
 ou *full*.
 
-<a href="https://oar.sh/assets/shots/pipeline-agents-may-run.light.png?v=0.9.46"><picture><source media="(prefers-color-scheme: dark)" srcset="https://oar.sh/assets/shots/pipeline-agents-may-run.png?v=0.9.46"><img src="https://oar.sh/assets/shots/pipeline-agents-may-run.light.png?v=0.9.46" alt="Un pipeline actif, Benchmark report, ouvert dans l’éditeur de pipelines d’OAR : sous son titre, l’interrupteur Agents may run and control est activé, avec la ligne qui dit ce qu’il fait et la note It has script segments (collect, render): agents run its commands as they are ; en dessous, le canevas avec ses trois segments, collect, render et review, et l’encadré Pipeline inputs"></picture></a>
+<a href="https://oar.sh/assets/shots/pipeline-agents-may-run.light.png?v=0.9.47"><picture><source media="(prefers-color-scheme: dark)" srcset="https://oar.sh/assets/shots/pipeline-agents-may-run.png?v=0.9.47"><img src="https://oar.sh/assets/shots/pipeline-agents-may-run.light.png?v=0.9.47" alt="Un pipeline actif, Benchmark report, ouvert dans l’éditeur de pipelines d’OAR : sous son titre, l’interrupteur Agents may run and control est activé, avec la ligne qui dit ce qu’il fait et la note It has script segments (collect, render): agents run its commands as they are ; en dessous, le canevas avec ses trois segments, collect, render et review, et l’encadré Pipeline inputs"></picture></a>
 
 - Modifier, supprimer et rétablir demandent toujours une autorisation de
   modification ; la lecture reste libre.
@@ -619,7 +642,8 @@ render:
   le Node.js propre du relais, `.ps1` PowerShell, `.cmd` et `.bat` cmd),
   `python`, `bash`, `node`, `powershell`, `cmd` (Windows seulement), ou une
   liste pour votre propre ligne de commande, comme
-  `[/home/dev/venv/bin/python, -u]`. Sous Windows, `auto` ne choisit jamais
+  `[/home/dev/venv/bin/python, -u]`. <kbd>Ajouté en 0.9.47</kbd> Sous Windows, un Python
+  installé depuis le Microsoft Store est aussi trouvé. Sous Windows, `auto` ne choisit jamais
   Bash : choisissez-le. Ailleurs, un script dont `auto` ne connaît pas
   l’extension mais dont le code commence par une ligne `#!` s’exécute comme
   son propre programme. Un programme absent fait échouer l’étape avec

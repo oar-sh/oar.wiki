@@ -251,6 +251,38 @@ relay keeps running it.`, exit 1. Only when that fails too does it print `The
 relay keeps running the version it has loaded. Run oar build-native, then
 restart it.`
 
+<a id="downgrade-0-9-46"></a>
+
+### Going back to 0.9.46 <kbd>Added in 0.9.47</kbd>
+
+Going back is possible: `oar update --to 0.9.46` or `npm install -g
+@oar-sh/oar@0.9.46`. In a git checkout: `git checkout v0.9.46`, `npm ci`, then
+a relay restart. 0.9.46 reads the schema version: on a database 0.9.47 has
+run on (schema 78) it does not start, stops with exit code 78 and
+`DB_SCHEMA_NEWER`, and changes nothing. So
+[restore the backup](https://github.com/oar-sh/oar/wiki/Troubleshooting#restore-backup) the relay wrote
+before 0.9.47 first ran, `oar-0.9.46-<date and time>-pre-update.db` (from a
+git checkout the name ends in `-pre-update-<7 hex>.db`), then start 0.9.46.
+What happened since that backup is not in it: new sessions and messages,
+secrets set or described, bot links and their modes, project and pipeline
+changes. What else changes:
+
+- **Agent tokens prompt sessions directly again** with `POST /api/message`,
+  and change other sessions' title, group, folder and the rest as in 0.9.46.
+  The **Direct prompts from host scripts** switch is not read; its value
+  stays.
+- **`failure: { skip: true }` is unknown to 0.9.46,** which counts it as an
+  unknown property, a problem: such a pipeline is not usable there until you
+  take the key out.
+- **Running now** shows a session that waits on a background task as idle
+  again.
+- **Telegram bots send everything again** from every linked session, with
+  no formatting, and leave a card's message as it was when it closes in OAR.
+  Agents have no `notify`.
+- **Secrets have no descriptions.**
+- **Going back to 0.9.45 or older,** the [0.9.46 notes](#downgrade-0-9-45)
+  apply as well.
+
 <a id="downgrade-0-9-45"></a>
 
 ### Going back to 0.9.45 <kbd>Added in 0.9.46</kbd>
@@ -975,6 +1007,31 @@ install. See [Install](https://github.com/oar-sh/oar/wiki/Install#checkout).
 
 Steps an update needs from you, newest release first. Releases not listed
 need none.
+
+<a id="upgrade-0-9-47"></a>
+
+### 0.9.47 <kbd>Added in 0.9.47</kbd>
+
+0.9.47 needs nothing from you on a global install, unless scripts or agents
+of yours prompt sessions with an agent token. What changes:
+
+- **Two database migrations, 0077 and 0078;** the schema version is 78.
+  They add columns and change no data: a description per secret, a bot
+  link's mode (*all* for every existing link) and the channel a message came
+  from. With backups on, the relay first writes a copy of the database named
+  for 0.9.46 (`oar-0.9.46-<date and time>-pre-update.db`); it is what
+  [going back to 0.9.46](#downgrade-0-9-46) takes. With backups off, run
+  [`oar backup`](https://github.com/oar-sh/oar/wiki/The-oar-command#backup) first.
+- **A direct prompt with an agent token is refused** with 403
+  `AUTH_RELAY_TOOL_REQUIRED`. Use `relay_tool` `send`, or, for your own
+  scripts with `oar agent-token`, turn on **Direct prompts from host
+  scripts**. See [Prompts from agents and scripts](https://github.com/oar-sh/oar/wiki/Security#prompts).
+- **`notify` shows in a session only after its worker restarts once a bot is
+  linked.** A session whose worker started before a bot was linked to a chat
+  does not offer it until its next start.
+- **No default changes for what you have:** **Direct prompts from host
+  scripts** starts off, every bot link keeps sending every reply, and no
+  pipeline skips a failed step unless it says `failure: { skip: true }`.
 
 <a id="upgrade-0-9-46"></a>
 

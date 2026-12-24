@@ -128,6 +128,19 @@ oar update --to 0.9.9
 
 <kbd>0.9.23 新增</kbd> 在 Termux、32 位元 ARM 和 FreeBSD 上，`oar update` 會在 npm 之後、要求中繼重新啟動之前建置 SQLite 綁定。<kbd>0.9.33 新增</kbd> 它會先像 **Update** 按鈕那樣檢查建置工具；缺少其中之一時，它會印出 `Not updated to <version>: its SQLite binding could not be built here (…).` 以及該安裝什麼，並以 1 結束，什麼都沒有安裝。建置失敗時，如果 better-sqlite3 相同，它會保留正在使用的綁定，否則會重新安裝執行中的版本：`Not updated: <version> cannot run here without that build, so <running> is installed again, whole. The relay keeps running it.`，以 1 結束。只有這也失敗時，它才會印出 `The relay keeps running the version it has loaded. Run oar build-native, then restart it.`
 
+<a id="downgrade-0-9-46"></a>
+
+### 退回 0.9.46 <kbd>0.9.47 新增</kbd>
+
+可以退回：`oar update --to 0.9.46` 或 `npm install -g @oar-sh/oar@0.9.46`。在 git 檢出中：`git checkout v0.9.46`、`npm ci`，然後重新啟動中繼。0.9.46 會讀取 schema 版本：在 0.9.47 執行過的資料庫（schema 78）上，它不會啟動，而是以結束代碼 78 和 `DB_SCHEMA_NEWER` 停止，不變更任何內容。因此請先[還原備份](https://github.com/oar-sh/oar/wiki/%E7%96%91%E9%9B%A3%E6%8E%92%E8%A7%A3-%28%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87%29#restore-backup)，也就是中繼在 0.9.47 第一次執行之前寫入的 `oar-0.9.46-<date and time>-pre-update.db`（從 git 檢出時，名稱以 `-pre-update-<7 hex>.db` 結尾），然後啟動 0.9.46。在那份備份之後發生的事不在其中：新的 session 和訊息、設定或加上描述的機密、機器人連結及其模式、專案和管線的變更。其他變化如下：
+
+- **agent token 再次直接對 session 傳送提示**，使用 `POST /api/message`，並像 0.9.46 那樣變更其他 session 的標題、群組、資料夾和其餘項目。**Direct prompts from host scripts**（來自主機腳本的直接提示）開關不會被讀取；它的值會保留。
+- **0.9.46 不認識 `failure: { skip: true }`**，它會把它算作未知屬性，也就是一個問題：在你拿掉這個鍵之前，這樣的管線在那裡無法使用。
+- **Running now**（正在執行）再次把等待背景任務的 session 顯示為閒置。
+- **Telegram 機器人再次從每個已連結的 session 傳送所有內容**，不帶格式，卡片在 OAR 中關閉時，它的訊息保持原樣。agent 沒有 `notify`。
+- **機密沒有描述。**
+- **退回 0.9.45 或更早版本時，**[0.9.46 的說明](#downgrade-0-9-45)同樣適用。
+
 <a id="downgrade-0-9-45"></a>
 
 ### 退回 0.9.45 <kbd>0.9.46 新增</kbd>
@@ -476,6 +489,17 @@ npm install
 ## 升級說明
 
 更新需要你執行的步驟，從最新的版本開始列出。未列出的版本不需要任何步驟。
+
+<a id="upgrade-0-9-47"></a>
+
+### 0.9.47 <kbd>0.9.47 新增</kbd>
+
+在全域安裝上，0.9.47 不需要你做任何事，除非你的腳本或 agent 用 agent token 對 session 傳送提示。變化如下：
+
+- **兩個資料庫遷移，0077 和 0078**；schema 版本為 78。它們新增欄位，不會變更任何資料：每個機密的描述、機器人連結的模式（每個現有連結為 *all*），以及訊息來自的管道。開啟備份時，中繼會先寫入一份以 0.9.46 命名的資料庫副本（`oar-0.9.46-<date and time>-pre-update.db`）；[退回 0.9.46](#downgrade-0-9-46)用的就是它。備份關閉時，請先執行 [`oar backup`](https://github.com/oar-sh/oar/wiki/oar-%E6%8C%87%E4%BB%A4-%28%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87%29#backup)。
+- **用 agent token 直接傳送的提示會被拒絕**，回傳 403 `AUTH_RELAY_TOOL_REQUIRED`。請使用 `relay_tool` 的 `send`，或者，對於你自己使用 `oar agent-token` 的腳本，開啟 **Direct prompts from host scripts**。參見[來自 agent 和腳本的提示](https://github.com/oar-sh/oar/wiki/%E5%AE%89%E5%85%A8%E6%80%A7-%28%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87%29#prompts)。
+- **連結機器人後，`notify` 要等 session 的 worker 重新啟動後才會出現**。worker 在機器人連結到聊天之前就已啟動的 session，要到它下次啟動時才會提供它。
+- **你現有的設定沒有任何預設值變更：** **Direct prompts from host scripts** 一開始為關閉，每個機器人連結都繼續傳送每則回覆，除非管線寫明 `failure: { skip: true }`，否則沒有管線會略過失敗的步驟。
 
 <a id="upgrade-0-9-46"></a>
 

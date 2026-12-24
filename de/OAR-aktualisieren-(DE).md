@@ -271,6 +271,39 @@ Version erneut: `Not updated: <version> cannot run here without that build, so
 Nur wenn auch das scheitert, gibt es `The relay keeps running the version it
 has loaded. Run oar build-native, then restart it.` aus.
 
+<a id="downgrade-0-9-46"></a>
+
+### Zurück zu 0.9.46 <kbd>Neu in 0.9.47</kbd>
+
+Zurück ist möglich: `oar update --to 0.9.46` oder `npm install -g
+@oar-sh/oar@0.9.46`. In einem Git-Checkout: `git checkout v0.9.46`, `npm ci`,
+dann ein Relay-Neustart. 0.9.46 liest die Schemaversion: Auf einer Datenbank,
+auf der 0.9.47 gelaufen ist (Schema 78), startet es nicht, stoppt mit
+Exit-Code 78 und `DB_SCHEMA_NEWER` und ändert nichts. Darum
+[stell das Backup wieder her](https://github.com/oar-sh/oar/wiki/Fehlerbehebung-%28DE%29#restore-backup), das das
+Relay geschrieben hat, bevor 0.9.47 zum ersten Mal lief,
+`oar-0.9.46-<date and time>-pre-update.db` (aus einem Git-Checkout endet der
+Name auf `-pre-update-<7 hex>.db`), und starte dann 0.9.46. Was seit diesem
+Backup geschehen ist, steht nicht darin: neue Sessions und Nachrichten,
+gesetzte oder beschriebene Secrets, Bot-Verknüpfungen und ihre Modi,
+Änderungen an Projekten und Pipelines. Was sich sonst ändert:
+
+- **Agent-Tokens schicken Sessions wieder direkt Prompts** mit
+  `POST /api/message` und ändern Titel, Gruppe, Ordner und den Rest anderer
+  Sessions wie in 0.9.46. Der Schalter **Direct prompts from host scripts**
+  (Direkte Prompts aus Host-Skripten) wird nicht gelesen; sein Wert bleibt.
+- **`failure: { skip: true }` kennt 0.9.46 nicht,** es zählt das als
+  unbekannte Eigenschaft, ein Problem: Eine solche Pipeline ist dort nicht
+  nutzbar, bis du den Schlüssel herausnimmst.
+- **Running now** (Läuft gerade) zeigt eine Session, die auf eine
+  Hintergrundaufgabe wartet, wieder als untätig.
+- **Telegram-Bots schicken wieder alles** von jeder verknüpften Session, ohne
+  Formatierung, und lassen die Nachricht einer Karte, wie sie war, wenn sie in
+  OAR geschlossen wird. Agents haben kein `notify`.
+- **Secrets haben keine Beschreibungen.**
+- **Gehst du auf 0.9.45 oder älter zurück,** gelten auch die
+  [Hinweise zu 0.9.46](#downgrade-0-9-45).
+
 <a id="downgrade-0-9-45"></a>
 
 ### Zurück zu 0.9.45 <kbd>Neu in 0.9.46</kbd>
@@ -1080,6 +1113,36 @@ globalen Installation tut. Siehe [Installation](https://github.com/oar-sh/oar/wi
 
 Schritte, die ein Update von dir braucht, das neueste Release zuerst. Nicht
 aufgeführte Releases brauchen keine.
+
+<a id="upgrade-0-9-47"></a>
+
+### 0.9.47 <kbd>Neu in 0.9.47</kbd>
+
+0.9.47 braucht bei einer globalen Installation nichts von dir, es sei denn,
+Skripte oder Agents von dir schicken Sessions mit einem Agent-Token Prompts.
+Was sich ändert:
+
+- **Zwei Datenbank-Migrationen, 0077 und 0078;** die Schemaversion ist 78.
+  Sie fügen Spalten hinzu und ändern keine Daten: eine Beschreibung je Secret,
+  den Modus einer Bot-Verknüpfung (*all* für jede vorhandene Verknüpfung) und
+  den Kanal, aus dem eine Nachricht kam. Mit eingeschalteten Backups schreibt
+  das Relay zuerst eine Kopie der Datenbank, benannt nach 0.9.46
+  (`oar-0.9.46-<date and time>-pre-update.db`); sie ist das, was
+  [die Rückkehr zu 0.9.46](#downgrade-0-9-46) braucht. Mit ausgeschalteten
+  Backups führ zuerst [`oar backup`](https://github.com/oar-sh/oar/wiki/Der-Befehl-oar-%28DE%29#backup) aus.
+- **Ein direkter Prompt mit einem Agent-Token wird abgelehnt** mit 403
+  `AUTH_RELAY_TOOL_REQUIRED`. Nutze `relay_tool` `send`, oder schalte für
+  deine eigenen Skripte mit `oar agent-token` **Direct prompts from host
+  scripts** (Direkte Prompts aus Host-Skripten) ein. Siehe
+  [Prompts von Agents und Skripten](https://github.com/oar-sh/oar/wiki/Sicherheit-%28DE%29#prompts).
+- **`notify` erscheint in einer Session erst, nachdem ihr Worker neu
+  gestartet ist, sobald ein Bot verknüpft ist.** Eine Session, deren Worker
+  startete, bevor ein Bot mit einem Chat verknüpft wurde, bietet es bis zu
+  ihrem nächsten Start nicht an.
+- **Keine Standards ändern sich für das, was du hast:** **Direct prompts from
+  host scripts** beginnt aus, jede Bot-Verknüpfung schickt weiter jede
+  Antwort, und keine Pipeline überspringt einen gescheiterten Schritt, außer
+  sie sagt `failure: { skip: true }`.
 
 <a id="upgrade-0-9-46"></a>
 

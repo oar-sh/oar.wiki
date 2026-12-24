@@ -215,7 +215,8 @@ behalten:
   die schon unterwegs ist, sagt **Sending to <relay> now**;
 - eine zurückgehaltene Antwort, die jenes Relay dann ablehnt, etwa weil die
   Karte dort inzwischen beantwortet wurde, ist **Lost**: Ihre Karte sagt einen
-  Tag lang, warum, und die Inbox sagt es dir einmal in jedem Browser;
+  Tag lang, warum, und die Inbox sagt es dir einmal
+  <kbd>Neu in 0.9.47</kbd> im ersten Browser, der sie sieht;
 - eine Antwort, deren Karte nicht aufgeführt ist, weil ihr Relay offline ist,
   erscheint unter der Überschrift jenes Relays.
 

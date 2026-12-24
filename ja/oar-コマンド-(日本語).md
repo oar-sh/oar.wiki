@@ -282,7 +282,7 @@ oar url [--sign-in]
 oar agent-token
 ```
 
-リレーホスト上のスクリプト用に、エージェントトークン（`oara1_…`）を表示します。`Authorization: Bearer <token>` として送ってください。これで開けるのは、セッションを既存のグループに移す、再起動をキューに入れるなど、エージェントが使えるルートだけで、あなた専用のルートは開けません（[エージェントにできること](https://github.com/oar-sh/oar/wiki/%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3-%28%E6%97%A5%E6%9C%AC%E8%AA%9E%29#agent-tokens)を参照）。これはリレートークンではありません。リレートークンはどのファイルにもありません。セッションの中では、`OAR_AGENT_TOKEN` がすでに設定されています。リレーの初回起動前は `No agent token yet: the relay makes its agent key at its first start (oar start).` と表示し、終了コード 1 で終了します。
+リレーホスト上のスクリプト用に、エージェントトークン（`oara1_…`）を表示します。`Authorization: Bearer <token>` として送ってください。これで開けるのは、`relay_tool` や再起動のキューへの追加など、エージェントが使えるルートだけで、あなた専用のルートは開けません（[エージェントにできること](https://github.com/oar-sh/oar/wiki/%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3-%28%E6%97%A5%E6%9C%AC%E8%AA%9E%29#agent-tokens)を参照）。<kbd>0.9.47 で追加</kbd> これでセッションにプロンプトを送るのは `relay_tool` の `send` を通してです。直接の `POST /api/message` は、**Settings → Security → Direct prompts from host scripts**（設定 → セキュリティ → ホストスクリプトからの直接プロンプト）がオンの間だけ使えます（[エージェントとスクリプトからのプロンプト](https://github.com/oar-sh/oar/wiki/%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3-%28%E6%97%A5%E6%9C%AC%E8%AA%9E%29#prompts)を参照）。これはリレートークンではありません。リレートークンはどのファイルにもありません。セッションの中では、`OAR_AGENT_TOKEN` がすでに設定されています。リレーの初回起動前は `No agent token yet: the relay makes its agent key at its first start (oar start).` と表示し、終了コード 1 で終了します。
 
 <a id="update"></a>
 

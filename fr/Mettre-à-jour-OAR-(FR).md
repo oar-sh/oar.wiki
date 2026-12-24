@@ -263,6 +263,40 @@ so <running> is installed again, whole. The relay keeps running it.`, code 1.
 Seulement si cela échoue aussi, elle affiche `The relay keeps running the
 version it has loaded. Run oar build-native, then restart it.`
 
+<a id="downgrade-0-9-46"></a>
+
+### Revenir à 0.9.46 <kbd>Ajouté en 0.9.47</kbd>
+
+Revenir est possible : `oar update --to 0.9.46` ou `npm install -g
+@oar-sh/oar@0.9.46`. Dans un checkout git : `git checkout v0.9.46`, `npm ci`,
+puis un redémarrage du relais. 0.9.46 lit la version de schéma : sur une base
+de données sur laquelle 0.9.47 a tourné (schéma 78), il ne démarre pas,
+s’arrête avec le code de sortie 78 et `DB_SCHEMA_NEWER`, et ne change rien.
+Donc [restaurez la sauvegarde](https://github.com/oar-sh/oar/wiki/D%C3%A9pannage-%28FR%29#restore-backup) que le
+relais a écrite avant le premier lancement de 0.9.47,
+`oar-0.9.46-<date and time>-pre-update.db` (depuis un checkout git, le nom se
+termine par `-pre-update-<7 hex>.db`), puis démarrez 0.9.46. Ce qui s’est
+passé depuis cette sauvegarde n’y est pas : nouvelles sessions et nouveaux
+messages, secrets définis ou décrits, liaisons des bots et leurs modes,
+changements de projets et de pipelines. Ce qui change aussi :
+
+- **Les tokens d’agent envoient de nouveau directement des prompts aux
+  sessions** avec `POST /api/message`, et changent le titre, le groupe, le
+  dossier et le reste des autres sessions comme dans 0.9.46. L’interrupteur
+  **Direct prompts from host scripts** (Prompts directs des scripts de
+  l’hôte) n’est pas lu ; sa valeur reste.
+- **`failure: { skip: true }` est inconnu de 0.9.46,** qui le compte comme
+  une propriété inconnue, un problème : un tel pipeline n’est pas utilisable
+  là-bas tant que vous n’avez pas retiré la clé.
+- **Running now** (En cours) montre de nouveau comme inactive une session qui
+  attend une tâche d’arrière-plan.
+- **Les bots Telegram envoient de nouveau tout** depuis chaque session liée,
+  sans mise en forme, et laissent le message d’une carte tel qu’il était
+  quand elle se ferme dans OAR. Les agents n’ont pas `notify`.
+- **Les secrets n’ont pas de description.**
+- **En revenant à 0.9.45 ou plus ancien,** les
+  [notes de 0.9.46](#downgrade-0-9-45) s’appliquent aussi.
+
 <a id="downgrade-0-9-45"></a>
 
 ### Revenir à 0.9.45 <kbd>Ajouté en 0.9.46</kbd>
@@ -1071,6 +1105,35 @@ nouvelle version sur une installation globale. Voir [Installation](https://githu
 
 Les étapes qu’une mise à jour attend de vous, de la version la plus récente à la
 plus ancienne. Les versions absentes de la liste n’en demandent aucune.
+
+<a id="upgrade-0-9-47"></a>
+
+### 0.9.47 <kbd>Ajouté en 0.9.47</kbd>
+
+0.9.47 ne demande rien sur une installation globale, sauf si vos scripts ou
+vos agents envoient des prompts aux sessions avec un token d’agent. Ce qui
+change :
+
+- **Deux migrations de la base de données, 0077 et 0078 ;** la version de
+  schéma est 78. Elles ajoutent des colonnes et ne changent aucune donnée :
+  une description par secret, le mode d’une liaison de bot (*all* pour chaque
+  liaison existante) et le canal d’où vient un message. Avec les sauvegardes
+  activées, le relais écrit d’abord une copie de la base nommée d’après
+  0.9.46 (`oar-0.9.46-<date and time>-pre-update.db`) ; c’est elle que
+  [revenir à 0.9.46](#downgrade-0-9-46) utilise. Avec les sauvegardes
+  désactivées, lancez d’abord [`oar backup`](https://github.com/oar-sh/oar/wiki/La-commande-oar-%28FR%29#backup).
+- **Un prompt direct avec un token d’agent est refusé** avec 403
+  `AUTH_RELAY_TOOL_REQUIRED`. Utilisez `relay_tool` `send`, ou, pour vos
+  propres scripts avec `oar agent-token`, activez **Direct prompts from host
+  scripts** (Prompts directs des scripts de l’hôte). Voir
+  [Prompts des agents et des scripts](https://github.com/oar-sh/oar/wiki/S%C3%A9curit%C3%A9-%28FR%29#prompts).
+- **`notify` n’apparaît dans une session qu’après un redémarrage de son
+  worker une fois un bot lié.** Une session dont le worker a démarré avant
+  qu’un bot soit lié à un chat ne le propose qu’à son prochain démarrage.
+- **Aucun réglage par défaut ne change pour ce que vous avez :** **Direct
+  prompts from host scripts** démarre désactivé, chaque liaison de bot
+  continue d’envoyer chaque réponse, et aucun pipeline n’ignore une étape
+  échouée sauf s’il indique `failure: { skip: true }`.
 
 <a id="upgrade-0-9-46"></a>
 

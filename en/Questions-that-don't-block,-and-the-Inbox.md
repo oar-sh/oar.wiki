@@ -191,8 +191,8 @@ seconds, an offline one say, is kept here:
 - until then **Withdraw** takes one back, and it is never sent; one already
   on its way says **Sending to <relay> now**;
 - a held answer that relay then refuses, answered there meanwhile say, is
-  **Lost**: its card says why for a day, and the Inbox tells you once in each
-  browser;
+  **Lost**: its card says why for a day, and the Inbox tells you once
+  <kbd>Added in 0.9.47</kbd> in the first browser that sees it;
 - an answer whose card is not listed, because its relay is offline, shows
   under that relay's heading.
 

@@ -37,19 +37,32 @@ un fil de conversation.
 Un token d’agent peut :
 
 - lire les sessions, les réglages et la consommation ;
-- envoyer un prompt à des sessions, les arrêter, les archiver, les compacter et les relancer, et exécuter ses propres turns ;
+- <kbd>Ajouté en 0.9.47</kbd> envoyer un prompt à une session uniquement par `relay_tool` `send` (voir
+  [Prompts des agents et des scripts](#prompts)) ;
+- <kbd>Ajouté en 0.9.47</kbd> pour sa propre session et les sessions qu’il a démarrées uniquement : arrêter
+  un turn, un sous-agent ou une tâche d’arrière-plan, l’archiver, la compacter, la relancer et
+  la renommer, changer sa racine de workspace ou son brouillon, et la faire entrer dans un
+  [groupe](https://github.com/oar-sh/oar/wiki/Groupes-de-sessions-%28FR%29) existant ou l’en sortir. Sur toute
+  autre session, ces actions répondent 403 et ne changent rien : `AUTH_RELAY_TOOL_REQUIRED`
+  nomme l’action de `relay_tool` qui le fait selon la règle des agents
+  (`update_session`, `archive`, `stop`), le reste vous revient ;
+- exécuter ses propres turns ;
 - <kbd>Ajouté en 0.9.46</kbd> changer le mode, le modèle, l’effort, la fenêtre de
   compactage auto ou le thinking d’une session uniquement par `relay_tool`
   `update_session`, selon la règle des agents : la route qu’utilise la zone
   de saisie répond 403 `AUTH_RELAY_TOOL_REQUIRED` à un token d’agent ;
 - afficher ses propres cartes de question et de plan ;
+- <kbd>Ajouté en 0.9.47</kbd> vous écrire dans Telegram avec `relay_tool` `notify`,
+  uniquement par les [bots liés à sa propre session](https://github.com/oar-sh/oar/wiki/Bots-Telegram-%28FR%29#notify),
+  au plus 10 messages par session et par heure (429
+  `NOTIFY_RATE_LIMITED`). Une session archivée ou d’import est refusée. Ce que
+  chaque liaison envoie relève de votre seul réglage ;
 - utiliser [`relay_tool`](https://github.com/oar-sh/oar/wiki/relay_tool-%28FR%29), les événements du relais
   et les planifications ;
 - utiliser les fichiers, les lecteurs, git et les fichiers envoyés, ainsi que les
   [aperçus](https://github.com/oar-sh/oar/wiki/Aper%C3%A7us-%28FR%29) de sa propre conversation ;
-- faire entrer une session dans un [groupe](https://github.com/oar-sh/oar/wiki/Groupes-de-sessions-%28FR%29) existant ou
-  l’en sortir ; <kbd>Ajouté en 0.9.34</kbd> via `relay_tool`, créer un nouveau groupe
-  seulement avec votre [accord](https://github.com/oar-sh/oar/wiki/Sessions-d%E2%80%99agent-%28FR%29#groups) ;
+- <kbd>Ajouté en 0.9.34</kbd> via `relay_tool`, créer un nouveau groupe seulement avec votre
+  [accord](https://github.com/oar-sh/oar/wiki/Sessions-d%E2%80%99agent-%28FR%29#groups) ;
 - [mettre un redémarrage du relais en file](https://github.com/oar-sh/oar/wiki/Red%C3%A9marrages-et-reprise-%28FR%29#queued) avec une
   raison, et l’annuler.
 
@@ -76,6 +89,37 @@ Les scripts que vous exécutez sur l’hôte du relais utilisent les mêmes toke
 [`oar agent-token`](https://github.com/oar-sh/oar/wiki/La-commande-oar-%28FR%29#agent-token) affiche un token.
 Aucun des deux n’est le token du relais. Un script qui n’envoie aucun token reçoit `401` *The relay
 token is no longer in the config; use OAR_AGENT_TOKEN*.
+
+<a id="prompts"></a>
+
+### Prompts des agents et des scripts <kbd>Ajouté en 0.9.47</kbd>
+
+Un agent n’envoie un prompt à une session que par `relay_tool` `send` (relais « this »
+et l’id de la session), où s’appliquent le garde-fou anti-boucle, les limites de sauts et
+de débit, la carte du mode ask et la vérification du modèle. Un `POST /api/message` direct
+avec un token d’agent, et un changement de facturation accompagné d’un message, répondent
+`403 AUTH_RELAY_TOOL_REQUIRED` avant que quoi que ce soit ne soit enregistré, changé ou
+désarchivé : pour chaque session, celle de l’agent comprise, et pour le token qu’affiche
+`oar agent-token`. Un message `cd …` à une session qui n’est pas celle de l’agent ni une
+qu’il a démarrée est refusé de la même façon.
+
+Un script sur l’hôte du relais peut lui aussi utiliser `relay_tool` : le token de
+`oar agent-token` sur `POST /api/remote-relays/tool` avec
+`{ "conversationId": "<the session it acts for>", "action": "send", "args": { "relay": "this", "session": "<the target>", "text": "…" } }`.
+Cela fonctionne tant que **Agents may start and use sessions on this relay** est activé.
+
+**Direct prompts from host scripts** (Prompts directs des scripts de l’hôte) dans
+**Settings → Security** (Réglages → Sécurité), désactivé par défaut, permet à ce token, et au
+token d’aucune session, d’envoyer lui-même un prompt à une session avec `POST /api/message`.
+Un tel prompt contourne le garde-fou anti-boucle, les limites de sauts et de débit, la carte
+du mode ask et la vérification du modèle. Il est mis en file selon l’état de la session : un
+modèle, un effort, un mode, un fournisseur ou une facturation autre que ceux de la session,
+un niveau de contexte ou des options d’image répondent `409 HOST_SCRIPT_SEND_CHANGE`, une
+session archivée `409 HOST_SCRIPT_SEND_ARCHIVED`, et rien n’est enregistré. Une session
+occupée le reçoit comme elle reçoit un prompt de vous. Le relais lit l’interrupteur à chaque
+envoi, donc un changement s’applique aussitôt ; vous seul pouvez le voir ou le changer. Tant
+qu’il est activé, tout processus de l’hôte qui peut exécuter `oar agent-token` peut envoyer
+des prompts à vos sessions, y compris un agent qui a un shell.
 
 <a id="browser-sessions"></a>
 

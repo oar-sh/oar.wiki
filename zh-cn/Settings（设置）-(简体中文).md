@@ -372,9 +372,10 @@
 | **Sign out this browser**（让此浏览器退出登录） | 按钮 | | | 确认后，结束此浏览器的会话并显示登录框。 |
 | **Make a sign-in link**（生成登录链接） | 按钮 | | | 生成一个链接，可在 10 分钟内让另一个浏览器登录一次，附带 **Copy**（复制）和 **Show QR code**（显示二维码）。新链接会让之前的链接失效。参见[登录另一台设备](https://github.com/oar-sh/oar/wiki/%E5%AE%89%E5%85%A8-%28%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%29#another-device)。 |
 | **Generate new relay token**（生成新的中继令牌） | 按钮 | | | 先询问，然后只显示一次新的中继令牌，附带 **Show**（显示）、**Save in password manager**（保存到密码管理器）、**Copy** 和 **Copy pairing link**（复制配对链接），以及仍需要它的已配对中继。旧令牌立即失效。在推荐更换新令牌期间，它旁边会有一个 *Recommended*（推荐）标签。参见[生成新的中继令牌](https://github.com/oar-sh/oar/wiki/%E5%AE%89%E5%85%A8-%28%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%29#rotate)。 |
-| **Secrets**（机密） | 列表和表单 | 空 | **Name**（名称）：一个大写字母，后跟最多 63 个大写字母、数字或 `_`；**Value**（值）：最多 8192 个字符；最多 200 个机密 | <kbd>0.9.45 新增</kbd> 流水线的 http 步骤以 `{{ secret.NAME }}` 使用的值。**Save**（保存）保存名称和值；保存已有的名称会替换其值。列表只显示名称，以及各自设置、更改和最后使用的时间；值不会再显示。参见[流水线](https://github.com/oar-sh/oar/wiki/%E6%B5%81%E6%B0%B4%E7%BA%BF-%28%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%29#file)。 |
+| **Secrets**（机密） | 列表和表单 | 空 | **Name**（名称）：一个大写字母，后跟最多 63 个大写字母、数字或 `_`；**Value**（值）：最多 8192 个字符；最多 200 个机密 | <kbd>0.9.45 新增</kbd> 流水线的 http 步骤以 `{{ secret.NAME }}` 使用的值。**Save**（保存）保存名称和值；保存已有的名称会替换其值。列表只显示名称，以及各自设置、更改和最后使用的时间；值不会再显示。<kbd>0.9.47 新增</kbd> 每个名称下有一段你自己写的描述（哪个机器人、哪个平台），纯文本，最多 200 个字符：点击即可编辑；按 Enter 或离开该字段会保存，Escape 保留原来的内容，留空则清除描述。参见[流水线](https://github.com/oar-sh/oar/wiki/%E6%B5%81%E6%B0%B4%E7%BA%BF-%28%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%29#file)。 |
 | **Safe folders**（安全文件夹） <kbd>0.9.46 新增</kbd> | 列表和表单，字段为 **Folder**（文件夹）、**Label**（标签）和 **Add**（添加） | 空 | 完整路径（在 Windows 上带盘符）；不接受网络路径或设备路径、含 `.git` 段的路径、根目录、你的主文件夹或包含它的文件夹，也不接受中继的数据或配置文件夹 | 这些文件夹中的删除操作（Claude Code 会请你批准的 `rm`、`rmdir`、`Remove-Item`）在它命名的每条路径都是严格位于其中之一之下的完整路径时，运行时不会显示 Safety check 卡片。其他所有 Safety check 都保留它的卡片。仅限 Claude、Claude API 和 DeepSeek 会话。参见[安全文件夹](https://github.com/oar-sh/oar/wiki/%E5%AE%89%E5%85%A8-%28%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%29#safe-folders)。 |
 | **Pipeline folder**（流水线目录） | 文本 | 空：工作区根目录 | 一个现有目录的绝对路径；在 Windows 上带盘符或网络共享 | <kbd>0.9.45 新增</kbd> 把流水线的工作限制在其中的目录：script 步骤、含占位符的执行者工作目录和镜像文件必须位于其中，而不是工作区根目录中。**Save** 后对之后开始的步骤生效；清空即回到工作区根目录。由 `COPILOT_PIPELINE_ROOT` 设置时为只读。保存在 `config.json` 中，名为 `pipelineRoot`。参见[流水线目录](https://github.com/oar-sh/oar/wiki/%E6%B5%81%E6%B0%B4%E7%BA%BF-%28%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%29#folder)。 |
+| **Direct prompts from host scripts**（来自主机脚本的直接提示） <kbd>0.9.47 新增</kbd> | 开关 | 关 | | 允许本机上使用 CLI 令牌（`oar agent-token`）的脚本用 `POST /api/message` 向会话发送提示，无需 `relay_tool`。这样的提示会跳过循环保护、跳数和速率限制、ask 模式卡片以及模型检查，并按会话当前的状态排队。会话自己的智能体令牌仍会被拒绝。在本机上有 shell 的智能体同样可以打印出 CLI 令牌。参见[来自智能体和脚本的提示](https://github.com/oar-sh/oar/wiki/%E5%AE%89%E5%85%A8-%28%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%29#prompts)。 |
 
 <a id="browser-link"></a>
 
@@ -453,6 +454,7 @@
 | **Forward all ask cards**（转发所有提问卡片） | 开关 | 关 | | 智能体向你提出的每个问题。 |
 | **Forward errors**（转发错误） | 开关 | 关 | | 失败的轮次和已停止的 worker。 |
 | **Skip while the app is open**（应用打开时跳过） | 开关 | 关 | | OAR 在浏览器中打开时不发送任何内容。 |
+| **Linked sessions**（已关联的会话） <kbd>0.9.47 新增</kbd> | 选项列表 | **Every reply**（每条回复） | **Every reply**、**Agent decides**（由智能体决定） | 每个关联到该机器人的会话一行：该会话发送什么。参见[关联模式](https://github.com/oar-sh/oar/wiki/Telegram-%E6%9C%BA%E5%99%A8%E4%BA%BA-%28%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%29#link-mode)。 |
 | **Switch to webhook**（切换到 webhook）、**Switch to polling**（切换到轮询） | 按钮 | 轮询 | | 参见 [webhook 模式](https://github.com/oar-sh/oar/wiki/Telegram-%E6%9C%BA%E5%99%A8%E4%BA%BA-%28%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%29#webhook)。 |
 | **Replace token**（替换令牌） | 按钮 | | | 在 BotFather 中撤销后机器人的新令牌；聊天保持关联。 |
 | **Remove bot**（删除机器人） | 按钮 | | | 确认后删除机器人、它的令牌和它的关联。 |

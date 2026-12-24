@@ -140,7 +140,10 @@ parts:
   on paired relays, each with its group's name as a small label; archived
   sessions are left out. A paired relay's rows that are not current are
   greyed, a working one reads *was working*, and a relay whose last answer is
-  too old shows only *not reachable since …*.
+  too old shows only *not reachable since …*. <kbd>Added in 0.9.47</kbd> A session that
+  waits on a running background task after its turn counts as working and
+  reads *working: waiting on* with the task's description (only its kind
+  when the description is its command line).
 - **Usage** <kbd>Added in 0.9.36</kbd>: the tokens and cost of the turns the project's
   sessions ran. See [Usage](#usage).
 - **Changes**: who changed what, newest first, and how many changes came since
@@ -682,8 +685,10 @@ import: walnut", whose first message is the import prompt.
   of the history only what they name, and it posts no plan card. A Claude
   import's billing cannot be switched to the API key until its draft is
   confirmed or discarded.
-- **It needs `relay_tool`.** With no paired relay, switch on
-  **⚙️ Settings → Relays → Agent sessions** first.
+- **It needs `relay_tool`** for the import's session, whether or not Agent
+  sessions are on. <kbd>Added in 0.9.47</kbd> When **⚙️ Settings → Tools** switches it
+  off for the provider (OpenAI sessions follow the Global column), the import
+  is refused, and the refusal names the column to change.
 
 **The import's card.** The Inbox shows one card per import with the draft's
 counts, such as "Import of walnut: 2 milestones, 5 slices (1 verified, 4

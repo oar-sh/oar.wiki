@@ -57,8 +57,7 @@ plataformas: el [token de agente](https://github.com/oar-sh/oar/wiki/Seguridad-%
 Los scripts que un agente ejecuta en el host del relay llaman a la API del relay
 con `Authorization:
 Bearer $OAR_AGENT_TOKEN`. Abre las rutas que pueden usar los agentes, como
-mover una sesión a un grupo existente o poner en cola un reinicio, y ninguna de
-las tuyas. Fuera de una sesión,
+`relay_tool` o poner en cola un reinicio, y ninguna de las tuyas. Fuera de una sesión,
 [`oar agent-token`](https://github.com/oar-sh/oar/wiki/El-comando-oar-%28ES%29#agent-token) imprime uno. El
 relay no la lee de su propio entorno, y si está establecida,
 `oar url --sign-in` se niega a ejecutarse.

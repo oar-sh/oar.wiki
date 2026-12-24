@@ -58,7 +58,9 @@ interroge le bot ou un webhook l’utilise, ou Telegram refuse son jeton.
 ## Ce que le bot envoie
 
 - **Une session liée au bot** envoie dans le chat du bot sa réponse finale de
-  chaque tour, ses cartes de question et ses erreurs.
+  chaque tour, ses cartes de question et ses erreurs. Une liaison réglée sur
+  **Agent decides** (L’agent décide) <kbd>Ajouté en 0.9.47</kbd> envoie moins ; voir
+  [Le mode de liaison](#link-mode).
 - **Les autres sessions** envoient selon les interrupteurs du bot sous **Send
   to Telegram** (Envoyer à Telegram) :
 
@@ -79,7 +81,61 @@ interroge le bot ou un webhook l’utilise, ou Telegram refuse son jeton.
   toute autre carte** arrivent sans boutons et sans leur texte, avec seulement
   une note invitant à ouvrir OAR pour y répondre.
 
-Les messages sont en texte brut, coupés aux 4096 caractères de Telegram.
+Les messages sont coupés aux 4096 caractères de Telegram. <kbd>Ajouté en 0.9.47</kbd> Les
+réponses finales, les erreurs et les textes de `notify` gardent leur Markdown
+sous forme de mise en forme Telegram : gras, italique, barré, code, blocs de
+code, liens et citations. Un titre devient une ligne en gras, un tableau une
+ligne de texte brut par rangée. Un morceau que Telegram refuse est renvoyé en
+texte brut, avec un lien sous la forme *libellé (url)*. Les textes et les
+boutons des cartes restent tels quels.
+
+<kbd>Ajouté en 0.9.47</kbd> **Une carte fermée dans OAR** met à jour son message Telegram
+une fois : quand vous y répondez ou l’écartez dans OAR, ou que son agent la
+retire, la ligne *Answered in OAR: …*, *Dismissed in OAR* ou *Withdrawn by the
+agent* est ajoutée et les boutons disparaissent. Seuls les messages du chat
+lié au bot sont modifiés.
+
+<a id="link-mode"></a>
+
+### Le mode de liaison <kbd>Ajouté en 0.9.47</kbd>
+
+Chaque liaison d’une session à un bot a un mode. **Every reply** (Chaque
+réponse), le mode avec lequel chaque liaison commence, envoie comme ci-dessus.
+**Agent decides** (L’agent décide) envoie :
+
+- la réponse finale et l’erreur d’un tour que vous avez lancé depuis Telegram,
+  ou dans lequel un message Telegram a été injecté pour l’orienter ;
+- les cartes urgentes toujours, même avec **Forward urgent cards** désactivé ;
+- les autres cartes de question et les erreurs selon les interrupteurs
+  **Send to Telegram** du bot ;
+- ce que l’agent envoie lui-même avec [`notify`](#notify).
+
+Changez-le sous **Linked sessions** (Sessions liées) sur la carte du bot dans
+Settings → **Bots**, ou dans le menu de la ligne de la session : **Let the
+agent decide for bot** (Laisser l’agent décider pour le bot) et **Send every
+reply to bot** (Envoyer chaque réponse au bot). Vous seul pouvez le changer ;
+un agent ne le peut pas.
+
+<a id="notify"></a>
+
+### Les agents qui écrivent dans Telegram <kbd>Ajouté en 0.9.47</kbd>
+
+Sur un relais avec un bot lié à un chat, les agents ont `relay_tool` `notify`,
+dans l’un ou l’autre mode de liaison :
+
+- `{text}` envoie un message par les bots liés à la propre session de
+  l’agent, précédé du titre de la session, avec *Urgent ·* devant pour
+  `urgency: "now"`. Une réponse à ce message dans Telegram revient à cette
+  session comme prompt.
+- `{forward_reply: true}` envoie la réponse finale du tour en cours quand le
+  tour se termine, une fois.
+
+Au plus 10 textes par session et par heure ; un envoi qui a échoué ne compte
+pas. Refus : `NO_BOT_LINKED`, `SESSION_ARCHIVED`, `NO_RUNNING_TURN`,
+`NOTIFY_RATE_LIMITED`, `BOT_SEND_FAILED`. Sans bot lié à un chat, `notify`
+n’est pas montré aux agents. Une session dont le worker a démarré avant qu’un
+bot soit lié le voit à son prochain démarrage. Quand l’utiliser, c’est à vous
+de le dire à vos agents, par exemple dans vos propres instructions.
 
 <a id="sessions"></a>
 
@@ -119,6 +175,10 @@ bots…**, pour la session ouverte, tant que le relais a un bot.
   saisie à la carte.
 - Un prompt entre comme un envoi d’agent et oriente un tour en cours. Un échec
   est signalé dans le chat.
+- <kbd>Ajouté en 0.9.47</kbd> Quand un message simple est allé à la session par défaut
+  alors qu’une autre session liée a écrit en dernier, le bot répond par une
+  ligne qui nomme la session par défaut et dit comment joindre l’autre
+  session : répondre à son message, ou `/use`.
 - **Un appui sur un bouton** répond à une carte de question `relay_tool` tant
   qu’elle est ouverte. Toute autre carte reste ouverte, et l’appui indique d’y
   répondre dans OAR.
@@ -183,6 +243,7 @@ Revenir à 0.9.41 peut faire perdre les jetons des bots ; voir
 | `POST /api/bots/:id/mode` | Fait passer un bot de l’interrogation au webhook ou l’inverse. |
 | `POST` et `DELETE /api/bots/:id/sessions/:conversationId` | Lie une session à un bot, ou la délie. |
 | `POST /api/bots/:id/sessions/:conversationId/default` | Fait d’une session la session par défaut du bot. |
+| `POST /api/bots/:id/sessions/:conversationId/mode` | <kbd>Ajouté en 0.9.47</kbd> Définit le mode d’une liaison, `all` ou `agent`. |
 | `POST /api/telegram/:botId/webhook` | Les mises à jour de Telegram en mode webhook. La seule qui n’a pas besoin de token. |
 
 Toutes sauf la dernière sont des routes du propriétaire.

@@ -37,19 +37,32 @@ a transcript.
 An agent token may:
 
 - read sessions, settings and usage;
-- prompt, stop, archive, compact and relaunch sessions, and run its own turns;
+- <kbd>Added in 0.9.47</kbd> prompt a session only through `relay_tool` `send` (see
+  [Prompts from agents and scripts](#prompts));
+- <kbd>Added in 0.9.47</kbd> for its own session and the sessions it started only: stop
+  a turn, a sub-agent or a background task, archive, compact, relaunch and
+  rename it, change its workspace root or draft, and move it into an
+  existing [group](https://github.com/oar-sh/oar/wiki/Session-groups) or out of one. On any
+  other session these answer 403 and change nothing: `AUTH_RELAY_TOOL_REQUIRED`
+  names the `relay_tool` action that does it under the rule for agents
+  (`update_session`, `archive`, `stop`), the rest is yours;
+- run its own turns;
 - <kbd>Added in 0.9.46</kbd> change a session's mode, model, effort, auto-compact window
   or thinking only through `relay_tool` `update_session`, under the rule for
   agents: the route the composer uses answers an agent token 403
   `AUTH_RELAY_TOOL_REQUIRED`;
 - put up its own question and plan cards;
+- <kbd>Added in 0.9.47</kbd> write to you in Telegram with `relay_tool` `notify`,
+  through the [bots linked to its own session](https://github.com/oar-sh/oar/wiki/Telegram-bots#notify)
+  only, at most 10 messages per session in an hour (429
+  `NOTIFY_RATE_LIMITED`). An archived or import session is refused. Which
+  link sends what is your setting alone;
 - use [`relay_tool`](https://github.com/oar-sh/oar/wiki/relay_tool), relay events
   and schedules;
 - use files, drives, git and uploads, and its own conversation's
   [previews](https://github.com/oar-sh/oar/wiki/Previews);
-- move a session into an existing [group](https://github.com/oar-sh/oar/wiki/Session-groups) or
-  out of one; <kbd>Added in 0.9.34</kbd> through `relay_tool`, make a new group only with
-  your [leave](https://github.com/oar-sh/oar/wiki/Agent-sessions#groups);
+- <kbd>Added in 0.9.34</kbd> through `relay_tool`, make a new group only with your
+  [leave](https://github.com/oar-sh/oar/wiki/Agent-sessions#groups);
 - [queue a relay restart](https://github.com/oar-sh/oar/wiki/Restarts-and-resuming#queued) with a
   reason, and cancel it.
 
@@ -76,6 +89,37 @@ Scripts you run on the relay host use the same tokens: inside a session,
 [`oar agent-token`](https://github.com/oar-sh/oar/wiki/The-oar-command#agent-token) prints a token.
 Neither is the relay token. A script that sends no token gets `401` *The relay
 token is no longer in the config; use OAR_AGENT_TOKEN*.
+
+<a id="prompts"></a>
+
+### Prompts from agents and scripts <kbd>Added in 0.9.47</kbd>
+
+An agent prompts a session only through `relay_tool` `send` (relay "this"
+and the session's id), where the loop guard, the hop and rate limits, the
+ask-mode card and the model check apply. A direct `POST /api/message` with an
+agent token, and a billing switch with a message, answer `403
+AUTH_RELAY_TOOL_REQUIRED` before anything is stored, switched or unarchived:
+for every session, the agent's own included, and for the token
+`oar agent-token` prints. A `cd …` message to a session that is not the
+agent's own or one it started is refused the same way.
+
+A script on the relay host can use `relay_tool` too: the token of
+`oar agent-token` on `POST /api/remote-relays/tool` with
+`{ "conversationId": "<the session it acts for>", "action": "send", "args": { "relay": "this", "session": "<the target>", "text": "…" } }`.
+This works while **Agents may start and use sessions on this relay** is on.
+
+**Direct prompts from host scripts** in **Settings → Security**, off by
+default, lets that token, and no session's token, prompt a session with
+`POST /api/message` itself. Such a prompt skips the loop guard, the hop and
+rate limits, the ask-mode card and the model check. It is queued as the
+session stands: a model, effort, mode, provider or billing other than the
+session's, a context tier or image options answer `409
+HOST_SCRIPT_SEND_CHANGE`, an archived session `409 HOST_SCRIPT_SEND_ARCHIVED`,
+and nothing is stored. A busy session gets it as it gets a prompt of yours.
+The relay reads the switch at every send, so a change applies at once; only
+you can see or change it. While it is on, any process on the host that can
+run `oar agent-token` can prompt your sessions, an agent with a shell among
+them.
 
 <a id="browser-sessions"></a>
 

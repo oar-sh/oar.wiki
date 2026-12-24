@@ -36,7 +36,7 @@
 
 ## 機器人傳送什麼
 
-- **連結到機器人的 session** 會把每個回合的最終回覆、它的提問卡片和它的錯誤傳送到機器人的聊天中。
+- **連結到機器人的 session** 會把每個回合的最終回覆、它的提問卡片和它的錯誤傳送到機器人的聊天中。設為 **Agent decides**（由 agent 決定）的連結 <kbd>0.9.47 新增</kbd> 傳送得較少；請參閱[連結模式](#link-mode)。
 - **其他 session** 依照機器人在 **Send to Telegram**（傳送到 Telegram）下的開關傳送：
 
 | 開關 | 預設 | 傳送什麼 |
@@ -52,7 +52,33 @@
 - **agent 自己的問題**附有它的文字，以及請在 OAR 中回答的提示。
 - **核准、安全檢查、工具權限以及其他所有卡片**不附按鈕，也不附它們的文字，只有一則提示，請你開啟 OAR 來回答。
 
-訊息是純文字，依 Telegram 的 4096 個字元拆分。
+訊息依 Telegram 的 4096 個字元拆分。<kbd>0.9.47 新增</kbd> 最終回覆、錯誤和 `notify` 文字會把它們的 Markdown 保留為 Telegram 格式：粗體、斜體、刪除線、程式碼、程式碼區塊、連結和引用。標題會變成一行粗體，表格則每列一行純文字。Telegram 拒絕的片段會以純文字重新傳送，連結寫成 *label (url)*。卡片文字和按鈕保持原樣。
+
+<kbd>0.9.47 新增</kbd> **在 OAR 中關閉的卡片**會更新它的 Telegram 訊息一次：當你在 OAR 中回答或關閉它，或它的 agent 撤回它時，會加上 *Answered in OAR: …*、*Dismissed in OAR* 或 *Withdrawn by the agent* 這一行，按鈕也會移除。只有機器人已連結聊天中的訊息會被編輯。
+
+<a id="link-mode"></a>
+
+### 連結模式 <kbd>0.9.47 新增</kbd>
+
+session 與機器人的每個連結都有一個模式。**Every reply**（每則回覆）是每個連結一開始的模式，傳送方式如上。**Agent decides** 傳送：
+
+- 你從 Telegram 開始的回合，或有 Telegram 訊息引導進去的回合，其最終回覆和錯誤；
+- 緊急卡片一律傳送，即使 **Forward urgent cards** 已關閉；
+- 其他提問卡片和錯誤依照機器人的 **Send to Telegram** 開關；
+- agent 自己用 [`notify`](#notify) 傳送的內容。
+
+在 Settings → **Bots** 中機器人卡片的 **Linked sessions**（已連結的 session）下切換它，或在 session 的列選單中切換：**Let the agent decide for bot**（讓 agent 為機器人決定）和 **Send every reply to bot**（把每則回覆傳送到機器人）。只有你能變更它；agent 不能。
+
+<a id="notify"></a>
+
+### Agent 寫訊息到 Telegram <kbd>0.9.47 新增</kbd>
+
+在有機器人連結到聊天的中繼上，agent 擁有 `relay_tool` `notify`，在任一連結模式下皆是：
+
+- `{text}` 透過連結到 agent 自己 session 的機器人傳送一則訊息，開頭是 session 的標題；`urgency: "now"` 時前面會加上 *Urgent ·*。在 Telegram 中對它的回覆會以提示詞的形式回到那個 session。
+- `{forward_reply: true}` 會在正在執行的回合結束時傳送它的最終回覆，只傳一次。
+
+每個 session 一小時內最多 10 則文字；傳送失敗的不計入。拒絕：`NO_BOT_LINKED`、`SESSION_ARCHIVED`、`NO_RUNNING_TURN`、`NOTIFY_RATE_LIMITED`、`BOT_SEND_FAILED`。沒有機器人連結到聊天時，agent 看不到 `notify`。worker 在機器人連結之前就已啟動的 session，會從它下次啟動時看到它。何時使用它由你告訴你的 agent，例如寫在你自己的指示中。
 
 <a id="sessions"></a>
 
@@ -71,6 +97,7 @@ session 的[列選單](https://github.com/oar-sh/oar/wiki/%E5%B0%8D%E8%A9%B1%E6%
 - 已連結聊天中的**一則訊息**是給機器人預設 session 的提示詞。
 - **對機器人某則訊息的回覆**是給那則訊息所屬 session 的提示詞；回覆提問卡片的訊息時，它是對該卡片的文字回答。
 - 提示詞的進入方式和 agent 傳送的一樣，並會引導正在執行的回合。失敗會在聊天中告知。
+- <kbd>0.9.47 新增</kbd> 當一則一般訊息送到預設 session，而最後寫訊息的是另一個已連結的 session 時，機器人會回覆一行，說明預設 session 是哪個，以及如何聯絡另一個 session：回覆它的訊息，或使用 `/use`。
 - **按下按鈕**會回答仍在開啟狀態的 `relay_tool` 提問卡片。其他所有卡片維持開啟，按下按鈕會提示你在 OAR 中回答。
 - 只接受文字訊息。
 
@@ -115,6 +142,7 @@ session 的[列選單](https://github.com/oar-sh/oar/wiki/%E5%B0%8D%E8%A9%B1%E6%
 | `POST /api/bots/:id/mode` | 在輪詢和 webhook 之間切換機器人。 |
 | `POST` 和 `DELETE /api/bots/:id/sessions/:conversationId` | 把 session 連結到機器人，或解除連結。 |
 | `POST /api/bots/:id/sessions/:conversationId/default` | 把 session 設為機器人的預設 session。 |
+| `POST /api/bots/:id/sessions/:conversationId/mode` | <kbd>0.9.47 新增</kbd> 設定連結的模式，`all` 或 `agent`。 |
 | `POST /api/telegram/:botId/webhook` | webhook 模式下 Telegram 的更新。唯一不需要 token 的路由。 |
 
 除了最後一個以外，其餘都是擁有者路由。

@@ -212,8 +212,8 @@ secondes, parce qu’il est hors ligne par exemple, est conservée ici :
   une réponse déjà en route affiche **Sending to <relay> now** ;
 - une réponse retenue que ce relais refuse ensuite, parce qu’on y a répondu
   là-bas entre-temps par exemple, est marquée **Lost** : sa carte en donne la
-  raison pendant une journée, et l’Inbox vous le signale une fois dans chaque
-  navigateur ;
+  raison pendant une journée, et l’Inbox vous le signale une fois
+  <kbd>Ajouté en 0.9.47</kbd> dans le premier navigateur qui la voit ;
 - une réponse dont la carte n’est pas listée, parce que son relais est hors
   ligne, s’affiche sous le titre de ce relais.
 

@@ -104,20 +104,20 @@ agent 在 OAR 中做的一些事，並不需要 OAR 的工具：
 
 | 檔案 | 內容 |
 |---|---|
-| [shared/remote-relay-contract.mjs](https://github.com/oar-sh/oar/blob/v0.9.46/shared/remote-relay-contract.mjs) | `relay_tool`：說明、參數、動作、權限、限制、錯誤碼、輸入檢查 |
-| [shared/remote-relay-tool-core.mjs](https://github.com/oar-sh/oar/blob/v0.9.46/shared/remote-relay-tool-core.mjs) | `relay_tool`：每個供應商的轉接器所發出的呼叫，以及何時提供這個工具 |
-| [server/services/remote-relay-dispatcher.mjs](https://github.com/oar-sh/oar/blob/v0.9.46/server/services/remote-relay-dispatcher.mjs) | `relay_tool`：每個動作做什麼、執行前的檢查、等待回覆 |
-| [server/services/pipeline-tool.mjs](https://github.com/oar-sh/oar/blob/v0.9.46/server/services/pipeline-tool.mjs) | <kbd>0.9.45 新增</kbd> `relay_tool`：管線操作及其授權和詢問 |
-| [shared/relay-events.mjs](https://github.com/oar-sh/oar/blob/v0.9.46/shared/relay-events.mjs) | 事件訂閱：事件類型、限制、事件訊息的文字 |
-| [server/services/relay-event-service.mjs](https://github.com/oar-sh/oar/blob/v0.9.46/server/services/relay-event-service.mjs) | 事件訂閱：儲存訂閱和傳遞事件 |
-| [shared/preview-tool-core.mjs](https://github.com/oar-sh/oar/blob/v0.9.46/shared/preview-tool-core.mjs) | `preview`：說明、參數、輸入檢查、呼叫 |
-| [server/services/preview-registry-service.mjs](https://github.com/oar-sh/oar/blob/v0.9.46/server/services/preview-registry-service.mjs) | `preview`：預覽本身及其限制 |
-| [shared/ask-user-bridge.mjs](https://github.com/oar-sh/oar/blob/v0.9.46/shared/ask-user-bridge.mjs) | 提問卡片：從 agent 的提問到卡片，再回到 agent |
-| [server/claude-worker/claude-sdk-adapter.mjs](https://github.com/oar-sh/oar/blob/v0.9.46/server/claude-worker/claude-sdk-adapter.mjs) | Claude、Claude API 和 DeepSeek：`relay` MCP 伺服器和 `AskUserQuestion` 橋接 |
-| [server/cursor-worker/cursor-turn-runner.mjs](https://github.com/oar-sh/oar/blob/v0.9.46/server/cursor-worker/cursor-turn-runner.mjs) | Cursor：以自訂工具提供的 `relay_tool`、`preview` 和 `ask_user` |
-| [server/copilot-worker/copilot-sdk-session-process.mjs](https://github.com/oar-sh/oar/blob/v0.9.46/server/copilot-worker/copilot-sdk-session-process.mjs) | GitHub Copilot 和 OpenAI：以 session 工具提供的 `relay_tool` 和 `ask_user` |
-| [server/mcp/oar-mcp-server.mjs](https://github.com/oar-sh/oar/blob/v0.9.46/server/mcp/oar-mcp-server.mjs) | 供 Grok 使用的 `oar` MCP 伺服器 |
-| [server/relay-tools.md](https://github.com/oar-sh/oar/blob/v0.9.46/server/relay-tools.md) | Copilot worker 取得的、關於這些工具的常設指示 |
+| [shared/remote-relay-contract.mjs](https://github.com/oar-sh/oar/blob/v0.9.47/shared/remote-relay-contract.mjs) | `relay_tool`：說明、參數、動作、權限、限制、錯誤碼、輸入檢查 |
+| [shared/remote-relay-tool-core.mjs](https://github.com/oar-sh/oar/blob/v0.9.47/shared/remote-relay-tool-core.mjs) | `relay_tool`：每個供應商的轉接器所發出的呼叫，以及何時提供這個工具 |
+| [server/services/remote-relay-dispatcher.mjs](https://github.com/oar-sh/oar/blob/v0.9.47/server/services/remote-relay-dispatcher.mjs) | `relay_tool`：每個動作做什麼、執行前的檢查、等待回覆 |
+| [server/services/pipeline-tool.mjs](https://github.com/oar-sh/oar/blob/v0.9.47/server/services/pipeline-tool.mjs) | <kbd>0.9.45 新增</kbd> `relay_tool`：管線操作及其授權和詢問 |
+| [shared/relay-events.mjs](https://github.com/oar-sh/oar/blob/v0.9.47/shared/relay-events.mjs) | 事件訂閱：事件類型、限制、事件訊息的文字 |
+| [server/services/relay-event-service.mjs](https://github.com/oar-sh/oar/blob/v0.9.47/server/services/relay-event-service.mjs) | 事件訂閱：儲存訂閱和傳遞事件 |
+| [shared/preview-tool-core.mjs](https://github.com/oar-sh/oar/blob/v0.9.47/shared/preview-tool-core.mjs) | `preview`：說明、參數、輸入檢查、呼叫 |
+| [server/services/preview-registry-service.mjs](https://github.com/oar-sh/oar/blob/v0.9.47/server/services/preview-registry-service.mjs) | `preview`：預覽本身及其限制 |
+| [shared/ask-user-bridge.mjs](https://github.com/oar-sh/oar/blob/v0.9.47/shared/ask-user-bridge.mjs) | 提問卡片：從 agent 的提問到卡片，再回到 agent |
+| [server/claude-worker/claude-sdk-adapter.mjs](https://github.com/oar-sh/oar/blob/v0.9.47/server/claude-worker/claude-sdk-adapter.mjs) | Claude、Claude API 和 DeepSeek：`relay` MCP 伺服器和 `AskUserQuestion` 橋接 |
+| [server/cursor-worker/cursor-turn-runner.mjs](https://github.com/oar-sh/oar/blob/v0.9.47/server/cursor-worker/cursor-turn-runner.mjs) | Cursor：以自訂工具提供的 `relay_tool`、`preview` 和 `ask_user` |
+| [server/copilot-worker/copilot-sdk-session-process.mjs](https://github.com/oar-sh/oar/blob/v0.9.47/server/copilot-worker/copilot-sdk-session-process.mjs) | GitHub Copilot 和 OpenAI：以 session 工具提供的 `relay_tool` 和 `ask_user` |
+| [server/mcp/oar-mcp-server.mjs](https://github.com/oar-sh/oar/blob/v0.9.47/server/mcp/oar-mcp-server.mjs) | 供 Grok 使用的 `oar` MCP 伺服器 |
+| [server/relay-tools.md](https://github.com/oar-sh/oar/blob/v0.9.47/server/relay-tools.md) | Copilot worker 取得的、關於這些工具的常設指示 |
 
 </details>
 

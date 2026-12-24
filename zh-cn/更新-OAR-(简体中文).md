@@ -128,6 +128,20 @@ oar update --to 0.9.9
 
 <kbd>0.9.23 新增</kbd> 在 Termux、32 位 ARM 和 FreeBSD 上，`oar update` 会在 npm 之后、请求中继重启之前构建 SQLite 绑定。<kbd>0.9.33 新增</kbd> 它会先像 **Update** 按钮那样检查构建工具；缺少其中之一时，它会打印 `Not updated to <version>: its SQLite binding could not be built here (…).` 以及需要安装什么，并以 1 退出，什么都没有安装。构建失败时，如果 better-sqlite3 相同，它会保留正在使用的绑定，否则会重新安装正在运行的版本：`Not updated: <version> cannot run here without that build, so <running> is installed again, whole. The relay keeps running it.`，以 1 退出。只有这也失败时，它才会打印 `The relay keeps running the version it has loaded. Run oar build-native, then restart it.`
 
+<a id="downgrade-0-9-46"></a>
+
+### 退回 0.9.46 <kbd>0.9.47 新增</kbd>
+
+可以退回：`oar update --to 0.9.46` 或 `npm install -g
+@oar-sh/oar@0.9.46`。在 git 检出中：`git checkout v0.9.46`、`npm ci`，然后重启中继。0.9.46 会读取 schema 版本：在 0.9.47 运行过的数据库（schema 78）上，它不会启动，以退出代码 78 和 `DB_SCHEMA_NEWER` 停止，且不改变任何内容。因此，请先[恢复备份](https://github.com/oar-sh/oar/wiki/%E7%96%91%E9%9A%BE%E8%A7%A3%E7%AD%94-%28%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%29#restore-backup)，即中继在 0.9.47 首次运行之前写下的 `oar-0.9.46-<date and time>-pre-update.db`（从 git 检出时，名称以 `-pre-update-<7 hex>.db` 结尾），然后再启动 0.9.46。那次备份之后发生的事不在其中：新的会话和消息、设置或添加了描述的机密、机器人关联及其模式、项目和流水线的更改。其他变化如下：
+
+- **智能体令牌又可以直接用 `POST /api/message` 向会话发送提示词**，并像在 0.9.46 中一样更改其他会话的标题、分组、文件夹及其余内容。**Direct prompts from host scripts** 开关不会被读取；它的值会保留。
+- **0.9.46 不认识 `failure: { skip: true }`**，会把它算作未知属性，即一个问题：这样的流水线在那里无法使用，直到你把这个键去掉。
+- **Running now**（正在运行）会再次把等待后台任务的会话显示为空闲。
+- **Telegram 机器人又会从每个已关联的会话发送所有内容**，不带格式，卡片在 OAR 中关闭时也不更新它的消息。智能体没有 `notify`。
+- **机密没有描述。**
+- **退回 0.9.45 或更早版本时，**[0.9.46 的说明](#downgrade-0-9-45)同样适用。
+
 <a id="downgrade-0-9-45"></a>
 
 ### 退回 0.9.45 <kbd>0.9.46 新增</kbd>
@@ -476,6 +490,17 @@ npm install
 ## 升级说明
 
 更新需要你执行的步骤，最新版本排在最前。未列出的版本不需要任何步骤。
+
+<a id="upgrade-0-9-47"></a>
+
+### 0.9.47 <kbd>0.9.47 新增</kbd>
+
+在全局安装上，0.9.47 不需要你做任何事，除非你的脚本或智能体用智能体令牌向会话发送提示词。变化如下：
+
+- **两个数据库迁移，0077 和 0078；** schema 版本为 78。它们添加列，不改变任何数据：每个机密的描述、机器人关联的模式（每个已有关联为 *all*），以及消息来自的渠道。开启备份时，中继会先写一份以 0.9.46 命名的数据库副本（`oar-0.9.46-<date and time>-pre-update.db`）；[退回 0.9.46](#downgrade-0-9-46)用的就是它。备份关闭时，请先运行 [`oar backup`](https://github.com/oar-sh/oar/wiki/oar-%E5%91%BD%E4%BB%A4-%28%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%29#backup)。
+- **用智能体令牌直接发出的提示会被拒绝**，返回 403 `AUTH_RELAY_TOOL_REQUIRED`。请使用 `relay_tool` `send`；对于你自己使用 `oar agent-token` 的脚本，请打开 **Direct prompts from host scripts**。参见[来自智能体和脚本的提示](https://github.com/oar-sh/oar/wiki/%E5%AE%89%E5%85%A8-%28%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%29#prompts)。
+- **机器人关联之后，`notify` 要在会话的 worker 重启一次后才会出现。** worker 在机器人关联到聊天之前启动的会话，直到下一次启动才提供它。
+- **默认情况下你已有的东西都不会改变：** **Direct prompts from host scripts** 一开始是关闭的，每个机器人关联都继续发送每条回复，任何流水线都不会跳过失败的步骤，除非它写明 `failure: { skip: true }`。
 
 <a id="upgrade-0-9-46"></a>
 
