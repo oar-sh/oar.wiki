@@ -380,6 +380,17 @@ eigene Markierung, neben ihrem Zustand und getrennt von geprüft.
   abgelehnt.
 - **Sie bleibt**, wenn die Slice wieder geöffnet wird.
 
+<kbd>Neu in 0.9.48</kbd> **Der eigene Ziel-Branch einer Slice.** Arbeit, die auf einem
+anderen Branch als dem des Projekts bleiben soll, kann an der Slice einen
+eigenen Ziel-Branch nennen (`target_branch`, gesetzt von einem Agent mit dem
+Recht zu planen). Ihre Prüfungen für geprüft und merged laufen dann gegen
+diesen Branch, und eine Ablehnung nennt den Branch, den sie geprüft hat. Ihn zu
+ändern zieht eine Prüfung zurück, die auf dich wartet. Die Details der Slice
+auf der Seite des Projekts zeigen den Branch, wenn er von dem des Projekts
+abweicht. Ein Heimat-Relay des Projekts, das älter als 0.9.48 ist, lehnt ihn ab,
+und **Check again** sagt, wenn ein älteres Relay stattdessen den Branch des
+Projekts geprüft hat, und speichert nichts.
+
 <a id="move-slice"></a>
 
 ### Eine Slice in einen anderen Meilenstein verschieben <kbd>Neu in 0.9.37</kbd>

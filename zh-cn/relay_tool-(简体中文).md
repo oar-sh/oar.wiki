@@ -254,7 +254,7 @@
 
 <kbd>0.9.20 新增</kbd> [仅计划](#plan-only)会话带有 `"planOnly": true`，在这里和 `read_session` 中都是如此。
 
-<kbd>0.9.21 新增</kbd> 有 worker 进程的会话带有 `worker`，在这里和 `read_session` 中都是如此：它的 `kind`、它启动时所用的 `buildId`，以及 `stale`，当它运行的代码与那个中继不同时为 `true`。会话空闲后，中继会替换这样的 worker；参见[更新后的 worker](https://github.com/oar-sh/oar/wiki/%E9%87%8D%E5%90%AF%E4%B8%8E%E6%81%A2%E5%A4%8D-%28%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%29#recycle)。版本早于 0.9.21 的已配对中继返回的 `buildId` 为 `null`，也从不标记为 `stale`。
+<kbd>0.9.21 新增</kbd> 有 worker 进程的会话带有 `worker`，在这里和 `read_session` 中都是如此：它的 `kind`、它启动时所用的 `buildId`，以及 `stale`，当它运行的代码与那个中继不同时为 `true`。会话空闲后，中继会替换这样的 worker；参见[更新后的 worker](https://github.com/oar-sh/oar/wiki/%E9%87%8D%E5%90%AF%E4%B8%8E%E6%81%A2%E5%A4%8D-%28%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%29#recycle)。版本早于 0.9.21 的已配对中继返回的 `buildId` 为 `null`，也从不标记为 `stale`。<kbd>0.9.48 新增</kbd> 过时的 worker 等待期间，`worker.hold` 说明它在等什么：`turn`、`question`、`compaction`、`background`、`settle`（一轮结束后的几秒）或 `quiet`。
 
 | 参数 | 类型 | 默认 | |
 |---|---|---|---|
@@ -495,6 +495,7 @@ Claude Cloud 会话接收仓库而不是文件夹：
 | `thinking_display` | `summarized` \| `omitted` | Claude 会话的思考文本是否显示在其对话记录中 |
 | `cwd` | 路径 | 会话的工作目录。它的 CLI 在那里重启 |
 | `planOnly` | true \| false | <kbd>0.9.20 新增</kbd> `true` 让会话成为[仅计划](#plan-only)会话，除非会话已处于 *plan*，否则同时设置 `mode: "plan"`。`false` 只有与另一个模式一起时才有效 |
+| `keepAwake` | true \| false | <kbd>0.9.48 新增</kbd> `true` 让会话的 worker 在中继[停止空闲 worker](https://github.com/oar-sh/oar/wiki/%E9%87%8D%E5%90%AF%E4%B8%8E%E6%81%A2%E5%A4%8D-%28%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%29#idle-stop) 时继续运行；`false` 让空闲停止重新适用。只在用户要求时，或者在你启动的、必须保持运行的会话上设置它。`list_sessions` 和 `read_session` 显示 `"keepAwake": true` |
 | `image` | 对象 | <kbd>0.9.25 新增</kbd> [图像会话](#images)自己的默认值：`size`、`quality`、`count`、`output_format`、`background`。指定的字段会替换默认值；`auto`、`1` 和 `png` 会把相应字段恢复原状。没有 `preset`：预设只针对单轮 |
 
 至少需要一个设置。任何其他参数都会被拒绝，且不会更改任何内容。`mayCreateSessions` 不在设置之列：`Whether a session may start sessions is the owner's setting alone.`
@@ -851,6 +852,8 @@ in the relay UI*（`403 AUTH_PERSON_REQUIRED`）；已配对中继也会拒绝�
 | `browser_tab_unshared` | <kbd>0.9.39 新增</kbd> 一个标签页不再共享。仅在 `events` 中指名时；不需要 `sessions` | 同上，另有 `reason`：`closed`、`paused`、`expired` 或 `disconnected` |
 | `pipeline_changed` | <kbd>0.9.45 新增</kbd> 指定流水线的某次运行进入队列、开始、挂起、继续或结束；仅在 `events` 中指定时，并需要 `pipeline`（仅此中继），不需要 `sessions` | 运行的 ID 和编号、状态、操作者，以及被另一次运行调用时的 `parentRun` |
 | `pipeline_step_changed` | <kbd>0.9.45 新增</kbd> 该流水线某次运行中的一个步骤开始、等待、挂起或被替代；条件同上 | 运行、步骤、其段、变化前后，以及操作者 |
+| `session_idle_stopped` | <kbd>0.9.48 新增</kbd> 中继[停止了一个空闲会话的 worker](https://github.com/oar-sh/oar/wiki/%E9%87%8D%E5%90%AF%E4%B8%8E%E6%81%A2%E5%A4%8D-%28%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%29#idle-stop)；手动停止、归档或崩溃都不会触发。仅在 `events` 中指名时 | `sessionId`、`title`、`provider`、`model`、`cwd`、`projectId`、`sliceId`、`idleMinutes`、`stoppedAt` |
+| `bot_message_received` | <kbd>0.9.48 新增</kbd> 一个已关联的机器人聊天（Telegram）向此中继发送了文本，或按下了卡片上的按钮。仅在 `events` 中指名时；不需要 `sessions`；仅此中继 | 机器人、消息发往的会话、它的来源方式，以及截断后的文本和预览 |
 | `storage_hold` | <kbd>0.9.46 新增</kbd> 中继进入[存储保护](https://github.com/oar-sh/oar/wiki/%E7%96%91%E9%9A%BE%E8%A7%A3%E7%AD%94-%28%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%29#storage-hold)或已恢复。仅在 `events` 中指名时；不需要 `sessions`；在已配对的中继上也可以（从已配对的中继会立即送达，从暂停受理的中继自身则在它恢复时送达） | `state`（`entered` 或 `resumed`）、`cause`、`freeBytes`、`since` |
 
 <a id="default-events"></a>
@@ -1163,6 +1166,8 @@ OAR 会把一条简短消息写入监视中的对话。它显示为[紧凑事件
 <kbd>0.9.40 新增</kbd> **向切片的备注追加内容。** 带 `append_note: "Checked the migration on a copy."` 的 `update_slice` 把文字作为单独一段追加到备注末尾，带日期，并以写入它的会话署名。它不需要任何智能体权限，两个智能体的追加都会保留；`notes` 仍替换全部文字，两者不能在一次调用中同时使用。会让备注超过 20,000 个字符的追加会被拒绝，返回 400 `PROJECT_TOO_LONG`，剩余空间在 `details.remaining` 中。运行较旧 OAR 的所属中继会回答 “the home relay is older: append_note was not applied”。
 
 <kbd>0.9.40 新增</kbd> **把切片标记为 merged。** 对已实现或已验证的切片使用带 `merged: {commit}` 的 `update_slice`，需有规划权限，且不能与 `state` 同时使用，会把切片标记为已合并到项目的目标分支。此中继像验证时一样在会话的检出中检查提交：ok 会被保存，待定会作为待定保存（要立即检查，请 fetch 后再发送一次），缺失或不在目标分支上会被拒绝，返回 409 `PROJECT_COMMIT_CHECK_FAILED`。提交检查回答 ok 的已验证切片会被自动标记。标记（`commit`、`branch`、`at`、`by`、`check`）在切片被重新打开后仍保留；`read_project` 将它显示为 `merged`。运行较旧 OAR 的所属中继会回答 “the home relay is older: the merged mark was not applied”。参见 [merged 标记](https://github.com/oar-sh/oar/wiki/%E9%A1%B9%E7%9B%AE-%28%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%29#merged)。
+
+<kbd>0.9.48 新增</kbd> **切片自己的目标分支。** 有规划权限时，对 `update_slice` 使用 `target_branch`（一个分支名；`""` 或 `null` 清除它），或在 `update_project` `slices.add` 的条目上使用 `target_branch`：已验证和 merged 的提交检查随后会针对那个分支而不是项目的目标分支进行，拒绝时会写明检查的分支，同一次调用中的 `state` 会在新分支上检查。`read_project` 将它显示为 `targetBranch`（`null`：项目的目标分支）。更改它会撤回一个正在等所有者的验证。运行较旧 OAR 的所属中继会拒绝这个字段，不发送任何内容。
 
 <kbd>0.9.40 新增</kbd> **重命名里程碑。** 带 `milestones: {update: [{milestone: "m3", key: "m3-paths", title: "Paths", goal: "Gravel by spring"}]}` 的 `update_project` 更改里程碑的 key、标题或目标，需有规划权限；按 key 或 id 指定，`goal: ""` 清空目标。它在调用的 `add` 之后执行，因此同一调用中后面的部分用新 key 指代该里程碑。已关闭的里程碑保留它的 key（409 `PROJECT_MILESTONE_CLOSED`），但接受新的标题和目标；其他里程碑已使用的 key 返回 409 `PROJECT_KEY_TAKEN`。历史保留更改前后的值。运行较旧 OAR 的所属中继会回答 409 “the home relay is older: milestones.update was not applied”，已完成的部分在 `details.done` 中。
 

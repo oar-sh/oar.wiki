@@ -418,7 +418,10 @@ aquí y en `read_session`.
 mientras ejecuta código distinto del de ese relay. El relay sustituye un worker
 así en cuanto la sesión está inactiva; consulta [Los workers tras una
 actualización](https://github.com/oar-sh/oar/wiki/Reinicios-y-reanudaci%C3%B3n-%28ES%29#recycle). Un relay
-emparejado anterior a 0.9.21 da `buildId` como `null` y nunca `stale`.
+emparejado anterior a 0.9.21 da `buildId` como `null` y nunca `stale`. <kbd>Nuevo en 0.9.48</kbd> Mientras
+un worker desfasado espera, `worker.hold` dice a qué: `turn`, `question`,
+`compaction`, `background`, `settle` (los pocos segundos tras un turn) o
+`quiet`.
 
 | Parámetro | Tipo | Predeterminado | |
 |---|---|---|---|
@@ -751,6 +754,7 @@ este relay y en uno emparejado.
 | `thinking_display` | `summarized` \| `omitted` | si el texto de razonamiento de una sesión de Claude se muestra en su transcripción |
 | `cwd` | ruta | la carpeta de trabajo de la sesión. Su CLI se reinicia allí |
 | `planOnly` | true \| false | <kbd>Nuevo en 0.9.20</kbd> `true` hace que la sesión sea de [solo plan](#plan-only), con `mode: "plan"` salvo que ya esté en *plan*. `false` solo cuenta junto con otro modo |
+| `keepAwake` | true \| false | <kbd>Nuevo en 0.9.48</kbd> `true` mantiene en ejecución el worker de la sesión cuando el relay [detiene los workers inactivos](https://github.com/oar-sh/oar/wiki/Reinicios-y-reanudaci%C3%B3n-%28ES%29#idle-stop); `false` deja que la parada por inactividad vuelva a aplicarse. Ponlo solo cuando el usuario lo pida, o en una sesión que iniciaste y que debe seguir en ejecución. `list_sessions` y `read_session` muestran `"keepAwake": true` |
 | `image` | objeto | <kbd>Nuevo en 0.9.25</kbd> los valores predeterminados propios de una [sesión de imágenes](#images): `size`, `quality`, `count`, `output_format`, `background`. Los campos nombrados sustituyen a los predeterminados; `auto`, `1` y `png` restablecen uno. Sin `preset`: un ajuste predefinido es por turn |
 
 Se necesita al menos un ajuste. Cualquier otro argumento se rechaza y no se
@@ -1360,6 +1364,8 @@ prompt así lo despertaba con `turn_end`.
 | `browser_tab_unshared` | <kbd>Nuevo en 0.9.39</kbd> una pestaña dejó de estar compartida. Solo si se nombra en `events`; no necesita `sessions` | lo mismo, y `reason`: `closed`, `paused`, `expired` o `disconnected` |
 | `pipeline_changed` | <kbd>Nuevo en 0.9.45</kbd> una ejecución de la pipeline indicada se puso en cola, empezó, quedó en espera, se reanudó o terminó. Solo si se nombra en `events`, con `pipeline` (solo este relay); no necesita `sessions` | el id y el número de la ejecución, su estado, quién actuó, y `parentRun` para una ejecución que llamó otra ejecución |
 | `pipeline_step_changed` | <kbd>Nuevo en 0.9.45</kbd> un paso de una ejecución de esa pipeline empezó, aguarda, quedó en espera o fue sustituido. Como arriba | la ejecución, el paso, su segmento, de y a, quién actuó |
+| `session_idle_stopped` | <kbd>Nuevo en 0.9.48</kbd> el relay [detuvo el worker de una sesión inactiva](https://github.com/oar-sh/oar/wiki/Reinicios-y-reanudaci%C3%B3n-%28ES%29#idle-stop), nunca por una parada a mano, un archivado o un fallo. Solo si se nombra en `events` | `sessionId`, `title`, `provider`, `model`, `cwd`, `projectId`, `sliceId`, `idleMinutes`, `stoppedAt` |
+| `bot_message_received` | <kbd>Nuevo en 0.9.48</kbd> un chat de bot vinculado (Telegram) envió a este relay un texto o pulsó el botón de una tarjeta. Solo si se nombra en `events`; no necesita `sessions`; solo este relay | el bot, la sesión a la que fue, cómo llegó, y el texto, recortado, con una vista previa |
 | `storage_hold` | <kbd>Nuevo en 0.9.46</kbd> el relay entró en [pausa por almacenamiento](https://github.com/oar-sh/oar/wiki/Soluci%C3%B3n-de-problemas-%28ES%29#storage-hold) o se reanudó. Solo si se nombra en `events`; no necesita `sessions`; también en un relay emparejado (llega al momento desde un relay emparejado, y desde el propio relay en pausa cuando se reanuda) | `state` (`entered` o `resumed`), `cause`, `freeBytes`, `since` |
 
 <a id="default-events"></a>
@@ -2001,6 +2007,16 @@ commit responde ok se marca solo. La marca (`commit`, `branch`, `at`, `by`,
 `check`) se queda cuando el tramo se reabre; `read_project` la muestra como
 `merged`. Un relay de origen con un OAR anterior responde «the home relay is older: the merged mark was not applied».
 Consulta [La marca de merged](https://github.com/oar-sh/oar/wiki/Proyectos-%28ES%29#merged).
+
+<kbd>Nuevo en 0.9.48</kbd> **La rama de destino propia de un tramo.** `update_slice` con
+`target_branch` (un nombre de rama; `""` o `null` la borra), o `target_branch`
+en un elemento de `update_project` `slices.add`, con el derecho a planificar:
+las comprobaciones del commit de verificado y merged se ejecutan entonces
+contra esa rama en lugar de la de destino del proyecto, un rechazo nombra la
+rama que comprobó, y un `state` en la misma llamada se comprueba en la rama
+nueva. `read_project` la muestra como `targetBranch` (`null`: la de destino
+del proyecto). Cambiarla retira una verificación que espera al propietario.
+Un relay de origen con un OAR anterior rechaza el campo y no se envía nada.
 
 <kbd>Nuevo en 0.9.40</kbd> **Renombrar un hito.** `update_project` con
 `milestones: {update: [{milestone: "m3", key: "m3-paths", title: "Paths",

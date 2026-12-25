@@ -402,7 +402,10 @@ and in `read_session`.
 while it runs other code than that relay. The relay replaces such a worker
 once the session is idle; see [Workers after an
 update](https://github.com/oar-sh/oar/wiki/Restarts-and-resuming#recycle). A paired relay older
-than 0.9.21 gives `buildId` as `null` and never `stale`.
+than 0.9.21 gives `buildId` as `null` and never `stale`. <kbd>Added in 0.9.48</kbd> While
+an outdated worker waits, `worker.hold` says for what: `turn`, `question`,
+`compaction`, `background`, `settle` (the few seconds after a turn) or
+`quiet`.
 
 | Parameter | Type | Default | |
 |---|---|---|---|
@@ -732,6 +735,7 @@ and on a paired one.
 | `thinking_display` | `summarized` \| `omitted` | whether a Claude session's thinking text shows in its transcript |
 | `cwd` | path | the session's working folder. Its CLI restarts there |
 | `planOnly` | true \| false | <kbd>Added in 0.9.20</kbd> `true` makes the session [plan-only](#plan-only), with `mode: "plan"` unless it is in *plan* already. `false` counts only together with another mode |
+| `keepAwake` | true \| false | <kbd>Added in 0.9.48</kbd> `true` keeps the session's worker running when the relay [stops idle workers](https://github.com/oar-sh/oar/wiki/Restarts-and-resuming#idle-stop); `false` lets the idle stop apply again. Set it only when the user asks, or on a session you started that must stay running. `list_sessions` and `read_session` show `"keepAwake": true` |
 | `image` | object | <kbd>Added in 0.9.25</kbd> an [image session](#images)'s own defaults: `size`, `quality`, `count`, `output_format`, `background`. The fields named replace the defaults; `auto`, `1` and `png` set one back. No `preset`: a preset is per turn |
 
 At least one setting is needed. Any other argument is refused and nothing is
@@ -1318,6 +1322,8 @@ of a `turn_end`. Before 0.9.28 such a prompt woke it with `turn_end`.
 | `browser_tab_unshared` | <kbd>Added in 0.9.39</kbd> a tab is no longer shared. Only when named in `events`; needs no `sessions` | as above, and `reason`: `closed`, `paused`, `expired` or `disconnected` |
 | `pipeline_changed` | <kbd>Added in 0.9.45</kbd> a run of the named pipeline was queued, started, held, resumed or ended. Only when named in `events`, with `pipeline` (this relay only); needs no `sessions` | the run's id and number, its state, who acted, and `parentRun` for a run another run called |
 | `pipeline_step_changed` | <kbd>Added in 0.9.45</kbd> a step of a run of that pipeline started, waits, holds or was superseded. As above | the run, the step, its segment, from and to, who acted |
+| `session_idle_stopped` | <kbd>Added in 0.9.48</kbd> the relay [stopped an idle session's worker](https://github.com/oar-sh/oar/wiki/Restarts-and-resuming#idle-stop), never for a stop by hand, an archive or a crash. Only when named in `events` | `sessionId`, `title`, `provider`, `model`, `cwd`, `projectId`, `sliceId`, `idleMinutes`, `stoppedAt` |
+| `bot_message_received` | <kbd>Added in 0.9.48</kbd> a linked bot chat (Telegram) sent this relay a text or pressed a card's button. Only when named in `events`; needs no `sessions`; this relay only | the bot, the session it went to, how it came, and the text, clipped, with a preview |
 | `storage_hold` | <kbd>Added in 0.9.46</kbd> the relay went on [storage hold](https://github.com/oar-sh/oar/wiki/Troubleshooting#storage-hold) or resumed. Only when named in `events`; needs no `sessions`; on a paired relay too (it arrives at once from a paired relay, and from the held relay itself when it resumes) | `state` (`entered` or `resumed`), `cause`, `freeBytes`, `since` |
 
 <a id="default-events"></a>
@@ -1930,6 +1936,16 @@ when the slice is reopened; `read_project` shows it as `merged`. A home relay
 on an older OAR answers "the home relay
 is older: the merged mark was not applied". See
 [The merged mark](https://github.com/oar-sh/oar/wiki/Projects#merged).
+
+<kbd>Added in 0.9.48</kbd> **A slice's own target branch.** `update_slice` with
+`target_branch` (a branch name; `""` or `null` clears it), or `target_branch`
+on an item of `update_project` `slices.add`, with the right to plan: the
+commit checks of verified and merged then run against that branch instead of
+the project's target, a refusal names the branch it checked, and a `state` in
+the same call is checked on the new branch. `read_project` shows it as
+`targetBranch` (`null`: the project's target). Changing it withdraws a
+verification waiting on the owner. A home relay on an older OAR refuses the
+field and nothing is sent.
 
 <kbd>Added in 0.9.40</kbd> **Renaming a milestone.** `update_project` with
 `milestones: {update: [{milestone: "m3", key: "m3-paths", title: "Paths",

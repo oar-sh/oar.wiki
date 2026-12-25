@@ -251,6 +251,31 @@ relay keeps running it.`, exit 1. Only when that fails too does it print `The
 relay keeps running the version it has loaded. Run oar build-native, then
 restart it.`
 
+<a id="downgrade-0-9-47"></a>
+
+### Going back to 0.9.47 <kbd>Added in 0.9.48</kbd>
+
+Going back is possible: `oar update --to 0.9.47` or `npm install -g
+@oar-sh/oar@0.9.47`. In a git checkout: `git checkout v0.9.47`, `npm ci`, then
+a relay restart. 0.9.47 reads the schema version: on a database 0.9.48 has
+run on (schema 80) it does not start, stops with exit code 78 and
+`DB_SCHEMA_NEWER`, and changes nothing. So
+[restore the backup](https://github.com/oar-sh/oar/wiki/Troubleshooting#restore-backup) the relay wrote
+before 0.9.48 first ran, `oar-0.9.47-<date and time>-pre-update.db` (from a
+git checkout the name ends in `-pre-update-<7 hex>.db`), then start 0.9.47.
+What happened since that backup is not in it: new sessions and messages,
+project, slice and pipeline changes. What else changes:
+
+- **No idle stop and no Keep awake:** every worker runs until it stops by
+  itself, as in 0.9.47.
+- **Slices check against the project's target branch** again.
+- **No `session_idle_stopped` or `bot_message_received` events:** pipelines
+  with such a trigger do not start, and subscriptions to them get nothing.
+- **A busy session keeps its old worker** after an update until it rests.
+- **No Arrange+** on the pipeline canvas.
+- **Going back to 0.9.46 or older,** the [0.9.47 notes](#downgrade-0-9-46)
+  apply as well.
+
 <a id="downgrade-0-9-46"></a>
 
 ### Going back to 0.9.46 <kbd>Added in 0.9.47</kbd>
@@ -958,7 +983,9 @@ starts a new agent. See
 is idle, it replaces an agent process that runs older code with one on the new
 code, usually some 10 minutes after the session's last turn. The conversation
 and its messages are kept; nothing needs to be done by hand. This also covers
-the processes started before the update to 0.9.21. See
+the processes started before the update to 0.9.21. <kbd>Added in 0.9.48</kbd> A session
+that is always busy is replaced too, a few seconds after one of its turns
+ends. See
 [Workers after an update](https://github.com/oar-sh/oar/wiki/Restarts-and-resuming#recycle).
 
 <a id="provider-clis"></a>
@@ -1007,6 +1034,29 @@ install. See [Install](https://github.com/oar-sh/oar/wiki/Install#checkout).
 
 Steps an update needs from you, newest release first. Releases not listed
 need none.
+
+<a id="upgrade-0-9-48"></a>
+
+### 0.9.48 <kbd>Added in 0.9.48</kbd>
+
+0.9.48 needs nothing from you on a global install. What changes:
+
+- **Two database migrations, 0079 and 0080;** the schema version is 80.
+  They add columns and change no data: a slice's own target branch (empty
+  for every existing slice, which keeps the project's target) and **Keep
+  awake** (off for every existing session). With backups on, the relay first
+  writes a copy of the database named for 0.9.47
+  (`oar-0.9.47-<date and time>-pre-update.db`); it is what [going back to
+  0.9.47](#downgrade-0-9-47) takes. With backups off, run
+  [`oar backup`](https://github.com/oar-sh/oar/wiki/The-oar-command#backup) first.
+- **Busy sessions' workers restart once** between two turns after the
+  update, so they [run the new code](https://github.com/oar-sh/oar/wiki/Restarts-and-resuming#recycle).
+  Timers set with Claude Code's own CronCreate or ScheduleWakeup end then;
+  use relay schedules for anything that must outlive a restart.
+- **No default changes for what you have:** **Stop idle session workers
+  after** starts at **Never**.
+- **Paired relays:** a slice target needs the project's home relay on
+  0.9.48; an older one refuses it.
 
 <a id="upgrade-0-9-47"></a>
 

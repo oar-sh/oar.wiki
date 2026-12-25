@@ -411,7 +411,10 @@ und in `read_session`.
 `stale`, `true`, solange er anderen Code als dieses Relay ausführt. Das Relay
 ersetzt einen solchen Worker, sobald die Session untätig ist; siehe [Worker
 nach einem Update](https://github.com/oar-sh/oar/wiki/Neustarts-und-Fortsetzen-%28DE%29#recycle). Ein
-gekoppeltes Relay mit einer Version vor 0.9.21 gibt `buildId` als `null` und nie `stale`.
+gekoppeltes Relay mit einer Version vor 0.9.21 gibt `buildId` als `null` und nie `stale`. <kbd>Neu in 0.9.48</kbd> Solange
+ein veralteter Worker wartet, sagt `worker.hold`, worauf: `turn`, `question`,
+`compaction`, `background`, `settle` (die paar Sekunden nach einem Turn) oder
+`quiet`.
 
 | Parameter | Typ | Standard | |
 |---|---|---|---|
@@ -746,6 +749,7 @@ und auf einem gekoppelten.
 | `thinking_display` | `summarized` \| `omitted` | ob der Thinking-Text einer Claude-Session in ihrem Verlauf erscheint |
 | `cwd` | Pfad | der Arbeitsordner der Session. Ihre CLI startet dort neu |
 | `planOnly` | true \| false | <kbd>Neu in 0.9.20</kbd> `true` macht die Session zu einer [Plan-only](#plan-only)-Session, mit `mode: "plan"`, sofern sie nicht schon in *plan* ist. `false` zählt nur zusammen mit einem anderen Modus |
+| `keepAwake` | true \| false | <kbd>Neu in 0.9.48</kbd> `true` hält den Worker der Session am Laufen, wenn das Relay [Worker im Leerlauf stoppt](https://github.com/oar-sh/oar/wiki/Neustarts-und-Fortsetzen-%28DE%29#idle-stop); `false` lässt den Leerlauf-Stopp wieder gelten. Setz es nur, wenn der Nutzer darum bittet, oder an einer Session, die du gestartet hast und die laufen bleiben muss. `list_sessions` und `read_session` zeigen `"keepAwake": true` |
 | `image` | Objekt | <kbd>Neu in 0.9.25</kbd> die eigenen Standards einer [Bild-Session](#images): `size`, `quality`, `count`, `output_format`, `background`. Die genannten Felder ersetzen die Standards; `auto`, `1` und `png` setzen eins zurück. Kein `preset`: Ein Preset gilt pro Turn |
 
 Mindestens eine Einstellung ist nötig. Jedes andere Argument wird abgelehnt, und nichts wird
@@ -1351,6 +1355,8 @@ Prompt mit `turn_end`.
 | `browser_tab_unshared` | <kbd>Neu in 0.9.39</kbd> ein Tab ist nicht mehr freigegeben. Nur wenn in `events` genannt; braucht keine `sessions` | wie oben, und `reason`: `closed`, `paused`, `expired` oder `disconnected` |
 | `pipeline_changed` | <kbd>Neu in 0.9.45</kbd> ein Lauf der genannten Pipeline wurde eingereiht, gestartet, angehalten, fortgesetzt oder beendet. Nur wenn in `events` genannt, mit `pipeline` (nur dieses Relay); braucht keine `sessions` | ID und Nummer des Laufs, sein Zustand, wer gehandelt hat, und `parentRun` für einen Lauf, den ein anderer Lauf aufgerufen hat |
 | `pipeline_step_changed` | <kbd>Neu in 0.9.45</kbd> ein Schritt eines Laufs dieser Pipeline startete, wartet, hält an oder wurde ersetzt. Wie oben | der Lauf, der Schritt, sein Segment, von und nach, wer gehandelt hat |
+| `session_idle_stopped` | <kbd>Neu in 0.9.48</kbd> das Relay hat [den Worker einer Session im Leerlauf gestoppt](https://github.com/oar-sh/oar/wiki/Neustarts-und-Fortsetzen-%28DE%29#idle-stop), nie bei einem Stopp von Hand, einem Archivieren oder einem Absturz. Nur wenn in `events` genannt | `sessionId`, `title`, `provider`, `model`, `cwd`, `projectId`, `sliceId`, `idleMinutes`, `stoppedAt` |
+| `bot_message_received` | <kbd>Neu in 0.9.48</kbd> ein verknüpfter Bot-Chat (Telegram) hat diesem Relay einen Text geschickt oder den Button einer Karte gedrückt. Nur wenn in `events` genannt; braucht keine `sessions`; nur dieses Relay | der Bot, die Session, an die es ging, wie es kam, und der Text, gekürzt, mit einer Vorschau |
 | `storage_hold` | <kbd>Neu in 0.9.46</kbd> das Relay ging in die [Speicherpause](https://github.com/oar-sh/oar/wiki/Fehlerbehebung-%28DE%29#storage-hold) oder läuft weiter. Nur wenn in `events` genannt; braucht keine `sessions`; auch auf einem gekoppelten Relay (es kommt von einem gekoppelten Relay sofort an und vom pausierten Relay selbst, wenn es weiterläuft) | `state` (`entered` oder `resumed`), `cause`, `freeBytes`, `since` |
 
 <a id="default-events"></a>
@@ -1997,6 +2003,17 @@ Commit-Prüfung ok antwortet, wird von selbst markiert. Die Markierung
 geöffnet wird; `read_project` zeigt sie als `merged`. Ein Heimat-Relay mit älterem OAR
 antwortet „the home relay is older: the merged mark was not applied“. Siehe
 [Die Merged-Markierung](https://github.com/oar-sh/oar/wiki/Projekte-%28DE%29#merged).
+
+<kbd>Neu in 0.9.48</kbd> **Der eigene Ziel-Branch einer Slice.** `update_slice` mit
+`target_branch` (ein Branch-Name; `""` oder `null` löscht ihn), oder
+`target_branch` an einem Eintrag von `update_project` `slices.add`, mit dem
+Recht zu planen: Die Commit-Prüfungen für geprüft und merged laufen dann gegen
+diesen Branch statt gegen das Ziel des Projekts, eine Ablehnung nennt den
+Branch, den sie geprüft hat, und ein `state` im selben Aufruf wird auf dem
+neuen Branch geprüft. `read_project` zeigt ihn als `targetBranch` (`null`: das
+Ziel des Projekts). Ihn zu ändern zieht eine Prüfung zurück, die auf den
+Besitzer wartet. Ein Heimat-Relay mit älterem OAR lehnt das Feld ab, und
+nichts wird gesendet.
 
 <kbd>Neu in 0.9.40</kbd> **Einen Meilenstein umbenennen.** `update_project` mit
 `milestones: {update: [{milestone: "m3", key: "m3-paths", title: "Paths",

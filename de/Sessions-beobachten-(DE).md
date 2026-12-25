@@ -47,6 +47,8 @@ zu werden bei:
 | Stalled (Stillstand) | Eine Session ist still, obwohl sie noch arbeitet. |
 | All idle (Alle untätig) | In den beobachteten Sessions läuft nichts mehr. |
 | <kbd>Neu in 0.9.20</kbd> Plan card settled (Plan-Karte erledigt) | Du hast eine [Plan-Karte](https://github.com/oar-sh/oar/wiki/Das-Plan-Board-%28DE%29) einer beobachteten Session mit einem ihrer Buttons erledigt, **Stop here** (Hier aufhören) eingeschlossen. Die Nachricht nennt die Karte, den Button und die Nachricht, die sie eingereiht hat. |
+| <kbd>Neu in 0.9.48</kbd> Session im Leerlauf gestoppt | Das Relay hat [den Worker einer Session im Leerlauf gestoppt](https://github.com/oar-sh/oar/wiki/Neustarts-und-Fortsetzen-%28DE%29#idle-stop). Nur wenn die Subscription danach fragt. |
+| <kbd>Neu in 0.9.48</kbd> Bot-Nachricht | Ein verknüpfter [Telegram-Chat](https://github.com/oar-sh/oar/wiki/Telegram-Bots-%28DE%29) hat einen Text geschickt oder den Button einer Karte gedrückt. Nur wenn die Subscription danach fragt; sie braucht keine Sessions, und nur für dieses Relay. Die Nachricht erreicht ihre Session trotzdem. |
 | <kbd>Neu in 0.9.39</kbd> Tab freigegeben, Tab nicht mehr freigegeben | Du hast in einem [verknüpften Browser](https://github.com/oar-sh/oar/wiki/Browser-Verkn%C3%BCpfung-%28DE%29#events) einen Tab freigegeben, oder die Freigabe eines Tabs endete: geschlossen, pausiert, abgelaufen oder getrennt. Nur wenn die Subscription danach fragt; sie braucht keine Sessions. Auf einem gekoppelten Relay nur, solange dieses Relay diesem erlaubt, seine verknüpften Browser zu nutzen. |
 
 <kbd>Neu in 0.9.13</kbd> Ein Abonnement, das keine Ereignisse nennt, wird nicht von einem

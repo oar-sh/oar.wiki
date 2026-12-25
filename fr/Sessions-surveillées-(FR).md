@@ -47,6 +47,8 @@ de :
 | Stalled (Bloquée) | Une session est silencieuse alors qu’elle travaille encore. |
 | All idle (Toutes inactives) | Plus rien ne tourne dans les sessions surveillées. |
 | <kbd>Ajouté en 0.9.20</kbd> Plan card settled (Carte de plan réglée) | Vous avez réglé une [carte de plan](https://github.com/oar-sh/oar/wiki/Le-tableau-de-plan-%28FR%29) d’une session surveillée avec l’un de ses boutons, **Stop here** (S’arrêter ici) compris. Le message nomme la carte, le bouton et le message mis en file. |
+| <kbd>Ajouté en 0.9.48</kbd> Session arrêtée pour inactivité | Le relais a [arrêté le worker d’une session inactive](https://github.com/oar-sh/oar/wiki/Red%C3%A9marrages-et-reprise-%28FR%29#idle-stop). Seulement si l’abonnement le demande. |
+| <kbd>Ajouté en 0.9.48</kbd> Message du bot | Un [chat Telegram](https://github.com/oar-sh/oar/wiki/Bots-Telegram-%28FR%29) lié a envoyé un texte ou appuyé sur le bouton d’une carte. Seulement si l’abonnement le demande ; il n’a pas besoin de sessions, et seulement pour ce relais. Le message parvient quand même à sa session. |
 | <kbd>Ajouté en 0.9.39</kbd> Onglet partagé, onglet qui ne l’est plus | Vous avez partagé un onglet dans un [navigateur lié](https://github.com/oar-sh/oar/wiki/Liaison-du-navigateur-%28FR%29#events), ou un onglet a cessé d’être partagé : fermé, en pause, expiré ou déconnecté. Seulement si l’abonnement le demande ; il n’a pas besoin de sessions. Sur un relais associé, seulement tant que ce relais permet à celui-ci d’utiliser ses navigateurs liés. |
 
 <kbd>Ajouté en 0.9.13</kbd> Un abonnement qui ne nomme aucun événement n’est pas réveillé

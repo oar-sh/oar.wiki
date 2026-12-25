@@ -29,6 +29,8 @@ agent 可以監看其他 session，而不必一再回頭查看它們。它先訂
 | Stalled（停滯） | 某個 session 仍在工作，卻已沉寂一段時間。 |
 | All idle（全部閒置） | 被監看的 session 中已沒有任何東西在執行。 |
 | <kbd>0.9.20 新增</kbd> Plan card settled（計畫卡片已處理） | 你用被監看 session 的[計畫卡片](https://github.com/oar-sh/oar/wiki/%E8%A8%88%E7%95%AB%E7%9C%8B%E6%9D%BF-%28%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87%29)上的某個按鈕處理了它，包括 **Stop here**（到此為止）。訊息會寫出卡片、按鈕，以及它排入佇列的訊息。 |
+| <kbd>0.9.48 新增</kbd> Session stopped while idle（session 因閒置而停止） | 中繼[停止了一個閒置 session 的 worker](https://github.com/oar-sh/oar/wiki/%E9%87%8D%E6%96%B0%E5%95%9F%E5%8B%95%E8%88%87%E7%B9%BC%E7%BA%8C-%28%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87%29#idle-stop)。只在訂閱要求時。 |
+| <kbd>0.9.48 新增</kbd> Bot message（機器人訊息） | 一個已連結的 [Telegram 聊天](https://github.com/oar-sh/oar/wiki/Telegram-%E6%A9%9F%E5%99%A8%E4%BA%BA-%28%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87%29)傳送了文字，或按下了卡片上的按鈕。只在訂閱要求時；不需要指定 session，而且只限此中繼。訊息仍會送到它的 session。 |
 | <kbd>0.9.39 新增</kbd> 分頁已分享、分頁不再分享 | 你在[已連結的瀏覽器](https://github.com/oar-sh/oar/wiki/%E7%80%8F%E8%A6%BD%E5%99%A8%E9%80%A3%E7%B5%90-%28%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87%29#events)中分享了一個分頁，或某個分頁的分享結束了：已關閉、已暫停、已過期或已中斷連線。只在訂閱要求時；不需要指定 session。在配對的中繼上，只在該中繼允許此中繼使用它的已連結瀏覽器時。 |
 
 <kbd>0.9.13 新增</kbd> 沒有指定事件的訂閱，不會因為某個順利結束的 shell 指令或 monitor 而被喚醒：忙碌的 session 大約每分鐘就會結束一個，而每次喚醒都會讓監看者花掉一個帶著完整上下文的回合。完成的 subagent 和失敗的任務仍會喚醒它。必須追蹤每個指令的 agent，就要要求接收每一次任務結束。先前建立且未指定事件的訂閱會自動改用這個預設；有指定事件的訂閱則保留原本的事件。

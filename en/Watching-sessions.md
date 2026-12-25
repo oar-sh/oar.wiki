@@ -43,6 +43,8 @@ sessions created later included. It can ask to be told about:
 | Stalled | A session has been quiet while it still works. |
 | All idle | Nothing runs in the watched sessions any more. |
 | <kbd>Added in 0.9.20</kbd> Plan card settled | You settled a [plan card](https://github.com/oar-sh/oar/wiki/The-plan-board) of a watched session with one of its buttons, **Stop here** included. The message names the card, the button and the message it queued. |
+| <kbd>Added in 0.9.48</kbd> Session stopped while idle | The relay [stopped an idle session's worker](https://github.com/oar-sh/oar/wiki/Restarts-and-resuming#idle-stop). Only if the subscription asks for it. |
+| <kbd>Added in 0.9.48</kbd> Bot message | A linked [Telegram chat](https://github.com/oar-sh/oar/wiki/Telegram-bots) sent a text or pressed a card's button. Only if the subscription asks for it; it needs no sessions, and only for this relay. The message still reaches its session. |
 | <kbd>Added in 0.9.39</kbd> Tab shared, tab no longer shared | You shared a tab in a [linked browser](https://github.com/oar-sh/oar/wiki/Browser-link#events), or a tab stopped being shared: closed, paused, expired or disconnected. Only if the subscription asks for it; it needs no sessions. On a paired relay only while that relay lets this one use its linked browsers. |
 
 <kbd>Added in 0.9.13</kbd> A subscription that names no events is not woken by a shell

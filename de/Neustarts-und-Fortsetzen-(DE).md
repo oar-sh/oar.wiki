@@ -82,6 +82,36 @@ Konversation archivierst oder der Rechner stoppt. Ein Cursor-Worker, der 30
 Minuten unbenutzt war, schließt sein Agent-Handle und öffnet bei der nächsten
 Nachricht denselben Cursor-Agent wieder.
 
+<a id="idle-stop"></a>
+
+### Worker im Leerlauf stoppen <kbd>Neu in 0.9.48</kbd>
+
+**Settings → General → Stop idle session workers after** (Einstellungen →
+Allgemein → Worker von Sessions im Leerlauf stoppen nach; 1 bis 24 Stunden,
+standardmäßig **Never**) stoppt den ganzen Worker einer Session, die so lange
+im Leerlauf war, bei jedem Provider, um seinen Speicher freizugeben. Die
+Session bleibt mit ihrer Konversation in der Liste; ihre nächste Nachricht
+startet einen neuen Worker auf derselben Session des Providers, mit einem
+Kaltstart.
+
+Diese Sessions werden so nie gestoppt:
+
+- eine Session mit eingeschaltetem **Keep awake** (Wach halten) in ihren
+  🧠-Einstellungen (es bleibt an, wenn die Session kompaktiert wird; ein Agent
+  setzt es mit
+  [`update_session`](https://github.com/oar-sh/oar/wiki/relay_tool-%28DE%29#update-session)
+  `keepAwake`),
+- eine Session, die andere Sessions beobachtet (eine Subscription auf
+  Relay-Ereignisse),
+- eine Session, der ein Relay-Zeitplan Prompts schickt.
+
+Ein **☀** neben einer Session in der Liste markiert eine davon; sein Tooltip
+sagt, welche. Jeder Stopp löst das Relay-Ereignis `session_idle_stopped` aus,
+auf das der [Ereignis-Auslöser einer Pipeline](https://github.com/oar-sh/oar/wiki/Pipelines-%28DE%29#running)
+starten kann und das eine Subscription bekommt, die es nennt. Timer, die eine
+Session in Claude Code selbst gesetzt hat (CronCreate, ScheduleWakeup), enden
+mit ihrem Worker; Relay-Zeitpläne bleiben.
+
 <a id="kill"></a>
 
 ### Kill session
@@ -350,6 +380,15 @@ Turn. Eine Session wird also meist etwa 10 Minuten nach ihrem letzten Turn
 ersetzt, nicht direkt nach dem Update. Der Worker einer archivierten
 Konversation wird gestoppt und nicht wieder gestartet.
 
+<kbd>Neu in 0.9.48</kbd> Auch eine Session, die immer beschäftigt ist, wird ersetzt:
+ein paar Sekunden nach dem Ende eines Turns, oder innerhalb von etwa 10
+Sekunden, wenn die nächste Nachricht schon wartet, nie während eines Turns,
+einer Rückfrage, eines Hintergrund-Tasks oder einer Kompaktierung. Eine
+Nachricht, die in der Zwischenzeit gesendet wird, wartet auf den neuen Worker
+und wird einmal zugestellt. Das Programm ihres Agents startet auf derselben
+Konversation neu, daher enden Timer, die es in Claude Code selbst gesetzt hat
+(CronCreate, ScheduleWakeup); Relay-Zeitpläne bleiben.
+
 Worker auf einem Agent-SDK, das das Relay herunterlädt, warten nicht auf ihr
 Programm: Ein Update kann die Dateien entfernen, aus denen es starten würde.
 Worker von Claude, Claude API und DeepSeek sowie <kbd>Neu in 0.9.28</kbd> Cursor-Worker
@@ -389,7 +428,8 @@ Blick:
 - **Das Log des Relays** hat eine Zeile `[worker-recycle]` für jedes Ersetzen
   und, höchstens einmal pro Minute und Session, eine dafür, worauf es wartet.
 - **Agents** sehen dasselbe in [`relay_tool`](https://github.com/oar-sh/oar/wiki/relay_tool-%28DE%29#list-sessions):
-  Jedes Session-Element trägt `worker` mit `kind`, `buildId` und `stale`.
+  Jedes Session-Element trägt `worker` mit `kind`, `buildId` und `stale`, und
+  <kbd>Neu in 0.9.48</kbd> `hold`, während ein veralteter Worker wartet.
 
 <a id="recycle-stuck"></a>
 

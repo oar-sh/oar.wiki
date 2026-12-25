@@ -263,6 +263,35 @@ so <running> is installed again, whole. The relay keeps running it.`, code 1.
 Seulement si cela échoue aussi, elle affiche `The relay keeps running the
 version it has loaded. Run oar build-native, then restart it.`
 
+<a id="downgrade-0-9-47"></a>
+
+### Revenir à 0.9.47 <kbd>Ajouté en 0.9.48</kbd>
+
+Revenir est possible : `oar update --to 0.9.47` ou `npm install -g
+@oar-sh/oar@0.9.47`. Dans un checkout git : `git checkout v0.9.47`, `npm ci`,
+puis un redémarrage du relais. 0.9.47 lit la version de schéma : sur une base
+de données sur laquelle 0.9.48 a tourné (schéma 80), il ne démarre pas,
+s’arrête avec le code de sortie 78 et `DB_SCHEMA_NEWER`, et ne change rien.
+Donc [restaurez la sauvegarde](https://github.com/oar-sh/oar/wiki/D%C3%A9pannage-%28FR%29#restore-backup) que le
+relais a écrite avant le premier lancement de 0.9.48,
+`oar-0.9.47-<date and time>-pre-update.db` (depuis un checkout git, le nom se
+termine par `-pre-update-<7 hex>.db`), puis démarrez 0.9.47. Ce qui s’est
+passé depuis cette sauvegarde n’y est pas : nouvelles sessions et nouveaux
+messages, changements de projets, de tranches et de pipelines. Ce qui change
+aussi :
+
+- **Pas d’arrêt sur inactivité ni de Keep awake :** chaque worker tourne
+  jusqu’à ce qu’il s’arrête de lui-même, comme dans 0.9.47.
+- **Les tranches sont de nouveau contrôlées sur la branche cible du projet.**
+- **Pas d’événements `session_idle_stopped` ni `bot_message_received` :** les
+  pipelines avec un tel déclencheur ne démarrent pas, et les abonnements à
+  ces événements ne reçoivent rien.
+- **Une session occupée garde son ancien worker** après une mise à jour
+  jusqu’à ce qu’elle se repose.
+- **Pas d’Arrange+** sur le canevas du pipeline.
+- **En revenant à 0.9.46 ou plus ancien,** les
+  [notes de 0.9.47](#downgrade-0-9-46) s’appliquent aussi.
+
 <a id="downgrade-0-9-46"></a>
 
 ### Revenir à 0.9.46 <kbd>Ajouté en 0.9.47</kbd>
@@ -1053,7 +1082,9 @@ une session inactive, il remplace un processus d’agent qui exécute un code
 plus ancien par un processus sur le nouveau code, en général une dizaine de
 minutes après le dernier turn de la session. La conversation et ses messages
 sont conservés ; rien n’est à faire à la main. Cela couvre aussi les
-processus démarrés avant la mise à jour vers 0.9.21. Voir
+processus démarrés avant la mise à jour vers 0.9.21. <kbd>Ajouté en 0.9.48</kbd> Une
+session toujours occupée est remplacée aussi, quelques secondes après la fin
+de l’un de ses turns. Voir
 [Les workers après une mise à jour](https://github.com/oar-sh/oar/wiki/Red%C3%A9marrages-et-reprise-%28FR%29#recycle).
 
 <a id="provider-clis"></a>
@@ -1105,6 +1136,32 @@ nouvelle version sur une installation globale. Voir [Installation](https://githu
 
 Les étapes qu’une mise à jour attend de vous, de la version la plus récente à la
 plus ancienne. Les versions absentes de la liste n’en demandent aucune.
+
+<a id="upgrade-0-9-48"></a>
+
+### 0.9.48 <kbd>Ajouté en 0.9.48</kbd>
+
+0.9.48 ne demande rien sur une installation globale. Ce qui change :
+
+- **Deux migrations de la base de données, 0079 et 0080 ;** la version de
+  schéma est 80. Elles ajoutent des colonnes et ne changent aucune donnée :
+  la branche cible propre d’une tranche (vide pour chaque tranche existante,
+  qui garde la branche cible du projet) et **Keep awake** (désactivé pour
+  chaque session existante). Avec les sauvegardes activées, le relais écrit
+  d’abord une copie de la base nommée d’après 0.9.47
+  (`oar-0.9.47-<date and time>-pre-update.db`) ; c’est elle que
+  [revenir à 0.9.47](#downgrade-0-9-47) utilise. Avec les sauvegardes
+  désactivées, lancez d’abord [`oar backup`](https://github.com/oar-sh/oar/wiki/La-commande-oar-%28FR%29#backup).
+- **Les workers des sessions occupées redémarrent une fois** entre deux turns
+  après la mise à jour, pour [exécuter le nouveau
+  code](https://github.com/oar-sh/oar/wiki/Red%C3%A9marrages-et-reprise-%28FR%29#recycle). Les minuteurs posés avec
+  CronCreate ou ScheduleWakeup de Claude Code lui-même prennent fin à ce
+  moment ; utilisez les planifications du relais pour tout ce qui doit
+  survivre à un redémarrage.
+- **Aucun réglage par défaut ne change pour ce que vous avez :** **Stop idle
+  session workers after** démarre à **Never**.
+- **Relais associés :** la branche cible d’une tranche demande que le relais
+  d’attache du projet soit en 0.9.48 ; un plus ancien la refuse.
 
 <a id="upgrade-0-9-47"></a>
 

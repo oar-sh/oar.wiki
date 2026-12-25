@@ -271,6 +271,34 @@ Version erneut: `Not updated: <version> cannot run here without that build, so
 Nur wenn auch das scheitert, gibt es `The relay keeps running the version it
 has loaded. Run oar build-native, then restart it.` aus.
 
+<a id="downgrade-0-9-47"></a>
+
+### Zurück zu 0.9.47 <kbd>Neu in 0.9.48</kbd>
+
+Zurück ist möglich: `oar update --to 0.9.47` oder `npm install -g
+@oar-sh/oar@0.9.47`. In einem Git-Checkout: `git checkout v0.9.47`, `npm ci`,
+dann ein Relay-Neustart. 0.9.47 liest die Schemaversion: Auf einer Datenbank,
+auf der 0.9.48 gelaufen ist (Schema 80), startet es nicht, stoppt mit
+Exit-Code 78 und `DB_SCHEMA_NEWER` und ändert nichts. Darum
+[stell das Backup wieder her](https://github.com/oar-sh/oar/wiki/Fehlerbehebung-%28DE%29#restore-backup), das das
+Relay geschrieben hat, bevor 0.9.48 zum ersten Mal lief,
+`oar-0.9.47-<date and time>-pre-update.db` (aus einem Git-Checkout endet der
+Name auf `-pre-update-<7 hex>.db`), und starte dann 0.9.47. Was seit diesem
+Backup geschehen ist, steht nicht darin: neue Sessions und Nachrichten,
+Änderungen an Projekten, Slices und Pipelines. Was sich sonst ändert:
+
+- **Kein Leerlauf-Stopp und kein Keep awake:** Jeder Worker läuft, bis er von
+  selbst stoppt, wie in 0.9.47.
+- **Slices prüfen wieder gegen den Ziel-Branch des Projekts.**
+- **Keine Ereignisse `session_idle_stopped` oder `bot_message_received`:**
+  Pipelines mit einem solchen Auslöser starten nicht, und Subscriptions darauf
+  bekommen nichts.
+- **Eine beschäftigte Session behält nach einem Update ihren alten Worker**,
+  bis sie ruht.
+- **Kein Arrange+** auf der Pipeline-Fläche.
+- **Gehst du auf 0.9.46 oder älter zurück,** gelten auch die
+  [Hinweise zu 0.9.47](#downgrade-0-9-46).
+
 <a id="downgrade-0-9-46"></a>
 
 ### Zurück zu 0.9.46 <kbd>Neu in 0.9.47</kbd>
@@ -1061,7 +1089,8 @@ untätig ist, ersetzt es einen Agent-Prozess, der älteren Code ausführt, durch
 einen mit dem neuen Code, meist etwa 10 Minuten nach dem letzten Turn der
 Session. Die Konversation und ihre Nachrichten bleiben erhalten; von Hand ist
 nichts zu tun. Das gilt auch für die Prozesse, die vor dem Update auf 0.9.21
-gestartet wurden. Siehe
+gestartet wurden. <kbd>Neu in 0.9.48</kbd> Auch eine Session, die immer beschäftigt
+ist, wird ersetzt, ein paar Sekunden nach dem Ende eines ihrer Turns. Siehe
 [Worker nach einem Update](https://github.com/oar-sh/oar/wiki/Neustarts-und-Fortsetzen-%28DE%29#recycle).
 
 <a id="provider-clis"></a>
@@ -1113,6 +1142,32 @@ globalen Installation tut. Siehe [Installation](https://github.com/oar-sh/oar/wi
 
 Schritte, die ein Update von dir braucht, das neueste Release zuerst. Nicht
 aufgeführte Releases brauchen keine.
+
+<a id="upgrade-0-9-48"></a>
+
+### 0.9.48 <kbd>Neu in 0.9.48</kbd>
+
+0.9.48 braucht bei einer globalen Installation nichts von dir. Was sich
+ändert:
+
+- **Zwei Datenbank-Migrationen, 0079 und 0080;** die Schemaversion ist 80.
+  Sie fügen Spalten hinzu und ändern keine Daten: den eigenen Ziel-Branch
+  einer Slice (leer für jede vorhandene Slice, die den Ziel-Branch des
+  Projekts behält) und **Keep awake** (aus für jede vorhandene Session). Mit
+  eingeschalteten Backups schreibt das Relay zuerst eine Kopie der Datenbank,
+  benannt nach 0.9.47 (`oar-0.9.47-<date and time>-pre-update.db`); sie ist
+  das, was [die Rückkehr zu 0.9.47](#downgrade-0-9-47) braucht. Mit
+  ausgeschalteten Backups führ zuerst
+  [`oar backup`](https://github.com/oar-sh/oar/wiki/Der-Befehl-oar-%28DE%29#backup) aus.
+- **Die Worker beschäftigter Sessions starten einmal neu**, zwischen zwei
+  Turns nach dem Update, damit sie [den neuen Code
+  ausführen](https://github.com/oar-sh/oar/wiki/Neustarts-und-Fortsetzen-%28DE%29#recycle). Timer, die mit
+  CronCreate oder ScheduleWakeup von Claude Code selbst gesetzt wurden, enden
+  dann; nimm Relay-Zeitpläne für alles, was einen Neustart überdauern muss.
+- **Keine Standards ändern sich für das, was du hast:** **Stop idle session
+  workers after** beginnt bei **Never**.
+- **Gekoppelte Relays:** Ein Slice-Ziel braucht das Heimat-Relay des Projekts
+  auf 0.9.48; ein älteres lehnt es ab.
 
 <a id="upgrade-0-9-47"></a>
 

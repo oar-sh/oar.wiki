@@ -330,6 +330,16 @@ its own, beside its state and apart from verified.
   branch is refused.
 - **It stays** when the slice is reopened.
 
+<kbd>Added in 0.9.48</kbd> **A slice's own target branch.** Work meant to stay on another
+branch than the project's can name its own target branch on the slice
+(`target_branch`, set by an agent with the right to plan). Its verified and
+merged checks then run against that branch, and a refusal names the branch it
+checked. Changing it withdraws a verification that waits on you. The slice's
+details on the project's page show the branch when it differs from the
+project's. A project's home relay older than 0.9.48 refuses it, and **Check
+again** says when an older relay checked the project's branch instead,
+storing nothing.
+
 <a id="move-slice"></a>
 
 ### Moving a slice to another milestone <kbd>Added in 0.9.37</kbd>

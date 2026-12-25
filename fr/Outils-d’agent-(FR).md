@@ -154,20 +154,20 @@ adaptateur.
 
 | Fichier | Ce qu’il contient |
 |---|---|
-| [shared/remote-relay-contract.mjs](https://github.com/oar-sh/oar/blob/v0.9.47/shared/remote-relay-contract.mjs) | `relay_tool` : description, paramètres, actions, permissions, limites, codes d’erreur, vérification des entrées |
-| [shared/remote-relay-tool-core.mjs](https://github.com/oar-sh/oar/blob/v0.9.47/shared/remote-relay-tool-core.mjs) | `relay_tool` : l’appel que fait l’adaptateur de chaque fournisseur, et quand l’outil est proposé |
-| [server/services/remote-relay-dispatcher.mjs](https://github.com/oar-sh/oar/blob/v0.9.47/server/services/remote-relay-dispatcher.mjs) | `relay_tool` : ce que fait chaque action, les vérifications qui la précèdent, l’attente d’une réponse |
-| [server/services/pipeline-tool.mjs](https://github.com/oar-sh/oar/blob/v0.9.47/server/services/pipeline-tool.mjs) | <kbd>Ajouté en 0.9.45</kbd> `relay_tool` : les actions sur les pipelines, leurs autorisations et leurs vérifications |
-| [shared/relay-events.mjs](https://github.com/oar-sh/oar/blob/v0.9.47/shared/relay-events.mjs) | Abonnements aux événements : types d’événements, limites, texte d’un message d’événement |
-| [server/services/relay-event-service.mjs](https://github.com/oar-sh/oar/blob/v0.9.47/server/services/relay-event-service.mjs) | Abonnements aux événements : leur stockage et la remise des événements |
-| [shared/preview-tool-core.mjs](https://github.com/oar-sh/oar/blob/v0.9.47/shared/preview-tool-core.mjs) | `preview` : description, paramètres, vérification des entrées, l’appel |
-| [server/services/preview-registry-service.mjs](https://github.com/oar-sh/oar/blob/v0.9.47/server/services/preview-registry-service.mjs) | `preview` : les aperçus eux-mêmes et leurs limites |
-| [shared/ask-user-bridge.mjs](https://github.com/oar-sh/oar/blob/v0.9.47/shared/ask-user-bridge.mjs) | Cartes de question : de la question de l’agent à la carte, et retour |
-| [server/claude-worker/claude-sdk-adapter.mjs](https://github.com/oar-sh/oar/blob/v0.9.47/server/claude-worker/claude-sdk-adapter.mjs) | Claude, Claude API et DeepSeek : le serveur MCP `relay` et le pont `AskUserQuestion` |
-| [server/cursor-worker/cursor-turn-runner.mjs](https://github.com/oar-sh/oar/blob/v0.9.47/server/cursor-worker/cursor-turn-runner.mjs) | Cursor : `relay_tool`, `preview` et `ask_user` comme outils personnalisés |
-| [server/copilot-worker/copilot-sdk-session-process.mjs](https://github.com/oar-sh/oar/blob/v0.9.47/server/copilot-worker/copilot-sdk-session-process.mjs) | GitHub Copilot et OpenAI : `relay_tool` et `ask_user` comme outils de session |
-| [server/mcp/oar-mcp-server.mjs](https://github.com/oar-sh/oar/blob/v0.9.47/server/mcp/oar-mcp-server.mjs) | Le serveur MCP `oar` pour Grok |
-| [server/relay-tools.md](https://github.com/oar-sh/oar/blob/v0.9.47/server/relay-tools.md) | Les instructions permanentes que reçoit le worker Copilot au sujet de ces outils |
+| [shared/remote-relay-contract.mjs](https://github.com/oar-sh/oar/blob/v0.9.48/shared/remote-relay-contract.mjs) | `relay_tool` : description, paramètres, actions, permissions, limites, codes d’erreur, vérification des entrées |
+| [shared/remote-relay-tool-core.mjs](https://github.com/oar-sh/oar/blob/v0.9.48/shared/remote-relay-tool-core.mjs) | `relay_tool` : l’appel que fait l’adaptateur de chaque fournisseur, et quand l’outil est proposé |
+| [server/services/remote-relay-dispatcher.mjs](https://github.com/oar-sh/oar/blob/v0.9.48/server/services/remote-relay-dispatcher.mjs) | `relay_tool` : ce que fait chaque action, les vérifications qui la précèdent, l’attente d’une réponse |
+| [server/services/pipeline-tool.mjs](https://github.com/oar-sh/oar/blob/v0.9.48/server/services/pipeline-tool.mjs) | <kbd>Ajouté en 0.9.45</kbd> `relay_tool` : les actions sur les pipelines, leurs autorisations et leurs vérifications |
+| [shared/relay-events.mjs](https://github.com/oar-sh/oar/blob/v0.9.48/shared/relay-events.mjs) | Abonnements aux événements : types d’événements, limites, texte d’un message d’événement |
+| [server/services/relay-event-service.mjs](https://github.com/oar-sh/oar/blob/v0.9.48/server/services/relay-event-service.mjs) | Abonnements aux événements : leur stockage et la remise des événements |
+| [shared/preview-tool-core.mjs](https://github.com/oar-sh/oar/blob/v0.9.48/shared/preview-tool-core.mjs) | `preview` : description, paramètres, vérification des entrées, l’appel |
+| [server/services/preview-registry-service.mjs](https://github.com/oar-sh/oar/blob/v0.9.48/server/services/preview-registry-service.mjs) | `preview` : les aperçus eux-mêmes et leurs limites |
+| [shared/ask-user-bridge.mjs](https://github.com/oar-sh/oar/blob/v0.9.48/shared/ask-user-bridge.mjs) | Cartes de question : de la question de l’agent à la carte, et retour |
+| [server/claude-worker/claude-sdk-adapter.mjs](https://github.com/oar-sh/oar/blob/v0.9.48/server/claude-worker/claude-sdk-adapter.mjs) | Claude, Claude API et DeepSeek : le serveur MCP `relay` et le pont `AskUserQuestion` |
+| [server/cursor-worker/cursor-turn-runner.mjs](https://github.com/oar-sh/oar/blob/v0.9.48/server/cursor-worker/cursor-turn-runner.mjs) | Cursor : `relay_tool`, `preview` et `ask_user` comme outils personnalisés |
+| [server/copilot-worker/copilot-sdk-session-process.mjs](https://github.com/oar-sh/oar/blob/v0.9.48/server/copilot-worker/copilot-sdk-session-process.mjs) | GitHub Copilot et OpenAI : `relay_tool` et `ask_user` comme outils de session |
+| [server/mcp/oar-mcp-server.mjs](https://github.com/oar-sh/oar/blob/v0.9.48/server/mcp/oar-mcp-server.mjs) | Le serveur MCP `oar` pour Grok |
+| [server/relay-tools.md](https://github.com/oar-sh/oar/blob/v0.9.48/server/relay-tools.md) | Les instructions permanentes que reçoit le worker Copilot au sujet de ces outils |
 
 </details>
 

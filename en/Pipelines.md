@@ -14,7 +14,7 @@ on your Allow.
 
 This page is the user's guide. The full reference, with every segment type,
 property, limit and two worked examples, is the
-[pipelines guide in the repository](https://github.com/oar-sh/oar/blob/v0.9.47/docs/pipelines.md).
+[pipelines guide in the repository](https://github.com/oar-sh/oar/blob/v0.9.48/docs/pipelines.md).
 
 <a id="concepts"></a>
 
@@ -100,6 +100,14 @@ out anew in columns, from the inputs on the left; **Save** keeps it. A
 pipeline without positions, new or imported as text, is arranged when it
 opens; positions you placed stay until you press **Arrange**. In very large
 or crowded layouts some lines may still cross a card; **Arrange** fixes it.
+
+<kbd>Added in 0.9.48</kbd> Every press of **Arrange** gives another compact layout.
+**Arrange+** beside it takes more room and places the segments so that the
+lines can run as plain curves with no card in their way. It cannot always
+clear every line (segments wired in a circle, many lines to one segment,
+hundreds of segments), but it never takes a placement where more lines have a
+card in their way than now. Press either a few times to find the layout
+easiest to read.
 
 The **Executor** box in the properties panel sets who does the agent and
 check steps, for the whole pipeline or one segment: its kind (*temporary*,
@@ -236,7 +244,13 @@ Other ways to start a run are entries under `triggers:` in the file:
   the secret in the `X-OAR-Hook-Secret` header. **New secret** replaces it,
   **Delete…** ends the hook.
 - **event**: a relay event, such as a session's `turn_end` or a project's
-  slice that moved to `verified`. Events cannot loop: a pipeline is not
+  slice that moved to `verified`. <kbd>Added in 0.9.48</kbd> Also `session_idle_stopped`,
+  when the relay [stops an idle session's
+  worker](https://github.com/oar-sh/oar/wiki/Restarts-and-resuming#idle-stop) (its detail names the
+  session, its provider, model, folder, project and slice, and the idle
+  minutes), and `bot_message_received`, a message or button press from a
+  linked [Telegram chat](https://github.com/oar-sh/oar/wiki/Telegram-bots), filtered with `bot`
+  and `session`. Events cannot loop: a pipeline is not
   started by its own changes, and a chain of event-started pipelines stops
   after 3.
 

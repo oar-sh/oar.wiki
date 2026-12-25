@@ -375,6 +375,17 @@ marque à part, à côté de son état et distincte de vérifiée.
   commit absent ou pas sur la branche cible est refusé.
 - **Elle reste** quand la tranche est rouverte.
 
+<kbd>Ajouté en 0.9.48</kbd> **La branche cible propre d’une tranche.** Un travail qui doit
+rester sur une autre branche que celle du projet peut nommer sa propre branche
+cible sur la tranche (`target_branch`, posée par un agent qui a le droit de
+planifier). Ses contrôles de vérifiée et de merged portent alors sur cette
+branche, et un refus nomme la branche contrôlée. La changer retire une
+vérification qui vous attend. Les détails de la tranche sur la page du projet
+montrent la branche quand elle diffère de celle du projet. Un relais
+d’attache du projet antérieur à 0.9.48 la refuse, et **Check again** dit quand
+un relais plus ancien a contrôlé la branche du projet à la place, sans rien
+enregistrer.
+
 <a id="move-slice"></a>
 
 ### Déplacer une tranche vers un autre jalon <kbd>Ajouté en 0.9.37</kbd>

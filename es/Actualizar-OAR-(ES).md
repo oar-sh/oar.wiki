@@ -254,6 +254,34 @@ installed again, whole. The relay keeps running it.`, salida 1. Solo si eso
 también falla, muestra `The relay keeps running the version it has loaded. Run
 oar build-native, then restart it.`
 
+<a id="downgrade-0-9-47"></a>
+
+### Volver a 0.9.47 <kbd>Nuevo en 0.9.48</kbd>
+
+Volver es posible: `oar update --to 0.9.47` o `npm install -g
+@oar-sh/oar@0.9.47`. En un checkout de git: `git checkout v0.9.47`, `npm ci` y
+luego un reinicio del relay. 0.9.47 lee la versión de esquema: sobre una base
+de datos en la que se ha ejecutado 0.9.48 (esquema 80) no arranca, se detiene
+con el código de salida 78 y `DB_SCHEMA_NEWER`, y no cambia nada. Así que
+primero [restaura la copia de seguridad](https://github.com/oar-sh/oar/wiki/Soluci%C3%B3n-de-problemas-%28ES%29#restore-backup)
+que el relay escribió antes de que 0.9.48 se ejecutara por primera vez,
+`oar-0.9.47-<date and time>-pre-update.db` (desde un checkout de git el nombre
+termina en `-pre-update-<7 hex>.db`), y luego arranca 0.9.47. Lo que ocurrió
+desde esa copia no está en ella: sesiones y mensajes nuevos, cambios en
+proyectos, tramos y pipelines. Lo que cambia además:
+
+- **Sin parada por inactividad y sin Keep awake:** cada worker sigue en
+  ejecución hasta que se detiene solo, como en 0.9.47.
+- **Los tramos vuelven a comprobarse contra la rama de destino del proyecto.**
+- **Sin eventos `session_idle_stopped` ni `bot_message_received`:** las
+  pipelines con un disparador así no arrancan, y las suscripciones a ellos no
+  reciben nada.
+- **Una sesión ocupada conserva su worker antiguo** tras una actualización
+  hasta que descansa.
+- **Sin Arrange+** en el lienzo de la pipeline.
+- **Al volver a 0.9.46 o anterior,** también se aplican las
+  [notas de 0.9.47](#downgrade-0-9-46).
+
 <a id="downgrade-0-9-46"></a>
 
 ### Volver a 0.9.46 <kbd>Nuevo en 0.9.47</kbd>
@@ -1033,7 +1061,9 @@ sesión está inactiva, sustituye un proceso de agente que ejecuta código antig
 por uno con el código nuevo, normalmente unos 10 minutos después del último
 turn de la sesión. La conversación y sus mensajes se conservan; no hace falta
 hacer nada a mano. Esto cubre también los procesos iniciados antes de la
-actualización a 0.9.21. Consulta
+actualización a 0.9.21. <kbd>Nuevo en 0.9.48</kbd> También se sustituye una sesión que
+siempre está ocupada, unos segundos después de que termine uno de sus turns.
+Consulta
 [Los workers tras una actualización](https://github.com/oar-sh/oar/wiki/Reinicios-y-reanudaci%C3%B3n-%28ES%29#recycle).
 
 <a id="provider-clis"></a>
@@ -1082,6 +1112,32 @@ como hace una versión nueva en una instalación global. Consulta [Instalación]
 
 Los pasos que una actualización necesita de ti, empezando por la versión más reciente. Las versiones que no aparecen
 no necesitan ninguno.
+
+<a id="upgrade-0-9-48"></a>
+
+### 0.9.48 <kbd>Nuevo en 0.9.48</kbd>
+
+0.9.48 no necesita nada de ti en una instalación global. Lo que cambia:
+
+- **Dos migraciones de la base de datos, 0079 y 0080;** la versión de esquema
+  es 80. Añaden columnas y no cambian ningún dato: la rama de destino propia
+  de un tramo (vacía para cada tramo existente, que conserva la rama de
+  destino del proyecto) y **Keep awake** (desactivado para cada sesión
+  existente). Con las copias de seguridad activadas, el relay escribe primero
+  una copia de la base de datos con el nombre de 0.9.47
+  (`oar-0.9.47-<date and time>-pre-update.db`); es la que usa
+  [volver a 0.9.47](#downgrade-0-9-47). Con las copias de seguridad
+  desactivadas, ejecuta antes [`oar backup`](https://github.com/oar-sh/oar/wiki/El-comando-oar-%28ES%29#backup).
+- **Los workers de las sesiones ocupadas se reinician una vez** entre dos
+  turns tras la actualización, para que [ejecuten el código
+  nuevo](https://github.com/oar-sh/oar/wiki/Reinicios-y-reanudaci%C3%B3n-%28ES%29#recycle). Los temporizadores
+  puestos con CronCreate o ScheduleWakeup del propio Claude Code terminan
+  entonces; usa programaciones del relay para lo que deba sobrevivir a un
+  reinicio.
+- **Ningún valor predeterminado cambia para lo que tienes:** **Stop idle
+  session workers after** empieza en **Never**.
+- **Relays emparejados:** la rama de destino de un tramo necesita el relay de
+  origen del proyecto en 0.9.48; uno más antiguo la rechaza.
 
 <a id="upgrade-0-9-47"></a>
 

@@ -16,7 +16,7 @@ es erlaubst.
 Diese Seite ist die Anleitung für dich als Nutzer. Die vollständige Referenz,
 mit jedem Segmenttyp, jeder Eigenschaft, jeder Grenze und zwei ausgearbeiteten
 Beispielen, ist die
-[Pipelines-Anleitung im Repository](https://github.com/oar-sh/oar/blob/v0.9.47/docs/pipelines.md).
+[Pipelines-Anleitung im Repository](https://github.com/oar-sh/oar/blob/v0.9.48/docs/pipelines.md).
 
 <a id="concepts"></a>
 
@@ -107,6 +107,14 @@ Zoom-Knöpfen legt alle Segmente neu in Spalten aus, von den Eingaben links an;
 importiert, wird beim Öffnen angeordnet; Positionen, die du gesetzt hast,
 bleiben, bis du **Arrange** drückst. In sehr großen oder vollen Layouts kann
 noch eine Linie eine Karte kreuzen; **Arrange** behebt das.
+
+<kbd>Neu in 0.9.48</kbd> Jeder Druck auf **Arrange** gibt ein anderes kompaktes Layout.
+**Arrange+** daneben nimmt mehr Platz und legt die Segmente so, dass die
+Linien als einfache Bögen laufen können, ohne Karte im Weg. Es kann nicht
+immer jede Linie freimachen (im Kreis verdrahtete Segmente, viele Linien zu
+einem Segment, Hunderte von Segmenten), nimmt aber nie eine Anordnung, bei der
+mehr Linien eine Karte im Weg haben als jetzt. Drück beide ein paar Mal, um
+das Layout zu finden, das sich am leichtesten lesen lässt.
 
 Der Kasten **Executor** im Eigenschaftenbereich legt fest, wer die Agent- und
 Check-Schritte erledigt, für die ganze Pipeline oder ein Segment: seine Art
@@ -258,7 +266,13 @@ Datei:
   das Secret im Header `X-OAR-Hook-Secret`. **New secret** (Neues Secret)
   ersetzt es, **Delete…** (Löschen…) beendet den Hook.
 - **Ereignis**: ein Relay-Ereignis, etwa das `turn_end` einer Session oder
-  eine Slice eines Projekts, die nach `verified` gewechselt ist. Ereignisse
+  eine Slice eines Projekts, die nach `verified` gewechselt ist. <kbd>Neu in 0.9.48</kbd>
+  Auch `session_idle_stopped`, wenn das Relay [den Worker einer Session im
+  Leerlauf stoppt](https://github.com/oar-sh/oar/wiki/Neustarts-und-Fortsetzen-%28DE%29#idle-stop) (sein Detail
+  nennt die Session, ihren Provider, Modell, Ordner, Projekt und Slice und die
+  Minuten im Leerlauf), und `bot_message_received`, eine Nachricht oder ein
+  Button-Druck aus einem verknüpften [Telegram-Chat](https://github.com/oar-sh/oar/wiki/Telegram-Bots-%28DE%29),
+  gefiltert mit `bot` und `session`. Ereignisse
   können keine Schleife bilden: Eine Pipeline wird nicht von ihren eigenen
   Änderungen gestartet, und eine Kette von Pipelines, die Ereignisse starten,
   endet nach 3.

@@ -77,6 +77,31 @@ worker keeps running until you kill the session, archive the conversation or
 the machine stops. A Cursor worker that has been unused for 30 minutes closes its agent
 handle and reopens the same Cursor agent on the next message.
 
+<a id="idle-stop"></a>
+
+### Stopping idle workers <kbd>Added in 0.9.48</kbd>
+
+**Settings → General → Stop idle session workers after** (1 to 24 hours,
+**Never** by default) stops the whole worker of a session that has been idle
+that long, on every provider, to free its memory. The session stays in the
+list with its conversation; its next message starts a new worker on the same
+provider session, with one cold start.
+
+These sessions are never stopped this way:
+
+- a session with **Keep awake** on in its 🧠 settings (it stays on when the
+  session is compacted; an agent sets it with
+  [`update_session`](https://github.com/oar-sh/oar/wiki/relay_tool#update-session)
+  `keepAwake`),
+- a session that watches other sessions (a relay event subscription),
+- a session a relay schedule prompts.
+
+A **☀** beside a session in the list marks one of these; its tooltip says
+which. Each stop raises the relay event `session_idle_stopped`, which a
+[pipeline's event trigger](https://github.com/oar-sh/oar/wiki/Pipelines#running) can start on and a
+subscription that names it gets. Timers a session set inside Claude Code
+itself (CronCreate, ScheduleWakeup) end with its worker; relay schedules stay.
+
 <a id="kill"></a>
 
 ### Kill session
@@ -324,6 +349,13 @@ without a turn instead. So a session is usually replaced some 10 minutes after
 its last turn, not right after the update. The worker of an
 archived conversation is stopped and not started again.
 
+<kbd>Added in 0.9.48</kbd> A session that is always busy is replaced too: a few seconds
+after a turn ends, or within about 10 seconds when the next message already
+waits, never during a turn, a question, a background task or a compaction. A
+message sent meanwhile waits for the new worker and is delivered once. Its
+agent's program restarts on the same conversation, so timers it set inside
+Claude Code itself (CronCreate, ScheduleWakeup) end; relay schedules stay.
+
 Workers on an agent SDK the relay downloads do not wait for their program: an
 update can remove the files it would start from. Claude, Claude API and
 DeepSeek workers, and <kbd>Added in 0.9.28</kbd> Cursor workers, are replaced as soon as
@@ -359,7 +391,8 @@ seconds, and each session once per relay build. For a closer look:
 - **The relay log** has a `[worker-recycle]` line for each replacement and,
   at most once a minute per session, one for what it waits on.
 - **Agents** see the same in [`relay_tool`](https://github.com/oar-sh/oar/wiki/relay_tool#list-sessions):
-  each session item carries `worker` with `kind`, `buildId` and `stale`.
+  each session item carries `worker` with `kind`, `buildId` and `stale`, and
+  <kbd>Added in 0.9.48</kbd> `hold` while an outdated worker waits.
 
 <a id="recycle-stuck"></a>
 

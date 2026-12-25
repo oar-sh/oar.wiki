@@ -82,6 +82,33 @@ conversación o la máquina se detiene. Un worker de Cursor que lleva 30 minutos
 sin usarse cierra su handle de agente y vuelve a abrir el mismo agente de Cursor
 con el siguiente mensaje.
 
+<a id="idle-stop"></a>
+
+### Detener los workers inactivos <kbd>Nuevo en 0.9.48</kbd>
+
+**Settings → General → Stop idle session workers after** (Ajustes → General →
+Detener los workers de sesiones inactivas tras; de 1 a 24 horas, **Never** de
+forma predeterminada) detiene el worker entero de una sesión que lleva
+inactiva ese tiempo, en todos los proveedores, para liberar su memoria. La
+sesión se queda en la lista con su conversación; su siguiente mensaje inicia
+un worker nuevo en la misma sesión del proveedor, con un arranque en frío.
+
+Estas sesiones nunca se detienen así:
+
+- una sesión con **Keep awake** (Mantener despierta) activado en sus ajustes
+  🧠 (sigue activado cuando la sesión se compacta; un agente lo pone con
+  [`update_session`](https://github.com/oar-sh/oar/wiki/relay_tool-%28ES%29#update-session)
+  `keepAwake`),
+- una sesión que vigila otras sesiones (una suscripción a eventos del relay),
+- una sesión a la que una programación del relay envía prompts.
+
+Un **☀** junto a una sesión en la lista marca una de ellas; su tooltip dice
+cuál. Cada parada lanza el evento del relay `session_idle_stopped`, con el que
+puede arrancar el [disparador por evento de una pipeline](https://github.com/oar-sh/oar/wiki/Pipelines-%28ES%29#running)
+y que recibe una suscripción que lo nombra. Los temporizadores que una sesión
+puso dentro del propio Claude Code (CronCreate, ScheduleWakeup) terminan con
+su worker; las programaciones del relay se quedan.
+
 <a id="kill"></a>
 
 ### Kill session
@@ -350,6 +377,15 @@ suele sustituir unos 10 minutos después de su último turn, no justo después d
 la actualización. El worker de una conversación archivada se detiene y no se
 vuelve a iniciar.
 
+<kbd>Nuevo en 0.9.48</kbd> También se sustituye una sesión que siempre está ocupada: unos
+segundos después de que termine un turn, o en unos 10 segundos cuando el
+siguiente mensaje ya espera, nunca durante un turn, una pregunta, una tarea en
+segundo plano o una compactación. Un mensaje enviado entretanto espera al
+worker nuevo y se entrega una vez. El programa de su agente se reinicia en la
+misma conversación, así que los temporizadores que puso dentro del propio
+Claude Code (CronCreate, ScheduleWakeup) terminan; las programaciones del
+relay se quedan.
+
 Los workers que usan un SDK de agentes que descarga el relay no esperan a su
 programa: una actualización puede quitar los archivos desde los que arrancaría.
 Los workers de Claude, Claude API y DeepSeek, y <kbd>Nuevo en 0.9.28</kbd> los de Cursor, se
@@ -388,7 +424,8 @@ cerca:
   sustitución y, como mucho una vez por minuto y sesión, una sobre lo que
   espera.
 - **Los agentes** ven lo mismo en [`relay_tool`](https://github.com/oar-sh/oar/wiki/relay_tool-%28ES%29#list-sessions):
-  cada elemento de sesión lleva `worker` con `kind`, `buildId` y `stale`.
+  cada elemento de sesión lleva `worker` con `kind`, `buildId` y `stale`, y
+  <kbd>Nuevo en 0.9.48</kbd> `hold` mientras un worker desfasado espera.
 
 <a id="recycle-stuck"></a>
 

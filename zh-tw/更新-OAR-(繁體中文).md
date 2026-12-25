@@ -128,6 +128,19 @@ oar update --to 0.9.9
 
 <kbd>0.9.23 新增</kbd> 在 Termux、32 位元 ARM 和 FreeBSD 上，`oar update` 會在 npm 之後、要求中繼重新啟動之前建置 SQLite 綁定。<kbd>0.9.33 新增</kbd> 它會先像 **Update** 按鈕那樣檢查建置工具；缺少其中之一時，它會印出 `Not updated to <version>: its SQLite binding could not be built here (…).` 以及該安裝什麼，並以 1 結束，什麼都沒有安裝。建置失敗時，如果 better-sqlite3 相同，它會保留正在使用的綁定，否則會重新安裝執行中的版本：`Not updated: <version> cannot run here without that build, so <running> is installed again, whole. The relay keeps running it.`，以 1 結束。只有這也失敗時，它才會印出 `The relay keeps running the version it has loaded. Run oar build-native, then restart it.`
 
+<a id="downgrade-0-9-47"></a>
+
+### 退回 0.9.47 <kbd>0.9.48 新增</kbd>
+
+可以退回：`oar update --to 0.9.47` 或 `npm install -g @oar-sh/oar@0.9.47`。在 git 檢出中：`git checkout v0.9.47`、`npm ci`，然後重新啟動中繼。0.9.47 會讀取 schema 版本：在 0.9.48 執行過的資料庫（schema 80）上，它不會啟動，而是以結束代碼 78 和 `DB_SCHEMA_NEWER` 停止，不變更任何內容。因此請先[還原備份](https://github.com/oar-sh/oar/wiki/%E7%96%91%E9%9B%A3%E6%8E%92%E8%A7%A3-%28%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87%29#restore-backup)，也就是中繼在 0.9.48 第一次執行之前寫入的 `oar-0.9.47-<date and time>-pre-update.db`（從 git 檢出時，名稱以 `-pre-update-<7 hex>.db` 結尾），然後啟動 0.9.47。在那份備份之後發生的事不在其中：新的 session 和訊息，以及專案、切片和管線的變更。其他變化如下：
+
+- **沒有閒置停止，也沒有 Keep awake：** 每個 worker 都會執行到它自己停止為止，和 0.9.47 一樣。
+- **切片再次針對專案的目標分支檢查。**
+- **沒有 `session_idle_stopped` 或 `bot_message_received` 事件：** 帶有這類觸發器的管線不會啟動，對它們的訂閱也收不到任何東西。
+- **忙碌的 session 在更新後會保留舊的 worker**，直到它閒下來。
+- **管線畫布上沒有 Arrange+。**
+- **退回 0.9.46 或更早版本時，**[0.9.47 的說明](#downgrade-0-9-46)同樣適用。
+
 <a id="downgrade-0-9-46"></a>
 
 ### 退回 0.9.46 <kbd>0.9.47 新增</kbd>
@@ -456,7 +469,7 @@ npm install -g @oar-sh/oar@0.9.22 --allow-scripts=@oar-sh/oar,better-sqlite3,kof
 
 重新啟動會等到沒有回合在執行，然後中繼以新的程式碼再次啟動。更新之前啟動的 agent 處理程序，在它們再次啟動之前都還是舊的程式碼。session 的 agent 在啟動時得知自己有哪些工具。0.9.10 版本就是一個例子：更新前就已在執行的 session，在它的 agent 重新啟動之前，既不提供 [`remote_relay`](https://github.com/oar-sh/oar/wiki/relay_tool-%28%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87%29)（現為 `relay_tool`）的 `subscribe`，也不提供 `usage`。在 0.9.11 中，更新前啟動的 worker 無法向重新啟動後的中繼回報它的[背景任務](https://github.com/oar-sh/oar/wiki/%E8%83%8C%E6%99%AF%E4%BB%BB%E5%8B%99-%28%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87%29#restart)。在 0.9.12 中，指令的[主控台](https://github.com/oar-sh/oar/wiki/%E8%83%8C%E6%99%AF%E4%BB%BB%E5%8B%99-%28%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87%29#console)需要更新後啟動的 agent，任務面板中 Grok 的終端機也是。在 0.9.13 中，[管線接到 `tail` 的指令的標記](https://github.com/oar-sh/oar/wiki/%E8%83%8C%E6%99%AF%E4%BB%BB%E5%8B%99-%28%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87%29#tail)需要更新後啟動的 agent，因為指令列是由 agent 回報的。在閒置的 session 上執行 [**Kill session**](https://github.com/oar-sh/oar/wiki/%E5%B0%8D%E8%A9%B1%E9%81%B8%E5%96%AE-%28%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87%29#kill)（強制結束 session）會重新啟動它，下一則訊息會啟動新的 agent。見[重新啟動與繼續](https://github.com/oar-sh/oar/wiki/%E9%87%8D%E6%96%B0%E5%95%9F%E5%8B%95%E8%88%87%E7%B9%BC%E7%BA%8C-%28%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87%29)。
 
-<kbd>0.9.21 新增</kbd> 從 0.9.21 起，中繼會自己做這件事：session 一閒置，它就會把執行舊程式碼的 agent 處理程序換成執行新程式碼的處理程序，通常是在 session 最後一個回合之後約 10 分鐘。對話和它的訊息都會保留；不需要手動做任何事。這也涵蓋在更新到 0.9.21 之前啟動的處理程序。見[更新後的 worker](https://github.com/oar-sh/oar/wiki/%E9%87%8D%E6%96%B0%E5%95%9F%E5%8B%95%E8%88%87%E7%B9%BC%E7%BA%8C-%28%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87%29#recycle)。
+<kbd>0.9.21 新增</kbd> 從 0.9.21 起，中繼會自己做這件事：session 一閒置，它就會把執行舊程式碼的 agent 處理程序換成執行新程式碼的處理程序，通常是在 session 最後一個回合之後約 10 分鐘。對話和它的訊息都會保留；不需要手動做任何事。這也涵蓋在更新到 0.9.21 之前啟動的處理程序。<kbd>0.9.48 新增</kbd> 一直忙碌的 session 也會被替換，在它的某個回合結束幾秒後。見[更新後的 worker](https://github.com/oar-sh/oar/wiki/%E9%87%8D%E6%96%B0%E5%95%9F%E5%8B%95%E8%88%87%E7%B9%BC%E7%BA%8C-%28%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87%29#recycle)。
 
 <a id="provider-clis"></a>
 
@@ -489,6 +502,17 @@ npm install
 ## 升級說明
 
 更新需要你執行的步驟，從最新的版本開始列出。未列出的版本不需要任何步驟。
+
+<a id="upgrade-0-9-48"></a>
+
+### 0.9.48 <kbd>0.9.48 新增</kbd>
+
+在全域安裝上，0.9.48 不需要你做任何事。變化如下：
+
+- **兩個資料庫遷移，0079 和 0080**；schema 版本為 80。它們新增欄位，不會變更任何資料：切片自己的目標分支（每個現有切片都是空的，也就是沿用專案的目標分支）和 **Keep awake**（每個現有 session 都為關閉）。開啟備份時，中繼會先寫入一份以 0.9.47 命名的資料庫副本（`oar-0.9.47-<date and time>-pre-update.db`）；[退回 0.9.47](#downgrade-0-9-47)用的就是它。備份關閉時，請先執行 [`oar backup`](https://github.com/oar-sh/oar/wiki/oar-%E6%8C%87%E4%BB%A4-%28%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87%29#backup)。
+- **忙碌 session 的 worker 會在更新後的兩個回合之間重新啟動一次**，以便[執行新的程式碼](https://github.com/oar-sh/oar/wiki/%E9%87%8D%E6%96%B0%E5%95%9F%E5%8B%95%E8%88%87%E7%B9%BC%E7%BA%8C-%28%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87%29#recycle)。屆時用 Claude Code 自己的 CronCreate 或 ScheduleWakeup 設定的計時器會結束；任何必須在重新啟動後繼續存在的東西，請使用中繼排程。
+- **你現有的設定沒有任何預設值變更：** **Stop idle session workers after** 一開始為 **Never**。
+- **配對的中繼：** 切片目標分支需要專案的所屬中繼執行 0.9.48；較舊的中繼會拒絕它。
 
 <a id="upgrade-0-9-47"></a>
 

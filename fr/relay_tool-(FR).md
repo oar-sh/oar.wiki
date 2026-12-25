@@ -432,7 +432,10 @@ groupes restent de votre ressort.
 `true` tant qu’il exécute un autre code que ce relais. Le relais remplace un
 tel worker dès que la session est inactive ; voir [Les workers après une mise
 à jour](https://github.com/oar-sh/oar/wiki/Red%C3%A9marrages-et-reprise-%28FR%29#recycle). Un relais associé
-antérieur à 0.9.21 donne `buildId` à `null` et jamais `stale`.
+antérieur à 0.9.21 donne `buildId` à `null` et jamais `stale`. <kbd>Ajouté en 0.9.48</kbd> Tant
+qu’un worker périmé attend, `worker.hold` dit pourquoi : `turn`, `question`,
+`compaction`, `background`, `settle` (les quelques secondes après un turn) ou
+`quiet`.
 
 | Paramètre | Type | Défaut | |
 |---|---|---|---|
@@ -772,6 +775,7 @@ changé. Fonctionne sur ce relais et sur un relais associé.
 | `thinking_display` | `summarized` \| `omitted` | si le texte du thinking d’une session Claude s’affiche dans le fil de la conversation |
 | `cwd` | chemin | le dossier de travail de la session. Sa CLI y redémarre |
 | `planOnly` | true \| false | <kbd>Ajouté en 0.9.20</kbd> `true` met la session [en plan uniquement](#plan-only), avec `mode: "plan"` sauf si elle est déjà en *plan*. `false` ne compte qu’accompagné d’un autre mode |
+| `keepAwake` | true \| false | <kbd>Ajouté en 0.9.48</kbd> `true` garde le worker de la session en marche quand le relais [arrête les workers inactifs](https://github.com/oar-sh/oar/wiki/Red%C3%A9marrages-et-reprise-%28FR%29#idle-stop) ; `false` laisse l’arrêt sur inactivité s’appliquer de nouveau. Ne le posez que si l’utilisateur le demande, ou sur une session que vous avez démarrée et qui doit continuer de tourner. `list_sessions` et `read_session` montrent `"keepAwake": true` |
 | `image` | objet | <kbd>Ajouté en 0.9.25</kbd> les valeurs par défaut propres d’une [session d’image](#images) : `size`, `quality`, `count`, `output_format`, `background`. Les champs nommés remplacent les valeurs par défaut ; `auto`, `1` et `png` en rétablissent une. Pas de `preset` : un préréglage vaut pour un turn |
 
 Il faut au moins un réglage. Tout autre argument est refusé et rien n’est
@@ -1395,6 +1399,8 @@ réponse sous la forme d’une [réponse tardive](#late-replies) au lieu d’un
 | `browser_tab_unshared` | <kbd>Ajouté en 0.9.39</kbd> un onglet n’est plus partagé. Seulement s’il est nommé dans `events` ; n’a pas besoin de `sessions` | comme ci-dessus, et `reason` : `closed`, `paused`, `expired` ou `disconnected` |
 | `pipeline_changed` | <kbd>Ajouté en 0.9.45</kbd> une exécution du pipeline nommé a été mise en file, a démarré, s’est mise en attente, a repris ou s’est terminée. Seulement s’il est nommé dans `events`, avec `pipeline` (ce relais seulement) ; n’a pas besoin de `sessions` | l’id et le numéro de l’exécution, son état, qui a agi, et `parentRun` pour une exécution qu’une autre exécution a appelée |
 | `pipeline_step_changed` | <kbd>Ajouté en 0.9.45</kbd> une étape d’une exécution de ce pipeline a démarré, patiente, s’est mise en attente ou a été remplacée. Comme ci-dessus | l’exécution, l’étape, son segment, de et vers, qui a agi |
+| `session_idle_stopped` | <kbd>Ajouté en 0.9.48</kbd> le relais a [arrêté le worker d’une session inactive](https://github.com/oar-sh/oar/wiki/Red%C3%A9marrages-et-reprise-%28FR%29#idle-stop), jamais pour un arrêt à la main, un archivage ou un plantage. Seulement s’il est nommé dans `events` | `sessionId`, `title`, `provider`, `model`, `cwd`, `projectId`, `sliceId`, `idleMinutes`, `stoppedAt` |
+| `bot_message_received` | <kbd>Ajouté en 0.9.48</kbd> un chat de bot lié (Telegram) a envoyé à ce relais un texte ou appuyé sur le bouton d’une carte. Seulement s’il est nommé dans `events` ; n’a pas besoin de `sessions` ; ce relais seulement | le bot, la session à laquelle il est allé, comment il est arrivé, et le texte, tronqué, avec un aperçu |
 | `storage_hold` | <kbd>Ajouté en 0.9.46</kbd> le relais s’est mis en [pause de stockage](https://github.com/oar-sh/oar/wiki/D%C3%A9pannage-%28FR%29#storage-hold) ou a repris. Seulement s’il est nommé dans `events` ; n’a pas besoin de `sessions` ; aussi sur un relais associé (il arrive aussitôt d’un relais associé, et du relais en pause lui-même quand il reprend) | `state` (`entered` ou `resumed`), `cause`, `freeBytes`, `since` |
 
 <a id="default-events"></a>
@@ -2055,6 +2061,16 @@ commit répond ok est marquée d’elle-même. La marque (`commit`, `branch`,
 montre comme `merged`. Un relais d’attache sous un OAR plus ancien répond « the home relay is older: the
 merged mark was not applied ». Voir
 [La marque merged](https://github.com/oar-sh/oar/wiki/Projets-%28FR%29#merged).
+
+<kbd>Ajouté en 0.9.48</kbd> **La branche cible propre d’une tranche.** `update_slice` avec
+`target_branch` (un nom de branche ; `""` ou `null` l’efface), ou
+`target_branch` sur un élément de `update_project` `slices.add`, avec le droit
+de planifier : les contrôles du commit de vérifiée et de merged portent alors
+sur cette branche au lieu de la cible du projet, un refus nomme la branche
+contrôlée, et un `state` dans le même appel est contrôlé sur la nouvelle
+branche. `read_project` la montre comme `targetBranch` (`null` : la cible du
+projet). La changer retire une vérification qui attend le propriétaire. Un
+relais d’attache sous un OAR plus ancien refuse le champ et rien n’est envoyé.
 
 <kbd>Ajouté en 0.9.40</kbd> **Renommer un jalon.** `update_project` avec
 `milestones: {update: [{milestone: "m3", key: "m3-paths", title: "Paths",

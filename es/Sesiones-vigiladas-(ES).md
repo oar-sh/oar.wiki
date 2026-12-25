@@ -45,6 +45,8 @@ relay, incluidas las que se creen más tarde. Puede pedir que se le avise de:
 | Stalled (Detenida) | Una sesión lleva un rato en silencio mientras sigue trabajando. |
 | All idle (Todas inactivas) | Ya no corre nada en las sesiones vigiladas. |
 | <kbd>Nuevo en 0.9.20</kbd> Plan card settled (Tarjeta del plan resuelta) | Resolviste una [tarjeta del plan](https://github.com/oar-sh/oar/wiki/El-tablero-del-plan-%28ES%29) de una sesión vigilada con uno de sus botones, **Stop here** (Detenerse aquí) incluido. El mensaje indica la tarjeta, el botón y el mensaje que puso en cola. |
+| <kbd>Nuevo en 0.9.48</kbd> Sesión detenida por inactividad | El relay [detuvo el worker de una sesión inactiva](https://github.com/oar-sh/oar/wiki/Reinicios-y-reanudaci%C3%B3n-%28ES%29#idle-stop). Solo si la suscripción lo pide. |
+| <kbd>Nuevo en 0.9.48</kbd> Mensaje del bot | Un [chat de Telegram](https://github.com/oar-sh/oar/wiki/Bots-de-Telegram-%28ES%29) vinculado envió un texto o pulsó el botón de una tarjeta. Solo si la suscripción lo pide; no necesita sesiones, y solo para este relay. El mensaje sigue llegando a su sesión. |
 | <kbd>Nuevo en 0.9.39</kbd> Pestaña compartida, pestaña que deja de estarlo | Compartiste una pestaña en un [navegador vinculado](https://github.com/oar-sh/oar/wiki/V%C3%ADnculo-con-el-navegador-%28ES%29#events), o una pestaña dejó de estar compartida: cerrada, en pausa, caducada o desconectada. Solo si la suscripción lo pide; no necesita sesiones. En un relay emparejado, solo mientras ese relay permita a este usar sus navegadores vinculados. |
 
 <kbd>Nuevo en 0.9.13</kbd> Una suscripción que no indica eventos no se despierta por un

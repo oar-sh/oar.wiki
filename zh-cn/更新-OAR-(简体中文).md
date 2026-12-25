@@ -128,6 +128,19 @@ oar update --to 0.9.9
 
 <kbd>0.9.23 新增</kbd> 在 Termux、32 位 ARM 和 FreeBSD 上，`oar update` 会在 npm 之后、请求中继重启之前构建 SQLite 绑定。<kbd>0.9.33 新增</kbd> 它会先像 **Update** 按钮那样检查构建工具；缺少其中之一时，它会打印 `Not updated to <version>: its SQLite binding could not be built here (…).` 以及需要安装什么，并以 1 退出，什么都没有安装。构建失败时，如果 better-sqlite3 相同，它会保留正在使用的绑定，否则会重新安装正在运行的版本：`Not updated: <version> cannot run here without that build, so <running> is installed again, whole. The relay keeps running it.`，以 1 退出。只有这也失败时，它才会打印 `The relay keeps running the version it has loaded. Run oar build-native, then restart it.`
 
+<a id="downgrade-0-9-47"></a>
+
+### 退回 0.9.47 <kbd>0.9.48 新增</kbd>
+
+可以退回：`oar update --to 0.9.47` 或 `npm install -g @oar-sh/oar@0.9.47`。在 git 检出中：`git checkout v0.9.47`、`npm ci`，然后重启中继。0.9.47 会读取 schema 版本：在 0.9.48 运行过的数据库（schema 80）上，它不会启动，以退出代码 78 和 `DB_SCHEMA_NEWER` 停止，且不改变任何内容。因此，请先[恢复备份](https://github.com/oar-sh/oar/wiki/%E7%96%91%E9%9A%BE%E8%A7%A3%E7%AD%94-%28%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%29#restore-backup)，即中继在 0.9.48 首次运行之前写下的 `oar-0.9.47-<date and time>-pre-update.db`（从 git 检出时，名称以 `-pre-update-<7 hex>.db` 结尾），然后再启动 0.9.47。那次备份之后发生的事不在其中：新的会话和消息，以及项目、切片和流水线的更改。其他变化如下：
+
+- **没有空闲停止，也没有 Keep awake：** 每个 worker 都运行到它自己停止为止，与 0.9.47 一样。
+- **切片重新针对项目的目标分支检查。**
+- **没有 `session_idle_stopped` 或 `bot_message_received` 事件：** 带有这类触发器的流水线不会启动，对它们的订阅也收不到任何内容。
+- **忙碌的会话在更新后保留旧的 worker**，直到它空闲下来。
+- **流水线画布上没有 Arrange+。**
+- **退回 0.9.46 或更早版本时，**[0.9.47 的说明](#downgrade-0-9-46)同样适用。
+
 <a id="downgrade-0-9-46"></a>
 
 ### 退回 0.9.46 <kbd>0.9.47 新增</kbd>
@@ -457,7 +470,7 @@ npm install -g @oar-sh/oar@0.9.22 --allow-scripts=@oar-sh/oar,better-sqlite3,kof
 
 重启会等到没有轮次在运行，然后中继用新代码重新启动。更新之前启动的智能体进程在重新启动之前仍运行旧代码。会话的智能体在启动时获知它的工具。0.9.10 版本就是一个例子：更新之前已在运行的会话，在其智能体重启之前，既不提供 [`remote_relay`](https://github.com/oar-sh/oar/wiki/relay_tool-%28%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%29)（现为 `relay_tool`）的 `subscribe`，也不提供其 `usage`。在 0.9.11 中，更新之前启动的 worker 无法向重启后的中继报告它的[后台任务](https://github.com/oar-sh/oar/wiki/%E5%90%8E%E5%8F%B0%E4%BB%BB%E5%8A%A1-%28%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%29#restart)。在 0.9.12 中，命令的[控制台](https://github.com/oar-sh/oar/wiki/%E5%90%8E%E5%8F%B0%E4%BB%BB%E5%8A%A1-%28%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%29#console)需要更新之后启动的智能体，任务面板中 Grok 的终端也一样。在 0.9.13 中，[管道到 `tail` 的命令的标记](https://github.com/oar-sh/oar/wiki/%E5%90%8E%E5%8F%B0%E4%BB%BB%E5%8A%A1-%28%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%29#tail)需要更新之后启动的智能体，因为命令行由智能体报告。对空闲会话使用 [**Kill session**](https://github.com/oar-sh/oar/wiki/%E5%AF%B9%E8%AF%9D%E8%8F%9C%E5%8D%95-%28%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%29#kill)（强制结束会话）会重启它，下一条消息会启动一个新的智能体。参见[重启与恢复](https://github.com/oar-sh/oar/wiki/%E9%87%8D%E5%90%AF%E4%B8%8E%E6%81%A2%E5%A4%8D-%28%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%29)。
 
-<kbd>0.9.21 新增</kbd> 从 0.9.21 起，中继会自动做这件事：会话一旦空闲，它就会把运行旧代码的智能体进程替换为运行新代码的进程，通常在会话最后一轮之后约 10 分钟。对话及其消息都会保留；无需手动做任何事。这也包括在更新到 0.9.21 之前启动的进程。参见[更新后的 worker](https://github.com/oar-sh/oar/wiki/%E9%87%8D%E5%90%AF%E4%B8%8E%E6%81%A2%E5%A4%8D-%28%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%29#recycle)。
+<kbd>0.9.21 新增</kbd> 从 0.9.21 起，中继会自动做这件事：会话一旦空闲，它就会把运行旧代码的智能体进程替换为运行新代码的进程，通常在会话最后一轮之后约 10 分钟。对话及其消息都会保留；无需手动做任何事。这也包括在更新到 0.9.21 之前启动的进程。<kbd>0.9.48 新增</kbd> 始终忙碌的会话也会被替换，在它的某一轮结束几秒后。参见[更新后的 worker](https://github.com/oar-sh/oar/wiki/%E9%87%8D%E5%90%AF%E4%B8%8E%E6%81%A2%E5%A4%8D-%28%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%29#recycle)。
 
 <a id="provider-clis"></a>
 
@@ -490,6 +503,17 @@ npm install
 ## 升级说明
 
 更新需要你执行的步骤，最新版本排在最前。未列出的版本不需要任何步骤。
+
+<a id="upgrade-0-9-48"></a>
+
+### 0.9.48 <kbd>0.9.48 新增</kbd>
+
+在全局安装上，0.9.48 不需要你做任何事。变化如下：
+
+- **两个数据库迁移，0079 和 0080；** schema 版本为 80。它们添加列，不改变任何数据：切片自己的目标分支（每个已有切片都为空，即沿用项目的目标分支）和 **Keep awake**（每个已有会话都为关闭）。开启备份时，中继会先写一份以 0.9.47 命名的数据库副本（`oar-0.9.47-<date and time>-pre-update.db`）；[退回 0.9.47](#downgrade-0-9-47)用的就是它。备份关闭时，请先运行 [`oar backup`](https://github.com/oar-sh/oar/wiki/oar-%E5%91%BD%E4%BB%A4-%28%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%29#backup)。
+- **忙碌会话的 worker 会在更新后的两轮之间重启一次**，以便[运行新代码](https://github.com/oar-sh/oar/wiki/%E9%87%8D%E5%90%AF%E4%B8%8E%E6%81%A2%E5%A4%8D-%28%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%29#recycle)。届时用 Claude Code 自己的 CronCreate 或 ScheduleWakeup 设置的计时器会结束；任何必须在重启后继续存在的东西，请使用中继定时提示词。
+- **默认情况下你已有的东西都不会改变：** **Stop idle session workers after** 一开始为 **Never**。
+- **已配对的中继：** 切片目标分支需要项目的所属中继运行 0.9.48；较旧的中继会拒绝它。
 
 <a id="upgrade-0-9-47"></a>
 

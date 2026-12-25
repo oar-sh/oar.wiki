@@ -362,6 +362,17 @@ marca propia, junto a su estado y aparte de verificado.
   que no está en la rama de destino se rechaza.
 - **Se queda** cuando el tramo se reabre.
 
+<kbd>Nuevo en 0.9.48</kbd> **La rama de destino propia de un tramo.** El trabajo que debe
+quedarse en otra rama que la del proyecto puede nombrar su propia rama de
+destino en el tramo (`target_branch`, la pone un agente con el derecho a
+planificar). Sus comprobaciones de verificado y merged se ejecutan entonces
+contra esa rama, y un rechazo nombra la rama que comprobó. Cambiarla retira
+una verificación que te espera. Los detalles del tramo en la página del
+proyecto muestran la rama cuando difiere de la del proyecto. Un relay de
+origen del proyecto anterior a 0.9.48 la rechaza, y **Check again** dice
+cuándo un relay más antiguo comprobó en su lugar la rama del proyecto, sin
+guardar nada.
+
 <a id="move-slice"></a>
 
 ### Mover un tramo a otro hito <kbd>Nuevo en 0.9.37</kbd>

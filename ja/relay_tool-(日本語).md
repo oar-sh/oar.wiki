@@ -260,7 +260,7 @@
 
 <kbd>0.9.20 で追加</kbd> [プラン専用](#plan-only)のセッションには、ここでも `read_session` でも `"planOnly": true` があります。
 
-<kbd>0.9.21 で追加</kbd> ワーカープロセスを持つセッションには、ここでも `read_session` でも `worker` があります。その `kind`、起動したときの `buildId`、そして `stale`（そのリレーと異なるコードで動いている間は `true`）です。リレーは、そのようなワーカーをセッションがアイドル状態になった時点で入れ替えます。[更新後のワーカー](https://github.com/oar-sh/oar/wiki/%E5%86%8D%E8%B5%B7%E5%8B%95%E3%81%A8%E5%86%8D%E9%96%8B-%28%E6%97%A5%E6%9C%AC%E8%AA%9E%29#recycle)を参照してください。0.9.21 より古いペアリングしたリレーでは、`buildId` は `null` になり、`stale` になることはありません。
+<kbd>0.9.21 で追加</kbd> ワーカープロセスを持つセッションには、ここでも `read_session` でも `worker` があります。その `kind`、起動したときの `buildId`、そして `stale`（そのリレーと異なるコードで動いている間は `true`）です。リレーは、そのようなワーカーをセッションがアイドル状態になった時点で入れ替えます。[更新後のワーカー](https://github.com/oar-sh/oar/wiki/%E5%86%8D%E8%B5%B7%E5%8B%95%E3%81%A8%E5%86%8D%E9%96%8B-%28%E6%97%A5%E6%9C%AC%E8%AA%9E%29#recycle)を参照してください。0.9.21 より古いペアリングしたリレーでは、`buildId` は `null` になり、`stale` になることはありません。<kbd>0.9.48 で追加</kbd> 古いワーカーが待っている間は、`worker.hold` が何を待っているかを示します。`turn`、`question`、`compaction`、`background`、`settle`（ターン後の数秒間）、`quiet` のいずれかです。
 
 | パラメーター | 型 | 既定値 | |
 |---|---|---|---|
@@ -502,6 +502,7 @@ Claude Cloud のセッションは、フォルダーの代わりにリポジト�
 | `thinking_display` | `summarized` \| `omitted` | Claude のセッションの思考テキストをトランスクリプトに表示するかどうか |
 | `cwd` | パス | セッションの作業フォルダー。CLI はそこで再起動します |
 | `planOnly` | true \| false | <kbd>0.9.20 で追加</kbd> `true` でセッションを[プラン専用](#plan-only)にします。すでに *plan* でなければ `mode: "plan"` も設定されます。`false` は、別のモードと一緒に指定した場合だけ有効です |
+| `keepAwake` | true \| false | <kbd>0.9.48 で追加</kbd> `true` にすると、リレーが[アイドル状態のワーカーを停止する](https://github.com/oar-sh/oar/wiki/%E5%86%8D%E8%B5%B7%E5%8B%95%E3%81%A8%E5%86%8D%E9%96%8B-%28%E6%97%A5%E6%9C%AC%E8%AA%9E%29#idle-stop)ときも、そのセッションのワーカーは動き続けます。`false` にすると、アイドル時の停止が再び当てはまります。ユーザーが求めたとき、または自分が開始した、動き続ける必要のあるセッションにだけ設定してください。`list_sessions` と `read_session` には `"keepAwake": true` と表示されます |
 | `image` | オブジェクト | <kbd>0.9.25 で追加</kbd> [画像セッション](#images)固有の既定値：`size`、`quality`、`count`、`output_format`、`background`。指定した項目が既定値を置き換えます。`auto`、`1`、`png` で元に戻ります。`preset` はありません。プリセットはターンごとのものです |
 
 少なくとも 1 つの設定が必要です。それ以外の引数は拒否され、何も変更されません。`mayCreateSessions` は設定に含まれません：`Whether a session may
@@ -866,6 +867,8 @@ must differ`、`quiet_hours tz "Berlin" is not an IANA time zone (for example
 | `browser_tab_unshared` | <kbd>0.9.39 で追加</kbd> タブが共有されなくなりました。`events` で指定したときだけで、`sessions` は不要です | 上と同じものと `reason`：`closed`、`paused`、`expired`、`disconnected` のいずれか |
 | `pipeline_changed` | <kbd>0.9.45 で追加</kbd> 指定したパイプラインの実行がキューに入った、開始した、保留された、再開した、終了した。`events` で指定したときだけで、`pipeline` が必要（このリレーのみ）。`sessions` は不要 | 実行の ID と番号、状態、操作した人、別の実行に呼び出された実行なら `parentRun` |
 | `pipeline_step_changed` | <kbd>0.9.45 で追加</kbd> そのパイプラインの実行のステップが開始した、待機中、保留された、置き換えられた。条件は上と同じ | 実行、ステップ、そのセグメント、変化前と変化後、操作した人 |
+| `session_idle_stopped` | <kbd>0.9.48 で追加</kbd> リレーが[アイドル状態のセッションのワーカーを停止した](https://github.com/oar-sh/oar/wiki/%E5%86%8D%E8%B5%B7%E5%8B%95%E3%81%A8%E5%86%8D%E9%96%8B-%28%E6%97%A5%E6%9C%AC%E8%AA%9E%29#idle-stop)。手動での停止、アーカイブ、クラッシュでは発生しません。`events` で指定したときだけ | `sessionId`、`title`、`provider`、`model`、`cwd`、`projectId`、`sliceId`、`idleMinutes`、`stoppedAt` |
+| `bot_message_received` | <kbd>0.9.48 で追加</kbd> 連携したボットのチャット（Telegram）がこのリレーにテキストを送った、またはカードのボタンを押した。`events` で指定したときだけで、`sessions` は不要。このリレーのみ | ボット、送られた先のセッション、届き方、そして切り詰めたテキストとそのプレビュー |
 | `storage_hold` | <kbd>0.9.46 で追加</kbd> リレーが[ストレージ保留](https://github.com/oar-sh/oar/wiki/%E3%83%88%E3%83%A9%E3%83%96%E3%83%AB%E3%82%B7%E3%83%A5%E3%83%BC%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0-%28%E6%97%A5%E6%9C%AC%E8%AA%9E%29#storage-hold)になった、または再開した。`events` で指定したときだけ。`sessions` は不要。ペアリングしたリレーでも届く（ペアリングしたリレーからはすぐに、保留になったリレー自身からは再開したときに届く） | `state`（`entered` または `resumed`）、`cause`、`freeBytes`、`since` |
 
 <a id="default-events"></a>
@@ -1182,6 +1185,8 @@ ask は、そのセッションが削除されたとき（誰にも知らされ�
 <kbd>0.9.40 で追加</kbd> **スライスのメモに追記する。** `append_note: "Checked the migration on a copy."` を付けた `update_slice` は、そのテキストを独立した段落としてメモの末尾に追加し、日付と書いたセッションの署名を付けます。エージェントの権限は要らず、2 つのエージェントの追記はどちらも残ります。`notes` はこれまでどおり全文を置き換え、この 2 つは 1 回の呼び出しで一緒に使えません。メモを 20,000 文字を超えさせる追記は 400 `PROJECT_TOO_LONG` で拒否され、残りの文字数が `details.remaining` に入ります。古い OAR のホームリレーは「the home relay is older: append_note was not applied」と答えます。
 
 <kbd>0.9.40 で追加</kbd> **スライスに merged の印を付ける。** 実装済みまたは検証済みのスライスに `merged: {commit}` を付けた `update_slice` は、計画する権限があり `state` と一緒でなければ、スライスにプロジェクトの対象のブランチへマージ済みの印を付けます。このリレーは、検証と同じようにセッションのチェックアウトでコミットを確認します。ok は保存され、保留中は保留中として保存され、見つからないか対象のブランチにないものは 409 `PROJECT_COMMIT_CHECK_FAILED` で拒否されます。今すぐ確認するには、fetch してもう一度送ります。コミットの確認が ok を返した検証済みのスライスには、自動で印が付きます。印（`commit`、`branch`、`at`、`by`、`check`）はスライスを再オープンしても残り、`read_project` はそれを `merged` として表示します。古い OAR のホームリレーは「the home relay is older: the merged mark was not applied」と答えます。[merged の印](https://github.com/oar-sh/oar/wiki/%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88-%28%E6%97%A5%E6%9C%AC%E8%AA%9E%29#merged)を参照してください。
+
+<kbd>0.9.48 で追加</kbd> **スライス独自の対象のブランチ。** 計画する権限を持って `update_slice` に `target_branch`（ブランチ名。`""` または `null` で消去）を付けるか、`update_project` の `slices.add` の項目に `target_branch` を付けると、検証済みと merged のコミットの確認は、プロジェクトの対象ではなくそのブランチに対して行われます。拒否のメッセージには確認したブランチが示され、同じ呼び出しの `state` は新しいブランチで確認されます。`read_project` はそれを `targetBranch` として表示します（`null` はプロジェクトの対象）。これを変えると、オーナーを待っている検証は取り下げられます。古い OAR のホームリレーはこのフィールドを拒否し、何も送られません。
 
 <kbd>0.9.40 で追加</kbd> **マイルストーンの名前を変える。** `milestones: {update: [{milestone: "m3", key: "m3-paths", title: "Paths", goal: "Gravel by spring"}]}` を付けた `update_project` は、計画する権限があれば、マイルストーンのキー、タイトル、目標を変えます。キーまたは ID で指定し、`goal: ""` で目標を消します。これは呼び出しの `add` の後に実行されるので、同じ呼び出しの後の部分は新しいキーでマイルストーンを指せます。完了したマイルストーンはキーを保ち（409 `PROJECT_MILESTONE_CLOSED`）、新しいタイトルと目標は受け付けます。別のマイルストーンが使っているキーは 409 `PROJECT_KEY_TAKEN` です。履歴には前後の値が残ります。古い OAR のホームリレーは 409「the home relay is older: milestones.update was not applied」と答え、行ったことを `details.done` に入れます。
 

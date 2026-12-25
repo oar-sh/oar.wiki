@@ -15,7 +15,7 @@ permiso.
 
 Esta página es la guía para ti como usuario. La referencia completa, con cada
 tipo de segmento, cada propiedad, cada límite y dos ejemplos desarrollados, es
-la [guía de pipelines del repositorio](https://github.com/oar-sh/oar/blob/v0.9.47/docs/pipelines.md).
+la [guía de pipelines del repositorio](https://github.com/oar-sh/oar/blob/v0.9.48/docs/pipelines.md).
 
 <a id="concepts"></a>
 
@@ -108,6 +108,15 @@ nueva o importada como texto, se ordena al abrirse; las posiciones que
 colocaste se quedan hasta que pulses **Arrange**. En disposiciones muy
 grandes o muy llenas, algunas líneas todavía pueden cruzar una tarjeta;
 **Arrange** lo arregla.
+
+<kbd>Nuevo en 0.9.48</kbd> Cada pulsación de **Arrange** da otra disposición compacta.
+**Arrange+**, a su lado, ocupa más espacio y coloca los segmentos de modo que
+las líneas puedan ir como curvas simples sin ninguna tarjeta en su camino. No
+siempre puede despejar todas las líneas (segmentos conectados en círculo,
+muchas líneas hacia un segmento, cientos de segmentos), pero nunca adopta una
+colocación en la que más líneas tengan una tarjeta en su camino que ahora.
+Pulsa cualquiera de los dos unas cuantas veces para encontrar la disposición
+más fácil de leer.
 
 El recuadro **Executor** (Ejecutor) del panel de propiedades fija quién hace
 los pasos de agente y de revisión, para toda la pipeline o para un segmento:
@@ -253,7 +262,13 @@ archivo:
   secreto en la cabecera `X-OAR-Hook-Secret`. **New secret** (Nuevo secreto)
   lo sustituye, **Delete…** (Eliminar…) acaba con el hook.
 - **evento**: un evento del relay, como el `turn_end` de una sesión o un
-  tramo de un proyecto que pasó a `verified`. Los eventos no pueden formar un
+  tramo de un proyecto que pasó a `verified`. <kbd>Nuevo en 0.9.48</kbd> También
+  `session_idle_stopped`, cuando el relay [detiene el worker de una sesión
+  inactiva](https://github.com/oar-sh/oar/wiki/Reinicios-y-reanudaci%C3%B3n-%28ES%29#idle-stop) (su detalle nombra
+  la sesión, su proveedor, modelo, carpeta, proyecto y tramo, y los minutos de
+  inactividad), y `bot_message_received`, un mensaje o una pulsación de botón
+  desde un [chat de Telegram](https://github.com/oar-sh/oar/wiki/Bots-de-Telegram-%28ES%29) vinculado,
+  filtrado con `bot` y `session`. Los eventos no pueden formar un
   bucle: una pipeline no se inicia por sus propios cambios, y una cadena de
   pipelines iniciadas por eventos se detiene tras 3.
 
